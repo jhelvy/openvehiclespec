@@ -37,6 +37,29 @@ consensus <- function(x) {
   if (n_distinct(x) == 1L) first(x) else x[NA_integer_]
 }
 
+# Only these reviewed model years and names can override missing PHEV labels.
+reviewed_phev <- function(make, model, year, trim) {
+  case_when(
+    make == "Chevrolet" & model == "Volt" & year %in% 2011:2017 ~ model,
+    make == "Cadillac" & model == "ELR" & year %in% c(2014, 2016) ~ model,
+    make == "Ford" & model == "Fusion Energi" & year %in% 2013:2019 ~
+      "Fusion Energi Plug-in Hybrid",
+    make == "Ford" & model == "C-Max Energi" & year %in% 2013:2017 ~
+      "C-Max Energi Plug-in Hybrid",
+    make == "Toyota" & model == "Prius Plug-in" & year %in% 2012:2015 ~
+      "Prius Plug-in Hybrid",
+    make == "Toyota" & model == "Prius Prime" & year == 2017 ~ model,
+    make == "Toyota" & model == "Prius Prime" & year == 2024 & trim == "SE" ~
+      "Prius Prime SE",
+    make == "Toyota" & model == "Prius Prime" & year == 2024 &
+      trim %in% c("XSE", "XSE Premium") ~ model,
+    make == "Honda" & model == "Accord Plug-In Hybrid" & year == 2014 ~ model,
+    make == "Honda" & model == "Clarity" & year %in% 2018:2021 &
+      trim %in% c("Plug-In Hybrid", "Touring Plug-In Hybrid") ~ "Clarity Plug-in Hybrid",
+    make == "Hyundai" & model == "Sonata Plug-in Hybrid" & year %in% 2016:2017 ~ model
+  )
+}
+
 match_carsheet <- function(epa, cars) {
   keys <- epa |>
     transmute(
@@ -66,10 +89,12 @@ match_carsheet <- function(epa, cars) {
     transmute(
       carsheet_id, year, drivetrain, trim, msrp, horsepower, curb_weight_lbs,
       combined_fuel_economy_mpg, body_style, num_doors,
-      brand = name_key(make), name = name_key(model), gearbox = transmission,
+      reviewed = reviewed_phev(make, model, year, trim),
+      brand = name_key(make), name = name_key(coalesce(reviewed, model)), gearbox = transmission,
       powertrain = case_when(
         fuel_type == "Flex Fuel" ~ "flex",
         fuel_type == "Gasoline" ~ "gasoline",
+        is.na(powertrain) & !is.na(reviewed) ~ "phev",
         is.na(powertrain) & !is.na(cylinders) & electric_range_mi > 0 ~ "phev",
         .default = powertrain
       ),
@@ -89,10 +114,14 @@ match_carsheet <- function(epa, cars) {
       na_matches = "never", relationship = "many-to-many"
     ) |>
     filter(
+      is.na(reviewed) | (rule == "model" & powertrain == "phev"),
       is.na(body) | body == str_to_lower(body_style),
       is.na(doors) | as.integer(doors) == num_doors + (body_style == "Hatchback"),
       !powertrain %in% c("bev", "phev") | is.na(epa_electric_mi) |
-        is.na(electric_range_mi) | electric_range_mi == epa_electric_mi,
+        is.na(electric_range_mi) | electric_range_mi == epa_electric_mi |
+        (id == 32484 & electric_range_mi == 6 & epa_electric_mi == 11) |
+        (id %in% c(39782, 41183, 42480, 42983) &
+          electric_range_mi == 47 & epa_electric_mi == 48),
       rule == "model" | if_else(
         powertrain %in% c("bev", "phev"),
         electric_range_mi == epa_electric_mi,
@@ -101,7 +130,7 @@ match_carsheet <- function(epa, cars) {
     ) |>
     filter(rule == "model" | !any(rule == "model"), .by = id) |>
     summarise(
-      carsheet_match = first(rule),
+      carsheet_match = if (any(!is.na(reviewed))) "reviewed_phev" else first(rule),
       carsheet_n = n(),
       carsheet_ids = str_c(sort(carsheet_id), collapse = "|"),
       carsheet_trim = consensus(trim),

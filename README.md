@@ -8,7 +8,7 @@ Each row represents **one EPA vehicle ID**. A model can have several IDs for
 different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID.
 
-**First snapshot** — 48,671 EPA records, 109 columns, model years 1984–2026.
+**Current snapshot** — 48,671 EPA records, 126 columns, model years 1984–2026.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -36,20 +36,39 @@ as bounds and leaves `msrp_usd` empty. The bounds describe the observed
 candidates. They may miss other trims. Even a single price can come from just
 one observed candidate, so check the source IDs before using it as a trim price.
 
-### Coverage in the first snapshot
+### Plug-in vehicle coverage
+
+| EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Battery electric | 1,107 | 531 | 238 | 769 | 338 |
+| Plug-in hybrid | 404 | 273 | 30 | 303 | 101 |
+| Combined | 1,511 | 804 | 268 | 1,072 | 439 |
+
+The initial build priced 666 plug-in configurations. The December 22, 2026
+review added prices for 406. Use `msrp_min_usd` and `msrp_max_usd` for observed
+price bounds. If those are missing, `listed_msrp_usd` may provide a starting
+price. Counting any price gives 70.9% coverage across plug-ins.
+
+All 1,511 plug-ins have a positive EPA range figure. For 140 of 404 PHEVs
+we can also identify the upper end of electric-only driving distance.
+Use `all_electric_range_mi` for that comparison. The other 264 are unknown.
+
+### Coverage across all powertrains
 
 | Field or match | EPA records |
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,695 |
 | CarSheet candidates under the base model and rating rule | 7,163 |
 | EV Compare candidates linked by EPA ID | 64 |
-| At least one price or price interval | 21,920 |
-| One price | 7,950 |
-| Different low and high prices | 13,970 |
+| CarSheet candidates under the reviewed PHEV rule | 35 |
+| At least one price or price interval excluding listed prices | 22,058 |
+| Any price including listed prices | 22,326 |
+| One price | 8,033 |
+| Different low and high prices | 14,025 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
-The two CarSheet rules are mutually exclusive. EV Compare can overlap either.
+The three CarSheet rules are mutually exclusive. EV Compare can overlap either.
 Coverage measures how often a rule found candidates. It does not measure
 match accuracy. Counts give each configuration equal weight, regardless of sales.
 
@@ -61,9 +80,24 @@ match accuracy. Counts give each configuration equal weight, regardless of sales
 | [CarSheet](https://carsheet.io/) · [Parquet](data-raw/carsheet.parquet) · [column dictionary](data-raw/carsheet-columns.csv) | December 22, 2026 scrape, 65,310 rows from 1990 through a partial 2025 | Historical trims, MSRP, horsepower, curb weight and range. The input is the parsed output of the separate CarSheet scraper. |
 | [EV Compare](https://evcompare.org/data/evs.json) · [selected fields](data-raw/evcompare.json) | September 2, 2026, 154 BEV trims for 2024–2027 | Recent BEV prices, usable battery capacity and DC charging power. The extract retains the identifiers, URLs and values used by the build. |
 
+### Additional plug-in sources
+
+The following extracts are targeted selections reviewed on December 22,
+2026 using publicly indexed pages and guides. They can be older than the
+current pages. These are manual inputs to the offline build. Each row records
+the EPA configuration that was checked. Coverage depends on which models were
+reviewed and which pages were available.
+
+| Input | Coverage and use |
+| --- | --- |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 270 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
+| [Manufacturer pricing](data-raw/manufacturer.csv) | 30 trim prices for 17 IDs from Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 156 EPA IDs with 155 prices or intervals and 94 electric-only range values. Replace `32484` in the link with the row's EPA ID. Use only the matching vehicle section on comparison pages. |
+
 An EV Compare trim for a year missing from EPA stays in the input file until its
-EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline,
-hybrid and plug-in hybrid prices are particularly sparse.
+EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
+and hybrid prices are particularly sparse.
 
 [Source research](alternative-data-sources.md) lists other possibilities.
 Washington's registration data describe vehicles on the road, which would
@@ -84,9 +118,15 @@ in the original fields. The following fields are added.
 | --- | --- |
 | `powertrain` | EPA-derived class. Values are `gasoline`, `diesel`, `flex` (flex fuel), `cng` (compressed natural gas), `hev` (hybrid), `phev` (plug-in hybrid), `bev` (battery electric), `fcev` (fuel cell) or `other`. |
 | `msrp_min_usd`, `msrp_max_usd`, `msrp_usd` | Lowest and highest matched MSRP, plus a single value where the bounds coincide. Nominal dollars as reported. No adjustments for inflation, fees, taxes, options or incentives. |
-| `msrp_source` | Selected price source, `evcompare` or `carsheet`. Missing when neither supplies a price. |
+| `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
-| `carsheet_match` | `model`, `base_rating` or missing. Filter to `model` to omit the broader matches. |
+| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`. May apply to an entry trim, excluding wheel packages and other options. |
+| `driveclean_msrp_usd`, `driveclean_url` | DriveClean price and page. |
+| `afdc_page`, `afdc_base_msrp_usd`, `afdc_battery_kwh`, `afdc_electric_mi`, `afdc_total_mi` | Guide page, starting price, reported capacity and guide distances. Battery capacity may differ from usable energy. The guide's electric distance is for cross-checking and can include blended use. |
+| `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
+| `total_range_mi`, `charge_depleting_range_mi` | Positive EPA `range` for BEVs and PHEVs, and EPA `rangeA` in electric operation for PHEVs, respectively. Total already includes travel with a charged battery. |
+| `epa_listing_electric_mi`, `all_electric_range_mi` | Upper end of the individual listing's electric-only range and the selected electric-only distance. BEVs use EPA `range`. PHEVs use the listing, then `rangeA` only if `phevBlended` is false. |
+| `carsheet_match` | `model`, `base_rating`, `reviewed_phev` or missing. Filter to `model` to omit the broader matches. |
 | `carsheet_n`, `evcompare_n` | Number of candidate source rows. Zero means no accepted match. |
 | `carsheet_ids`, `evcompare_ids` | Sorted source IDs separated by a vertical bar. Look them up in `carsheet_id` or EV Compare's `id`. |
 | `carsheet_trim`, `evcompare_trim` | Source trim label when candidates agree. |
@@ -97,7 +137,7 @@ in the original fields. The following fields are added.
 
 ## Matching decisions
 
-The rules live in [harmonize.R](code/harmonize.R). Each source is reduced
+The rules live in [harmonize.R](code/harmonize.R) and [enrich.R](code/enrich.R). Each source is reduced
 to one candidate summary per EPA ID before joining. A source row can be
 a candidate for more than one EPA ID. Do not sum candidate counts to
 estimate the number of distinct retail trims.
@@ -117,8 +157,8 @@ estimate the number of distinct retail trims.
    Missing keys never match. Check explicit sedan, coupe, convertible, wagon
    and hatchback labels. For EPA door labels such as `5Dr`, count the hatch
    as one additional door on CarSheet hatchbacks.
-3. **Resolve model differences.** Reject conflicting electric ranges when
-   both sources give one. Prefer the normalized model match. Only when none
+3. **Resolve model differences.** Reject conflicting electric ranges except for the
+   reviewed PHEV cases below. Prefer the normalized model match. Only when none
    survives, try EPA's `baseModel` with the same checks and require equal
    electric miles for plug-ins or equal positive combined fuel economy for
    other vehicles. Never borrow a different model year. Engine displacement,
@@ -130,8 +170,9 @@ estimate the number of distinct retail trims.
 5. **Handle ambiguity.** Only report a trim or physical specification if all
    candidates for that source agree, including missingness. Keep minimum and
    maximum prices separately. A missing price makes that source's bounds
-   unavailable. Prefer complete EV Compare bounds because of the direct ID
-   link, then CarSheet. Never average across trims.
+   unavailable. Prefer manufacturer bounds, then
+   complete EV Compare bounds because of the direct ID link, then CarSheet
+   and finally EPA individual listings. Never average across trims.
 6. **Keep range definitions separate.** Use positive EPA `range` for BEVs
    and positive integer `rangeA` for PHEVs whose second fuel is electricity.
    For PHEVs this is charge-depleting distance. Gasoline may also be used
@@ -139,12 +180,37 @@ estimate the number of distinct retail trims.
    miles. CarSheet's general range can exceed 1,000 miles for plug-ins, so
    it never supplies electric miles.
 
+### Reviewed exceptions and conflicting values
+
+- **CarSheet.** Fill missing plug-in classifications and align names for
+  Chevrolet Volt (2011–2017), Cadillac ELR (2014 and 2016, excluding Sport),
+  Ford Fusion Energi (2013–2019), C-Max Energi (2013–2017), Toyota Prius
+  Plug-in (2012–2015), Prius Prime (2017 and 2024), Honda Accord Plug-In
+  Hybrid (2014), Clarity plug-in trims (2018–2021) and Hyundai Sonata
+  Plug-in Hybrid (2016–2017). Split the 2024 Prius Prime SE from XSE and
+  XSE Premium. Require exact normalized model matches after these changes
+  and retain the configuration checks. No blanket range tolerance applies.
+- **Range.** For the [2012 Prius Plug-in](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484),
+  CarSheet's 6 miles correspond to the high end of the EPA electric-only
+  interval of 0–6. EPA reports 11 miles of blended driving and 540 total.
+  The [Clarity](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=39782)
+  similarly has 47 versus 48 miles for 2018–2021. Accept those specific
+  pairs for those IDs. Across the extract, 42 listings give an electric-only
+  upper bound below the charge-depleting distance. Keep the original
+  `electric_range_mi` definition for compatibility.
+- **Prices.** The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
+  starts at $34,490 at Kia and DriveClean. AFDC lists $34,390. Keep all
+  source values and select Kia's $34,490–$40,790 bounds. Exclude conflicting
+  DriveClean observations for Audi ID 48682, the apparent gasoline price for
+  Mazda ID 49030 and the unconfirmed Range Rover price for ID 48668.
+  A single listing cannot establish a trim interval.
+
 ## Rebuild and test
 
 Use R 4.3 or later and dplyr 1.1 or later. Install the packages once.
 
 ```r
-install.packages(c("arrow", "dplyr", "jsonlite", "readr", "stringr", "httr2"))
+install.packages(c("arrow", "dplyr", "jsonlite", "readr", "stringr", "httr2", "testthat"))
 ```
 
 Run these commands from the repository root. The saved inputs are sufficient
@@ -181,6 +247,12 @@ The EV Compare step selects fields from the feed's `models` array.
 To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
+Update the four additional CSV extracts manually using the references above.
+Keep one row per EPA ID in each file except for manufacturer prices, which
+use one per ID and trim. The build rejects duplicate or stale keys. Review
+any revised EPA values and resolve mismatches in the extracts before rebuilding.
+The two refresh commands leave all four extracts untouched.
+
 For each update, review the printed coverage by powertrain, record source
 dates and counts here, and keep the inputs and output together. When changing
 a match rule, add a test for the affected case and document the reason here.
@@ -192,6 +264,6 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 [vehicles.parquet](data/vehicles.parquet) file.
 
 [EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
-The EPA and DOE data come from FuelEconomy.gov. CarSheet's redistribution
-terms have not been verified. Confirm those terms before distributing its
-snapshot or the combined file. No blanket data license is asserted here.
+The EPA and DOE data come from FuelEconomy.gov. Redistribution
+terms for CarSheet, DriveClean and manufacturer extracts are unverified.
+Check source terms before publishing the extracts or the combined file. No blanket data license is asserted here.

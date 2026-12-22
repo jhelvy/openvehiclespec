@@ -1,0 +1,69 @@
+id,year,make,model,afdc_page,afdc_electric_mi,afdc_total_mi,afdc_battery_kwh,afdc_base_msrp_usd
+47213,2023,"Audi","Q5 TFSI e quattro",6,22,400,17,55400
+47214,2023,"Bentley","Bentayga Hybrid",6,18,420,17,197300
+46245,2023,"Bentley","Flying Spur Hybrid",6,21,430,17,214800
+47215,2023,"BMW","330e Sedan",6,22,310,12,44900
+47216,2023,"BMW","330e xDrive Sedan",6,20,300,12,46900
+46246,2023,"BMW","530e Sedan",6,21,340,12,56400
+46247,2023,"BMW","530e xDrive Sedan",6,19,320,12,58700
+46248,2023,"BMW","X5 xDrive45e",6,31,400,24,65700
+46249,2023,"Chrysler","Pacifica Hybrid",6,32,520,16,50495
+47220,2023,"Ford","Escape FWD PHEV",6,37,520,14,40500
+46250,2023,"Hyundai","Santa Fe Plug-in Hybrid",6,31,440,13,42410
+46251,2023,"Hyundai","Tucson Plug-in Hybrid",6,33,420,13,37500
+46253,2023,"Jeep","Grand Cherokee 4xe",6,26,470,17,59865
+46252,2023,"Jeep","Wrangler 4dr 4xe",6,22,370,17,54735
+46254,2023,"Lexus","NX 450h Plus AWD",7,37,550,18,57505
+46255,2023,"Lincoln","Aviator PHEV AWD",7,21,460,12,69190
+45395,2023,"McLaren Automotive","Artura",7,11,330,10,233000
+47279,2023,"Mercedes-Benz","S580e 4matic",7,56,470,22,124000
+47280,2023,"Mitsubishi","Outlander PHEV",7,38,420,19,40345
+46258,2023,"Porsche","Panamera Turbo S e-Hybrid",7,17,430,17,196400
+47227,2023,"Subaru","Crosstrek Hybrid AWD",7,17,480,8,36845
+47230,2023,"Toyota","RAV4 Prime 4WD",7,42,600,18,43090
+46628,2023,"Volvo","S60 T8 AWD Recharge",7,40,530,18,50300
+46262,2023,"Volvo","V60 T8 AWD Recharge ext. Range",8,40,530,18,70500
+46629,2023,"Volvo","XC60 T8 AWD Recharge",8,36,560,18,57200
+46630,2023,"Volvo","XC90 T8 AWD Recharge",8,33,530,18,71900
+47274,2024,"Alfa Romeo","Tonale eAWD",10,33,360,15,45495
+47489,2024,"Bentley","Flying Spur Hybrid",10,21,430,17,214800
+47490,2024,"BMW","330e Sedan",10,22,310,12,45600
+47491,2024,"BMW","330e xDrive Sedan",10,20,300,12,47600
+47492,2024,"BMW","XM",10,31,300,29,159000
+47275,2024,"Dodge","Hornet PHEV AWD",10,33,360,15,40935
+47493,2024,"Ferrari","SF90 Spider",10,8,330,6,575445
+47494,2024,"Ferrari","SF90 Stradale",10,9,340,6,575445
+47495,2024,"Hyundai","Tucson Plug-in Hybrid",10,33,420,13,38475
+47277,2024,"Jeep","Grand Cherokee 4xe",10,26,470,17,59865
+47278,2024,"Jeep","Wrangler 4dr 4xe",10,22,370,17,49995
+47496,2024,"Kia","Sorento Plug-in Hybrid",10,32,460,13,45190
+47498,2024,"Lexus","NX 450h Plus AWD",10,37,550,18,58755
+47499,2024,"Mitsubishi","Outlander PHEV",10,38,420,19,40345
+47502,2024,"Toyota","RAV4 Prime 4WD",11,42,600,18,43440
+47503,2024,"Volvo","S60 T8 AWD Recharge",11,40,530,18,50300
+48652,2025,"Alfa Romeo","Tonale eAWD",8,33,360,15.5,43845
+48653,2025,"Audi","Q5 Plug-In Hybrid quattro",8,23,390,18,58500
+48655,2025,"BMW","XM",8,31,300,29.5,159000
+48656,2025,"Chrysler","Pacifica Hybrid",8,32,520,16.9,51250
+48657,2025,"Dodge","Hornet PHEV AWD",8,33,360,15.5,41400
+48665,2025,"Jeep","Grand Cherokee 4xe",8,26,470,17.1,60490
+48664,2025,"Jeep","Wrangler 4dr 4xe",8,22,370,17.6,50695
+48666,2025,"Kia","Niro Plug-in Hybrid",8,33,510,11.1,34390
+48667,2025,"Kia","Sportage Plug-in Hybrid",8,34,430,14,39690
+48670,2025,"Lexus","NX 450h Plus AWD",8,37,550,18.1,62415
+48672,2025,"Mazda","CX-70 4WD PHEV",8,26,490,17.8,54400
+48673,2025,"Mazda","CX-90 4WD PHEV",9,26,490,17.8,49945
+48676,2025,"Mitsubishi","Outlander PHEV",9,38,420,19.6,40445
+48677,2025,"Volvo","S60 T8 AWD",9,40,530,18.8,52100
+48678,2025,"Volvo","V60 T8 AWD",9,40,530,18.8,71250
+48679,2025,"Volvo","XC60 T8 AWD",9,36,560,18.8,58050
+48680,2025,"Volvo","XC90 T8 AWD",9,33,530,18.8,71900
+46967,2024,"Kia","Niro Electric",4,253,253,64,39900
+46972,2024,"MINI","Cooper SE Hardtop 2 door",6,114,114,32,30900
+46973,2024,"Nissan","LEAF",6,149,149,40,28140
+46974,2024,"Nissan","LEAF SV",6,212,212,60,36190
+48351,2025,"Genesis","Electrified G80",2,282,282,87.2,74375
+48353,2025,"Genesis","Electrified GV70",2,236,236,77.4,66950
+48360,2025,"Hyundai","Ioniq 5 N",3,221,221,84.1,66100
+48370,2025,"Kia","Niro Electric",4,253,253,64.8,39600
+48400,2025,"Nissan","LEAF",5,149,149,40.3,28140

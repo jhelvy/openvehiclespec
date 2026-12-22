@@ -2,12 +2,13 @@
 source("code/harmonize.R")
 
 source("code/sources.R")
+source("code/enrich.R")
 epa <- read_epa("data-raw/vehicles.csv")
 cars <- arrow::read_parquet("data-raw/carsheet.parquet")
 ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
 stopifnot(nrow(epa) > 0, nrow(cars) > 0, nrow(ev$models) == ev$count, ev$count > 0)
 
-vehicles <- harmonize(epa, cars, ev$models)
+vehicles <- harmonize(epa, cars, ev$models) |> enrich()
 dir.create("data", showWarnings = FALSE)
 output <- "data/vehicles.parquet"
 tmp <- tempfile(tmpdir = "data")
@@ -23,6 +24,7 @@ vehicles |>
   summarise(
     records = n(), carsheet = sum(carsheet_n > 0), evcompare = sum(evcompare_n > 0),
     priced = sum(!is.na(msrp_min_usd)), single_price = sum(!is.na(msrp_usd)),
+    any_price = sum(!is.na(msrp_min_usd) | !is.na(listed_msrp_usd)),
     electric_range = sum(!is.na(electric_range_mi)), .by = powertrain
   ) |>
   print(width = Inf)

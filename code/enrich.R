@@ -1,0 +1,74 @@
+library(dplyr)
+
+# A reviewed record must still refer to exactly the same EPA configuration.
+add_records <- function(vehicles, records) {
+  vehicles |>
+    left_join(
+      records, join_by(id, year, make, model), relationship = "one-to-one",
+      unmatched = "error", na_matches = "never"
+    )
+}
+
+read_records <- function(path) {
+  data <- readr::read_csv(
+    path, col_types = readr::cols(id = "i", year = "i", .default = "?")
+  )
+  readr::stop_for_problems(data)
+  data
+}
+
+enrich <- function(vehicles) {
+  dc <- read_records("data-raw/driveclean.csv")
+  afdc <- read_records("data-raw/afdc.csv")
+  trims <- read_records("data-raw/manufacturer.csv")
+  listings <- read_records("data-raw/epa-listings.csv")
+  stopifnot(
+    all(dc$driveclean_msrp_usd > 0), all(afdc$afdc_base_msrp_usd > 0),
+    all(afdc$afdc_battery_kwh > 0), all(trims$msrp > 0),
+    !anyDuplicated(trims[c("id", "trim")]),
+    identical(is.na(listings$epa_listing_min_usd), is.na(listings$epa_listing_max_usd)),
+    all(listings$epa_listing_min_usd > 0 &
+          listings$epa_listing_min_usd <= listings$epa_listing_max_usd, na.rm = TRUE)
+  )
+  prices <- trims |>
+    summarise(
+      manufacturer_min_usd = min(msrp), manufacturer_max_usd = max(msrp),
+      .by = c(id, year, make, model)
+    )
+
+  out <- vehicles |>
+    add_records(dc) |>
+    add_records(afdc) |>
+    add_records(prices) |>
+    add_records(listings) |>
+    mutate(
+      listed_msrp_usd = coalesce(driveclean_msrp_usd, afdc_base_msrp_usd),
+      listed_msrp_source = case_when(
+        !is.na(driveclean_msrp_usd) ~ "driveclean",
+        !is.na(afdc_base_msrp_usd) ~ "afdc"
+      ),
+      msrp_source = case_when(
+        !is.na(manufacturer_min_usd) ~ "manufacturer",
+        !is.na(msrp_source) ~ msrp_source,
+        !is.na(epa_listing_min_usd) ~ "epa_listing"
+      ),
+      msrp_min_usd = coalesce(manufacturer_min_usd, msrp_min_usd, epa_listing_min_usd),
+      msrp_max_usd = coalesce(manufacturer_max_usd, msrp_max_usd, epa_listing_max_usd),
+      msrp_usd = if_else(msrp_min_usd == msrp_max_usd, msrp_min_usd, NA_real_),
+      total_range_mi = case_when(powertrain %in% c("bev", "phev") & range > 0 ~ range),
+      charge_depleting_range_mi = case_when(powertrain == "phev" ~ epa_electric_mi),
+      all_electric_range_mi = case_when(
+        powertrain == "bev" ~ epa_electric_mi,
+        powertrain == "phev" & !is.na(epa_listing_electric_mi) ~ epa_listing_electric_mi,
+        powertrain == "phev" & !phevBlended ~ epa_electric_mi
+      )
+    )
+  stopifnot(
+    all(is.na(out$afdc_page) | (out$afdc_electric_mi == out$epa_electric_mi &
+                                out$afdc_total_mi == out$total_range_mi)),
+    all(is.na(out$epa_listing_electric_mi) |
+          (out$epa_listing_electric_mi >= 0 &
+             out$epa_listing_electric_mi <= out$charge_depleting_range_mi))
+  )
+  out
+}

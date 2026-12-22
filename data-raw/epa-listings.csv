@@ -1,0 +1,157 @@
+id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_mi
+31618,2012,"Chevrolet","Volt",39145,39145,35
+32278,2012,"Ford","Focus Electric",39200,39200,
+32484,2012,"Toyota","Prius Plug-in Hybrid",32000,39525,6
+33024,2013,"Ford","Focus Electric",39200,39200,
+33306,2013,"smart","fortwo electric drive coupe",25000,25000,
+33335,2013,"Toyota","Prius Plug-in Hybrid",32000,39525,6
+33336,2013,"Ford","C-MAX Energi Plug-in Hybrid",31665,31665,19
+33367,2013,"Tesla","Model S (60 kW-hr battery pack)",69900,69900,
+33368,2013,"Tesla","Model S (85 kW-hr battery pack)",94900,94900,
+33398,2013,"Ford","Fusion Energi Plug-in Hybrid",38700,40100,19
+33557,2014,"Honda","Accord Plug-in Hybrid",39780,39780,13
+33900,2014,"Chevrolet","Volt",34185,34185,38
+34089,2014,"Ford","Fusion Energi Plug-in Hybrid",34700,36500,19
+34130,2014,"Ford","Focus Electric",29170,29170,
+34394,2014,"smart","fortwo electric drive coupe",25000,25000,
+34516,2014,"Toyota","Prius Plug-in Hybrid",29990,34905,6
+34662,2014,"Ford","C-MAX Energi Plug-in Hybrid",31635,31635,19
+34770,2014,"Cadillac","ELR",75000,75000,37
+34775,2014,"Tesla","Model S (85 kW-hr battery pack)",79900,104500,
+34776,2014,"Tesla","Model S (60 kW-hr battery pack)",69900,69900,
+35246,2015,"Chevrolet","Volt",34170,34170,38
+35277,2015,"Ford","Fusion Energi Plug-in Hybrid",34800,36630,19
+35279,2014,"BMW","i3 REX",45200,45200,72
+35598,2015,"Toyota","Prius Plug-in Hybrid",29990,34905,6
+35601,2015,"Kia","Soul Electric",33700,35700,
+35765,2015,"Ford","C-MAX Energi Plug-in Hybrid",31770,31770,19
+35859,2015,"smart","fortwo electric drive coupe",25000,25000,
+35970,2015,"Ford","Focus Electric",29170,29170,
+35980,2015,"Tesla","Model S (85 kW-hr battery pack)",80000,80000,
+36008,2015,"Tesla","Model S AWD - P85D",105000,105000,
+36009,2015,"Tesla","Model S AWD - 85D",85000,85000,
+36017,2015,"Tesla","Model S (60 kW-hr battery pack)",69900,69900,
+36030,2015,"BMW","i3 REX",46250,46250,72
+36126,2015,"Tesla","Model S AWD - 70D",75000,75000,
+36248,2016,"Ford","Fusion Energi Plug-in Hybrid",33900,35730,19
+36553,2016,"Kia","Soul Electric",31950,35950,
+36863,2016,"Chevrolet","Volt",33170,37520,53
+36932,2016,"Ford","C-MAX Energi Plug-in Hybrid",31770,31770,19
+36978,2016,"Ford","Focus Electric",29170,29170,
+36979,2016,"Tesla","Model X AWD - 90D",95500,95500,
+36980,2016,"Tesla","Model X AWD - P90D",115500,115500,
+36998,2016,"Hyundai","Sonata Plug-in Hybrid",34600,38600,27
+37068,2016,"BMW","X5 xDrive40e",62100,62100,13
+37222,2016,"BMW","i3 REX",46250,46250,72
+37224,2016,"Volvo","XC90 AWD PHEV",68100,71600,13
+37233,2016,"Tesla","Model S (70 kW-hr battery pack)",70000,70000,
+37240,2016,"Tesla","Model S AWD - 90D",89500,89500,
+37242,2016,"Tesla","Model S AWD - P90D",112000,112000,
+37289,2016,"BMW","330e",43700,43700,14
+37309,2017,"Chevrolet","Volt",33220,37570,53
+37421,2016,"Tesla","Model S (75 kW-hr battery pack)",74500,74500,
+37422,2016,"Tesla","Model S AWD - 75D",79500,79500,
+37423,2016,"Tesla","Model X AWD - 75D",83000,83000,
+37470,2017,"Ford","Fusion Energi Plug-in Hybrid",33120,41120,21
+38046,2017,"Hyundai","Sonata Plug-in Hybrid",,,27
+38081,2017,"BMW","330e",44100,44100,14
+38168,2017,"Kia","Soul Electric",32250,35950,
+38169,2017,"BMW","X5 xDrive40e",63200,63200,13
+38170,2016,"Tesla","Model S (60 kW-hr battery pack)",66000,66000,
+38171,2016,"Tesla","Model S AWD - 60D",71000,71000,
+38172,2016,"Tesla","Model S AWD - P100D",134500,134500,
+38500,2016,"Tesla","Model X AWD - P100D",136900,159000,
+38505,2017,"Ford","Focus Electric",29120,29120,
+38506,2017,"Ford","C-MAX Energi Plug-In Hybrid",27120,30120,20
+38523,2017,"Tesla","Model S AWD - 60D",73000,73000,
+38524,2017,"Tesla","Model S AWD - 75D",74500,74500,
+38525,2017,"Tesla","Model S AWD - P100D",134500,134500,
+38526,2017,"Tesla","Model X AWD - 60D",100150,100150,
+38527,2017,"Tesla","Model X AWD - 75D",82500,82500,
+38528,2017,"Tesla","Model X AWD - 90D",93500,93500,
+38529,2017,"Tesla","Model X AWD - P90D",117150,143950,
+38530,2017,"Tesla","Model X AWD - P100D",135500,135500,
+38537,2017,"Tesla","Model S AWD - P90D",87500,87500,
+38557,2017,"Tesla","Model S (60 kW-hr battery pack)",68000,68000,
+38558,2017,"Tesla","Model S (75 kW-hr battery pack)",69500,69500,
+38569,2017,"Tesla","Model S AWD - 90D",78200,78200,
+38640,2017,"Tesla","Model S AWD - 100D",92500,92500,
+39192,2017,"smart","fortwo electric drive coupe",23800,26640,
+39383,2018,"Volvo","XC90 AWD PHEV",64950,104900,19
+39483,2018,"Chrysler","Pacifica Hybrid",39995,44995,33
+39526,2018,"BMW","X5 xDrive40e",63750,63750,13
+39640,2018,"Ford","Focus Electric",29120,29120,
+39782,2018,"Honda","Clarity Plug-in Hybrid",33400,36600,47
+39784,2018,"smart","fortwo electric drive coupe",23800,26640,
+39799,2018,"Kia","Niro Plug-in Hybrid",27900,34500,26
+39834,2018,"BMW","i3 (94Ah) with Range Extender",48300,48300,97
+39841,2018,"Tesla","Model X 75D",79500,79500,
+39842,2018,"Tesla","Model X 100D",96000,96000,
+39843,2018,"Tesla","Model X P100D",140000,140000,
+39882,2018,"Toyota","Prius Prime",27300,33300,25
+40066,2018,"Hyundai","Sonata Plug-in Hybrid",33250,38850,28
+40768,2019,"Kia","Soul Electric",33950,35950,
+40809,2019,"Ford","Fusion Energi Plug-in Hybrid",36595,36595,26
+40863,2019,"Kia","Niro Plug-in Hybrid",28500,35200,26
+40986,2019,"Jaguar","I-Pace",69500,85900,
+41144,2019,"Hyundai","Sonata Plug-in Hybrid",33400,39000,28
+41183,2019,"Honda","Clarity Plug-in Hybrid",33400,36600,47
+41184,2019,"Toyota","Prius Prime",27350,33350,25
+41211,2019,"BMW","i3 with Range Extender",48300,48300,126
+41413,2020,"Jaguar","I-Pace",69850,80900,
+41489,2020,"Toyota","Prius Prime",27600,33500,25
+41899,2020,"Ford","Fusion Energi Plug-in Hybrid",37000,37000,26
+41943,2020,"Chrysler","Pacifica Hybrid",39995,49140,32
+42354,2020,"Kia","Niro Plug-in Hybrid",29490,36390,26
+42480,2020,"Honda","Clarity Plug-in Hybrid",33400,36600,47
+42572,2020,"BMW","i3 with Range Extender",48300,48300,126
+42807,2021,"BMW","X5 xDrive45e",65400,65400,30
+42983,2021,"Honda","Clarity Plug-in Hybrid",33400,36600,47
+43497,2021,"Chrysler","Pacifica Hybrid",40620,51550,32
+43686,2021,"Kia","Niro Plug-in Hybrid",29590,29590,26
+43745,2021,"BMW","i3 with Range Extender",48300,48300,126
+43801,2021,"Jeep","Wrangler 4dr 4xe",51525,57100,21
+44024,2022,"Hyundai","Santa Fe Plug-in Hybrid",40000,46010,30
+44211,2022,"Kia","Niro Plug-in Hybrid",29590,36490,26
+44212,2022,"Land Rover","Range Rover Sport PHEV",83000,83000,19
+44362,2022,"Toyota","Prius Prime",28770,43625,25
+44444,2022,"Hyundai","Kona Electric",34000,42500,
+44930,2022,"Chrysler","Pacifica Hybrid",49000,58050,32
+44932,2022,"Jeep","Wrangler 4dr 4xe",54595,60170,21
+45116,2022,"BMW","330e Sedan",42950,42950,22
+45119,2022,"BMW","X5 xDrive45e",63700,63700,30
+45201,2022,"Volvo","XC90 T8 AWD Recharge ext. Range",65800,72600,35
+46213,2023,"Tesla","Model Y Performance AWD",52490,52490,
+46248,2023,"BMW","X5 xDrive45e",65700,65700,30
+46249,2023,"Chrysler","Pacifica Hybrid",50795,60345,32
+46250,2023,"Hyundai","Santa Fe Plug-in Hybrid",42410,47670,30
+46252,2023,"Jeep","Wrangler 4dr 4xe",54735,69585,21
+46630,2023,"Volvo","XC90 T8 AWD Recharge",71900,79900,32
+47215,2023,"BMW","330e Sedan",44900,44900,22
+47220,2023,"Ford","Escape FWD PHEV",40500,40500,37
+47221,2023,"Kia","Niro Plug-in Hybrid",33840,39590,33
+47229,2023,"Toyota","Prius Prime SE",32350,32350,44
+47276,2024,"Chrysler","Pacifica Hybrid",50765,59495,32
+47278,2024,"Jeep","Wrangler 4dr 4xe",50695,70345,21
+47490,2024,"BMW","330e Sedan",45600,45600,22
+47500,2024,"Toyota","Prius Prime",36225,39670,39
+47501,2024,"Toyota","Prius Prime SE",32975,32975,44
+47505,2024,"Volvo","XC90 T8 AWD Recharge",71900,80100,32
+48656,2025,"Chrysler","Pacifica Hybrid",51055,59785,32
+48663,2025,"Ford","Escape FWD PHEV",38400,38400,37
+48664,2025,"Jeep","Wrangler 4dr 4xe",50695,70345,21
+48666,2025,"Kia","Niro Plug-in Hybrid",34490,40790,33
+48668,2025,"Land Rover","Range Rover P550 PHEV",119900,151600,
+48672,2025,"Mazda","CX-70 4WD PHEV",54400,57450,25
+48673,2025,"Mazda","CX-90 4WD PHEV",49945,57950,25
+48680,2025,"Volvo","XC90 T8 AWD",71900,80700,32
+48703,2025,"Fiat","500e",30500,35500,
+48997,2025,"Toyota","bZ4X LIMITED",41800,41800,
+49023,2025,"Porsche","Cayenne e-Hybrid",97200,97200,29
+49024,2025,"Porsche","Cayenne e-Hybrid Coupe",101200,101200,29
+49025,2025,"Porsche","Cayenne S E-Hybrid",105100,105100,27
+49026,2025,"Porsche","Cayenne S E-Hybrid Coupe",110400,110400,27
+49027,2025,"Porsche","Cayenne Turbo E-Hybrid",157000,157000,24
+49028,2025,"Porsche","Cayenne Turbo E-Hybrid Coupe",161500,161500,24
+49126,2025,"Toyota","bZ4X",37070,37070,
+49129,2025,"Toyota","bZ4X LIMITED AWD",43880,43880,
