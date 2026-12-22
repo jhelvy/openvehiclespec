@@ -4,7 +4,8 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 1 is in progress.** Work through one step at a time. Check it off after
+**Step 2 is complete. Step 3 is next.** Step 1 still needs live EPA access.
+Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
 step 7. Step 8 tests whether separate retail trim rows improve the file.
@@ -92,24 +93,28 @@ and no published price. Compare the pilot with the saved listings.
 
 ### 2. Separate engine configurations before combining trim prices
 
-- [ ] Test city, highway and combined MPG together on gasoline, diesel and non-plug-in hybrid matches.
+- [x] Test city, highway and combined MPG together on gasoline, diesel and non-plug-in hybrid matches.
 
-Start with CarSheet trims currently assigned to several EPA IDs. If a trim
-matches all three ratings on another configuration and the current ID has
-its own exact candidates, flag the weaker match. Check displacement,
-aspiration, body style and transmission where available. Review cases with
-missing or revised ratings separately.
+The MPG-only rule flagged 3,683 IDs. The [engine review](README.md#carsheet-engine-review)
+kept 31 links where engine evidence could not support the exclusion. The
+final rule removed 9,339 links while retaining every previously matched
+EPA ID and CarSheet trim. Ties and trims without an exact match remain
+eligible. Check the review examples before relaxing these safeguards.
 
-The exploratory rule flagged 3,683 IDs. It would change 3,437 price intervals,
-including 1,708 that would narrow by at least $5,000. These counts estimate
-the impact of a rule. A narrower interval alone cannot establish accuracy.
+| Powertrain | IDs with fewer candidates | Narrower MSRP bounds | Narrower by at least $5,000 | Newly single price |
+| --- | ---: | ---: | ---: | ---: |
+| Gasoline | 3,619 | 3,384 | 1,688 | 1,495 |
+| Diesel | 10 | 8 | 0 | 4 |
+| Non-plug-in hybrid | 41 | 32 | 13 | 10 |
+| Total | 3,670 | 3,424 | 1,701 | 1,509 |
 
-**Check** the [2024 Dodge Durango AWD, ID 47425](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47425).
-The 5.7 L version gets 14 city, 22 highway and 17 combined MPG. Its three
-CarSheet R/T trims span $53,270–$59,770. The present upper bound of $107,200
-comes from a Hellcat. Verify that the 13 and 15 MPG SRT trims stay with
-IDs 47426 and 47427 respectively. Review a sample across makes and years
-before applying the rule broadly.
+The [2024 Dodge Durango AWD, ID 47425](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47425)
+now spans $53,270–$59,770. The SRT trims stay with 47426 and 47427.
+Across the file, 1,679 lower bounds rose and 2,010 upper bounds fell.
+Agreement among remaining candidates supplied 1,524 trim labels, 2,530
+horsepower values, 1,814 curb weights and 3,015 CarSheet ranges. No
+populated fields became missing. All EPA fields and plug-in rows stayed
+unchanged. A narrower interval alone cannot establish accuracy.
 
 ### 3. Use the right PHEV range during matching
 

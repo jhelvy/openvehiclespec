@@ -65,8 +65,8 @@ Every PHEV has at least a price or an electric-only range.
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | At least one price or price interval excluding listed prices | 22,274 |
 | Any price including listed prices | 22,475 |
-| One price | 8,175 |
-| Different low and high prices | 14,099 |
+| One price | 9,684 |
+| Different low and high prices | 12,590 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -165,22 +165,57 @@ estimate the number of distinct retail trims.
    electric miles for plug-ins or equal positive combined fuel economy for
    other vehicles. Never borrow a different model year. Engine displacement,
    wheel packages and options can still differ.
-4. **Link EV Compare directly.** Read the EPA ID from the FuelEconomy.gov
+4. **Separate shared CarSheet trims.** For gasoline, diesel and non-plug-in
+   hybrids, compare positive city, highway and combined MPG with EPA's
+   `city08`, `highway08` and `comb08`. Remove a mismatch only if the trim
+   matches all three ratings on another EPA ID and the current ID has a
+   trim matching all three. Both exact matches must pass the engine checks
+   [described below](#carsheet-engine-review). Keep ties and trims with
+   missing ratings or no exact match.
+5. **Link EV Compare directly.** Read the EPA ID from the FuelEconomy.gov
    sticker or range reference. Reject conflicting IDs. Require a BEV with
    matching year, make and drive, allowing EV Compare AWD for EPA 4WD.
    When EPA reports range, require the same mileage. No name guessing.
-5. **Handle ambiguity.** Only report a trim or physical specification if all
+6. **Handle ambiguity.** Only report a trim or physical specification if all
    candidates for that source agree, including missingness. Keep minimum and
    maximum prices separately. A missing price makes that source's bounds
    unavailable. Prefer manufacturer bounds, then
    complete EV Compare bounds because of the direct ID link, then CarSheet
    and finally EPA individual listings. Never average across trims.
-6. **Keep range definitions separate.** Use positive EPA `range` for BEVs
+7. **Keep range definitions separate.** Use positive EPA `range` for BEVs
    and positive integer `rangeA` for PHEVs whose second fuel is electricity.
    For PHEVs this is charge-depleting distance. Gasoline may also be used
    when `phevBlended` is true. Fall back only to agreed CarSheet electric
    miles. CarSheet's general range can exceed 1,000 miles for plug-ins, so
    it never supplies electric miles.
+
+### CarSheet engine review
+
+CarSheet has no separate displacement field. When a trim explicitly gives
+liters such as `2.5L`, check that value against EPA's `displ` when available.
+An EPA turbocharger (`tCharger`) or supercharger (`sCharger`) flag requires
+corresponding CarSheet aspiration evidence. Twincharged engines support
+both flags. A blank EPA flag leaves that check open. These checks determine
+whether an MPG match can justify removing a weaker link. An exact MPG tie
+can still leave multiple engines in the candidate set.
+
+For example, the 2024 Dodge Durango AWD (ID 47425) previously included
+six SRT trims, bringing its upper price to $107,200. The three remaining
+R/T trims agree on 360 horsepower. Each SRT trim also retains its own match.
+
+| EPA ID | Engine | City / highway / combined MPG | CarSheet trims | MSRP bounds |
+| ---: | --- | --- | --- | ---: |
+| 47425 | 5.7 L | 14 / 22 / 17 | R/T | $53,270–$59,770 |
+| 47426 | 6.2 L | 12 / 17 / 13 | SRT Hellcat | $95,995–$107,200 |
+| 47427 | 6.4 L | 13 / 19 / 15 | SRT 392 | $74,995–$86,200 |
+
+The rule also separates the 2005 Jaguar X-Type manual 2.5 L and 3.0 L
+(20725 and 20727), the 2018 Chevrolet Cruze automatic diesel sedan and
+hatchback (39328 and 39337) and the 2019 Honda Insight Touring (40352)
+from the EX and LX (40351). Some cases stay unresolved. The 2022 Hyundai
+Sonata SEL shares all three ratings with turbocharged trims (43975).
+The 2025 Kona N Line lacks MPG ratings in CarSheet, so it remains a
+candidate for both front-wheel-drive configurations (47952 and 47953).
 
 ### Reviewed exceptions and conflicting values
 

@@ -60,6 +60,28 @@ reviewed_phev <- function(make, model, year, trim) {
   )
 }
 
+# Only discard a shared trim when both the trim and the EPA ID have a
+# better match. Keep MPG ties even if the engine evidence is ambiguous.
+separate_engines <- function(candidates) {
+  candidates |>
+    mutate(
+      exact_mpg = powertrain %in% c("gasoline", "diesel", "hev") &
+        coalesce(
+          city08 > 0 & highway08 > 0 & comb08 > 0 &
+            city08 == city_fuel_economy_mpg & highway08 == highway_fuel_economy_mpg &
+            comb08 == combined_fuel_economy_mpg,
+          FALSE
+        ),
+      trim_liters = as.numeric(str_match(trim, "\\b([0-9]\\.[0-9]) ?[Ll]\\b")[, 2]),
+      supported = exact_mpg & coalesce(trim_liters == displ, TRUE) &
+        (!tCharger %in% "T" | engine_aspiration %in%
+          c("Turbocharged", "Turbodiesel", "Twin-Turbo", "Quad-Turbo", "Twincharged")) &
+        (!sCharger %in% "S" | engine_aspiration %in% c("Supercharged", "Twincharged"))
+    ) |>
+    mutate(trim_matched = any(supported), .by = carsheet_id) |>
+    filter(exact_mpg | !trim_matched | !any(supported), .by = id)
+}
+
 match_carsheet <- function(epa, cars) {
   keys <- epa |>
     transmute(
@@ -70,7 +92,8 @@ match_carsheet <- function(epa, cars) {
       doors = str_match(str_to_lower(model), "\\b([2-5])[- ]?dr\\b")[, 2],
       gearbox = str_extract(str_to_lower(trany), "^(automatic|manual)"),
       cyl = if_else(powertrain %in% c("bev", "fcev"), 0, cylinders),
-      base_name = name_key(baseModel), comb08, epa_electric_mi
+      base_name = name_key(baseModel), city08, highway08, comb08, epa_electric_mi,
+      displ, tCharger, sCharger
     )
 
   # Older EPA records often combine AWD and 4WD in one drive category.
@@ -88,7 +111,8 @@ match_carsheet <- function(epa, cars) {
   cars |>
     transmute(
       carsheet_id, year, drivetrain, trim, msrp, horsepower, curb_weight_lbs,
-      combined_fuel_economy_mpg, body_style, num_doors,
+      city_fuel_economy_mpg, highway_fuel_economy_mpg, combined_fuel_economy_mpg,
+      engine_aspiration, body_style, num_doors,
       reviewed = reviewed_phev(make, model, year, trim),
       brand = name_key(make), name = name_key(coalesce(reviewed, model)), gearbox = transmission,
       powertrain = case_when(
@@ -129,6 +153,7 @@ match_carsheet <- function(epa, cars) {
       )
     ) |>
     filter(rule == "model" | !any(rule == "model"), .by = id) |>
+    separate_engines() |>
     summarise(
       carsheet_match = if (any(!is.na(reviewed))) "reviewed_phev" else first(rule),
       carsheet_n = n(),
