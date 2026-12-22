@@ -1,6 +1,6 @@
 # Open Vehicle Spec
 
-[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/vehicles.parquet) · [Source files](data-raw/) · [Build scripts](code/)
+[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/vehicles.parquet) · [Source files](data-raw/) · [Build scripts](code/) · [Harmonization roadmap](ROADMAP.md)
 
 Open Vehicle Spec adds prices, driving range and other specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).

@@ -1,0 +1,224 @@
+# Open Vehicle Spec harmonization roadmap
+
+Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
+and make each added value traceable to its source. The [README](README.md)
+describes the current release. This plan describes proposed changes.
+
+**Start with step 1.** Work through one step at a time. Check it off after
+testing the change, reviewing the affected EPA IDs and documenting the
+decision in the README. Keep the current one-row-per-EPA-ID format through
+step 7. Step 8 tests whether separate retail trim rows improve the file.
+Reserve individual web lookups for the gaps left at the end.
+
+## Baseline for comparing builds
+
+The December 22, 2026 review used the August 13, 2025 EPA archive. It has
+48,671 configurations and 126 output columns. Only 10 configurations are
+from model year 2026. Recalculate these counts after refreshing the archive.
+
+| EPA configurations | Total | MSRP or interval | Listed price only | No price |
+| --- | ---: | ---: | ---: | ---: |
+| Battery electric (BEV) | 1,107 | 531 | 238 | 338 |
+| Plug-in hybrid (PHEV) | 404 | 273 | 30 | 101 |
+| All plug-ins | 1,511 | 804 | 268 | 439 |
+
+Counting listed prices gives 70.9% plug-in coverage. All 404 PHEVs have
+charge-depleting distance, but only 140 have an identified electric-only
+upper bound. Of the 264 missing that bound, 84 also lack a price.
+Start there when collecting individual EPA listings.
+
+For each change, compare builds on the same inputs before refreshing sources.
+Record gains, losses and changed values separately. Add a test for a match
+we want and a similar one we should reject. Run the [offline build and
+tests](README.md#rebuild-and-test) and verify that all original EPA fields
+survive. Count distinct EPA IDs throughout so a future trim split cannot
+inflate coverage.
+
+## Execution checklist
+
+### 1. Collect individual FuelEconomy.gov listings
+
+- [ ] Expand the [156 saved listings](data-raw/epa-listings.csv) into a repeatable collection process.
+
+First check for a bulk source or documented endpoint with MSRP bounds and
+electric-only range. If needed, fetch [individual pages by EPA ID](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).
+Pilot the 84 PHEVs missing both fields, then cover the remaining plug-ins
+and other powertrains. Keep collection separate from the offline build.
+
+Cache successful responses locally with URL, EPA ID, retrieval date and
+status. Request new, failed or revised records on later runs. Check the
+year, make and model in the correct vehicle section, especially on comparison
+pages. Distinguish a missing field from a failed request. Retain the last
+good extract during outages.
+
+**Check** that a second run skips unchanged pages, a maintenance page cannot
+erase good data and the output distinguishes a single price, an interval
+and no published price. Compare the pilot with the saved listings.
+
+### 2. Separate engine configurations before combining trim prices
+
+- [ ] Test city, highway and combined MPG together on gasoline, diesel and non-plug-in hybrid matches.
+
+Start with CarSheet trims currently assigned to several EPA IDs. If a trim
+matches all three ratings on another configuration and the current ID has
+its own exact candidates, flag the weaker match. Check displacement,
+aspiration, body style and transmission where available. Review cases with
+missing or revised ratings separately.
+
+The exploratory rule flagged 3,683 IDs. It would change 3,437 price intervals,
+including 1,708 that would narrow by at least $5,000. These counts estimate
+the impact of a rule. A narrower interval alone cannot establish accuracy.
+
+**Check** the [2024 Dodge Durango AWD, ID 47425](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47425).
+The 5.7 L version gets 14 city, 22 highway and 17 combined MPG. Its three
+CarSheet R/T trims span $53,270–$59,770. The present upper bound of $107,200
+comes from a Hellcat. Verify that the 13 and 15 MPG SRT trims stay with
+IDs 47426 and 47427 respectively. Review a sample across makes and years
+before applying the rule broadly.
+
+### 3. Use the right PHEV range during matching
+
+- [ ] Bring EPA listing distances into candidate selection before summarizing CarSheet trims.
+
+Compare like measurements. Keep electric-only miles, charge-depleting miles
+that can include gasoline use, and total range separate. Preserve unknown
+electric-only values for blended PHEVs without evidence. Avoid a general
+one-mile tolerance.
+
+**Check** the [2023 Volvo XC60 T8, ID 46629](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46629).
+EPA gives 0–35 electric-only miles, 36 blended miles and an MSRP interval
+of $57,200–$66,950. Matching only on 36 miles currently retains just the
+$74,150 Polestar Engineered trim. Recover the 35-mile candidates and verify
+the Polestar trim separately. Retest the 2012 Prius Plug-in (6 versus 11
+miles) and 2018–2021 Honda Clarity (47 versus 48).
+
+### 4. Record reviewed matches in a crosswalk
+
+- [ ] Create `data-raw/crosswalk.csv` for decisions about which source records belong to which vehicles.
+
+Use one row per reviewed link. Record `epa_id`, `source`, `source_id`,
+`decision` (include or exclude), `reason`, `reference_url` and `reviewed_date`.
+Add `ovs_id` for trim-specific decisions if step 8 proceeds. Keep general
+matching rules in code. Move individual exceptions out of code as they
+are reviewed. Preserve earlier decisions when a review changes one.
+
+**Check** that each ID resolves, conflicting active decisions fail validation
+and migrating existing exceptions reproduces the same matches. An explicit
+exclusion must survive subsequent automatic matching.
+
+### 5. Resolve EV variants by manufacturer
+
+- [ ] Start with Rivian, then prioritize makes by outstanding gaps after steps 1–4.
+
+| Make | Missing plug-in prices at baseline |
+| --- | ---: |
+| Rivian | 67 |
+| BMW | 42 |
+| Tesla | 39 |
+| Porsche | 28 |
+| Ford | 27 |
+| Mercedes-Benz | 26 |
+| Volvo | 19 |
+| Audi | 16 |
+| Ferrari | 12 |
+| MINI | 9 |
+
+Rivian accounts for 34 R1T and 33 R1S gaps. Extract `battery_pack`,
+`motor_count`, `wheel_size_in`, `performance_variant` and `drivetrain`
+where supported. Keep the original labels. For example, compare EPA's
+R1T Dual Large (21in) and (22in) with CarSheet's Adventure w/Dual-Motor,
+Large Pack. Verify the drive terminology and whether wheel options cost extra.
+
+**Check** that Large and Max packs stay separate, as do standard and
+performance versions. If only a common starting price is supported, keep
+it as a listed price and leave the wheel-specific MSRP unknown.
+
+### 6. Expose match quality and conflicting evidence
+
+- [ ] Define and document the following fields before adding them to the public file.
+
+| Proposed field | What a user should be able to tell |
+| --- | --- |
+| `match_method`, `match_quality` | Which rule linked the record and which identifying features agreed or remain uncertain. |
+| `msrp_type`, `msrp_n_sources` | Whether the price is trim-specific, an observed interval or a starting price, and how many distinct sources support it. |
+| `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
+| `manually_reviewed` | Whether a recorded review covers the match. |
+
+**Check** the 58 plug-ins with both a listed price and selected MSRP bounds.
+In 19 cases the listed price falls outside those bounds. Review trim coverage,
+price dates, destination fees and options before calling a difference a conflict.
+Treat missing evidence separately from agreement. Retain source values and
+document why one was selected.
+
+### 7. Produce a data quality report on each build
+
+- [ ] Generate a Markdown summary from the saved inputs and previous release.
+
+Report coverage by model year, make and powertrain for price, each range
+measure, horsepower and battery capacity. List new EPA IDs awaiting matches,
+ambiguous links, conflicting sources and changed or lost values. Separate
+changes to the EPA population from changes to matching rules.
+
+**Check** that totals reconcile to the Parquet file, repeated builds on
+identical inputs produce no changes and the first run can establish a
+baseline without a previous release.
+
+### 8. Pilot separate trim rows and stable Open Vehicle Spec IDs
+
+- [ ] Prototype a trim-level file and review its effects before changing the public row definition.
+
+One EPA configuration can describe several retail trims with identical
+fuel economy and different prices or equipment. Keep the original EPA
+`id` unchanged for joins. Introduce a unique, persistent `ovs_id` for
+each Open Vehicle Spec row. The following IDs are illustrative. The
+prices come from the [manufacturer extract](data-raw/manufacturer.csv).
+
+| EPA `id` | Proposed `ovs_id` | Model year and vehicle | Trim | MSRP |
+| ---: | --- | --- | --- | ---: |
+| 48666 | OVS-000001 | 2025 Kia Niro Plug-in Hybrid | EX | $34,490 |
+| 48666 | OVS-000002 | 2025 Kia Niro Plug-in Hybrid | SX Touring | $40,790 |
+
+- Split only when evidence identifies distinct trims and ties each to the
+  EPA configuration. Two prices alone cannot identify two trims. Multiple
+  sources describing the same trim contribute to one row.
+- Retain one configuration row when trims are unresolved. Mark row scope
+  explicitly. Once split, omit the parent summary from trim counts and
+  keep configuration-level price bounds distinct from trim prices.
+- Maintain a persistent ID registry. Row order, revised prices, spelling
+  corrections and new sources must leave existing IDs stable. Retire IDs
+  on splits or merges and record successor links. Never recycle IDs.
+- Repeat shared EPA fields exactly. Assign trim-specific features only
+  where supported. Keep a single public Parquet file and document how
+  to recover the EPA-level view and count vehicles without double counting.
+
+**Check** uniqueness of `ovs_id`, coverage of every original EPA `id`,
+stability after reordering and refreshing, and recovery of the original
+EPA columns by ID. Test the Kia split, an unresolved vehicle and a trim
+with two sources. Publish a migration example before changing the format.
+
+### 9. Fill remaining gaps with individual web sources
+
+- [ ] Use the quality report to choose missing fields that remain after the repeatable collection and matching steps.
+
+Maintain a growing `data-raw/manual-values.csv`. Where the crosswalk
+records a match decision, this file records **one observed value per
+vehicle, field and source**. A source covering just one vehicle is useful.
+Prefer a manufacturer price sheet, specification page or official label.
+
+| Proposed columns | What to record |
+| --- | --- |
+| `epa_id`, `ovs_id` | Always identify the EPA configuration. Include the project ID when the fact applies to a specific trim. |
+| `year`, `make`, `model`, `trim` | Vehicle identity as a check against the source. Leave trim blank for configuration-wide facts. |
+| `field`, `value`, `unit` | One named measurement, such as MSRP in USD, electric-only range in miles or battery capacity in kWh. |
+| `source_name`, `source_url`, `source_date`, `accessed_date` | Publisher, direct link, publication date if available and date consulted. |
+| `notes` | Page or table, trim applicability, price exclusions, range definition and any conversion or correction. |
+
+Append new evidence and retain prior observations. Validate IDs, field names,
+units and scope. Fill only missing values automatically. Send disagreements
+to review and record the decision. Keep each selected value traceable to
+its CSV entry. Leave unverified values missing.
+
+**Check** that a price for one trim cannot spread to its siblings, a range
+entry cannot change another field and a later automated source cannot
+silently overwrite a conflicting observation. Rebuild and update the
+quality report after each batch.
