@@ -1,0 +1,28 @@
+# Run from the repository root. This build never uses the network.
+source("code/harmonize.R")
+
+source("code/sources.R")
+epa <- read_epa("data-raw/vehicles.csv")
+cars <- arrow::read_parquet("data-raw/carsheet.parquet")
+ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
+stopifnot(nrow(epa) > 0, nrow(cars) > 0, nrow(ev$models) == ev$count, ev$count > 0)
+
+vehicles <- harmonize(epa, cars, ev$models)
+dir.create("data", showWarnings = FALSE)
+output <- "data/vehicles.parquet"
+tmp <- tempfile(tmpdir = "data")
+arrow::write_parquet(vehicles, tmp, compression = "zstd")
+check <- arrow::read_parquet(tmp)
+stopifnot(
+  identical(names(check), names(vehicles)),
+  all(vapply(names(epa), function(key) identical(check[[key]], epa[[key]]), logical(1)))
+)
+stopifnot(file.rename(tmp, output))
+
+vehicles |>
+  summarise(
+    records = n(), carsheet = sum(carsheet_n > 0), evcompare = sum(evcompare_n > 0),
+    priced = sum(!is.na(msrp_min_usd)), single_price = sum(!is.na(msrp_usd)),
+    electric_range = sum(!is.na(electric_range_mi)), .by = powertrain
+  ) |>
+  print(width = Inf)

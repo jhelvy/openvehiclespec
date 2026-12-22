@@ -1,0 +1,156 @@
+vi,source_key,output_name,label,type,unit
+0,make_name,make,Make,character,
+1,model_name,model,Model,character,
+2,year,year,Year,integer,
+3,trim_name,trim,Trim,character,
+4,msrp,msrp,MSRP,numeric,$
+5,invoice_price,invoice_price,Invoice Price,numeric,$
+6,used_price,used_price,Used Price,numeric,$
+7,used_new_price,used_new_price,Used/New Price,numeric,$
+8,body_style,body_style,Body Style,character,
+9,body_size,body_size,Body Size,character,
+10,num_doors,num_doors,Number of Doors,integer,
+11,cylinders,cylinders,Cylinders,character,
+12,aspiration,engine_aspiration,Engine Aspiration,character,
+13,drivetrain,drivetrain,Drivetrain,character,
+14,transmission_type,transmission,Transmission,character,
+15,cvt,cvt,CVT,logical,
+16,paddle_shifters,paddle_shifters,Paddle Shifters,logical,
+17,tiptronic,tiptronic,Tiptronic,logical,
+18,limited_slip_diff,limited_slip_diff,Limited-Slip Differential,logical,
+19,ev_recharge_time,full_recharge_time_hours,Full Recharge Time,numeric,hours
+20,ride_adj_suspension,ride_adj_suspension,Ride-Adjustable Suspension,logical,
+21,horsepower,horsepower,Horsepower,numeric,bhp
+22,torque,torque_ft_lbs,Torque,numeric,lbft
+23,power_to_weight_ratio,power_to_weight_ratio_bhp_per_lb,Power-to-Weight Ratio,numeric,bhp/lb
+24,towing_capacity,towing_capacity_lbs,Towing Capacity,numeric,lbs
+25,payload_capacity,payload_capacity_lbs,Payload Capacity,numeric,lbs
+26,highway_fuel_economy,highway_fuel_economy_mpg,Highway Fuel Economy,numeric,mpg
+27,city_fuel_economy,city_fuel_economy_mpg,City Fuel Economy,numeric,mpg
+28,combined_fuel_economy,combined_fuel_economy_mpg,Combined Fuel Economy,numeric,mpg
+29,fuel_capacity,fuel_capacity_gal,Fuel Capacity,numeric,gal
+30,range,range_mi,Range,numeric,mi
+31,epa_electricity_range,electric_range_mi,Electric Range,numeric,mi
+32,fuel_type,fuel_type,Fuel Type,character,
+33,fuel_grade,gasoline_fuel_grade,Gasoline Fuel Grade,character,
+34,passenger_capacity,passenger_capacity,Passenger Capacity,integer,seats
+35,cargo_capacity,cargo_capacity_cu_ft,Cargo Capacity,numeric,ft³
+36,max_cargo_capacity,max_cargo_capacity_cu_ft,Max Cargo Capacity,numeric,ft³
+37,front_head_room,front_headroom_in,Front Headroom,numeric,in
+38,front_leg_room,front_legroom_in,Front Legroom,numeric,in
+39,front_shoulder_room,front_shoulder_room_in,Front Shoulder Room,numeric,in
+40,front_hip_room,front_hip_room_in,Front Hip Room,numeric,in
+41,rear_head_room,rear_headroom_in,Rear Headroom,numeric,in
+42,rear_leg_room,rear_legroom_in,Rear Legroom,numeric,in
+43,power_driver_seat,power_driver_seat,Power Driver Seat,logical,
+44,power_passenger_seat,power_passenger_seat,Power Front-Passenger Seat,logical,
+45,leather_seats,leather_seats,Leather Seats,logical,
+46,heated_driver_seat,heated_driver_seat,Heated Driver Seat,logical,
+47,heated_passenger_seat,heated_passenger_seat,Heated Front-Passenger Seat,logical,
+48,ventilated_driver_seat,ventilated_driver_seat,Ventilated Driver Seat,logical,
+49,ventilated_passenger_seat,ventilated_passenger_seat,Ventilated Front-Passenger Seat,logical,
+50,driver_seat_adjustability,driver_seat_adjustability_way,Driver Seat Adjustability,numeric,-way
+51,passenger_seat_adjustability,passenger_seat_adjustability_way,Passenger Seat Adjustability,numeric,-way
+52,curb_weight,curb_weight_lbs,Curb Weight,numeric,lbs
+53,vehicle_length,vehicle_length_in,Vehicle Length,numeric,in
+54,vehicle_width,vehicle_width_in,Vehicle Width,numeric,in
+55,vehicle_height,vehicle_height_in,Vehicle Height,numeric,in
+56,wheelbase,wheelbase_in,Wheelbase,numeric,in
+57,ground_clearance,ground_clearance_in,Ground Clearance,numeric,in
+58,front_curtain_airbags,front_curtain_airbags,Front Curtain Airbags,logical,
+59,rear_curtain_airbags,rear_curtain_airbags,Rear Curtain Airbags,logical,
+60,sca_rollover_sensor,sca_rollover_sensor,SCA Rollover Sensor,logical,
+61,front_side_airbags,front_side_airbags,Front Side Airbags,logical,
+62,rear_side_airbags,rear_side_airbags,Rear Side Airbags,logical,
+63,breaking_assist,breaking_assist,Breaking Assist,logical,
+64,automatic_emergency_breaking,automatic_emergency_breaking,Automatic Emergency Breaking,logical,
+65,blind_spot_warning,blind_spot_warning,Blind Spot Warning,logical,
+66,lane_departure_warning,lane_departure_warning,Lane Departure Warning,logical,
+67,post_collision_breaking,post_collision_breaking,Post-Collision Braking,logical,
+68,collision_avoidance_assist,collision_avoidance_assist,Collision Avoidance Assist,logical,
+69,emergency_trunk_release,emergency_trunk_release,Emergency Trunk Release,logical,
+70,iihs_sm_overlap_driver_side,iihs_sm_overlap_driver_side,Small Overlap Driver-Side,character,
+71,iihs_sm_overlap_passenger_side,iihs_sm_overlap_passenger_side,Small Overlap Passenger-Side,character,
+72,iihs_md_overlap_driver_side,iihs_md_overlap_driver_side,Moderate Overlap Driver-Side,character,
+73,iihs_side_crash,iihs_side_crash,Side Crash,character,
+74,iihs_roof_strength,iihs_roof_strength,Roof Strength,character,
+75,iihs_head_restraints,iihs_head_restraints,Head Restraints (rear crash),character,
+76,warranty_basic_miles,warranty_basic_miles,Basic Miles,numeric,mi.
+77,warranty_basic_years,warranty_basic_years,Basic Years,numeric,years
+78,warranty_drivetrain_miles,warranty_drivetrain_miles,Drivetrain Miles,numeric,mi.
+79,warranty_drivetrain_years,warranty_drivetrain_years,Drivetrain Years,numeric,years
+80,warranty_roadside_miles,warranty_roadside_miles,Roadside Assistance Miles,numeric,mi.
+81,warranty_roadside_years,warranty_roadside_years,Roadside Assistance Years,numeric,years
+82,warranty_maintenance_miles,warranty_maintenance_miles,Free Maintenance Miles,numeric,mi.
+83,warranty_maintenance_years,warranty_maintenance_years,Free Maintenance Years,numeric,years
+84,warranty_hybrid_electric_miles,warranty_hybrid_electric_miles,Hybrid/Electric Components Miles,numeric,mi.
+85,warranty_hybrid_electric_years,warranty_hybrid_electric_years,Hybrid/Electric Components Years,numeric,years
+86,warranty_ev_battery_miles,warranty_ev_battery_miles,EV Battery Miles,numeric,mi.
+87,warranty_ev_battery_years,warranty_ev_battery_years,EV Battery Years,numeric,years
+88,warranty_rust_miles,warranty_rust_miles,Rust Miles,numeric,mi.
+89,warranty_rust_years,warranty_rust_years,Rust Years,numeric,years
+90,bluetooth,bluetooth,Bluetooth,logical,
+91,apple_carplay,apple_carplay,Apple CarPlay,logical,
+92,android_auto,android_auto,Android Auto,logical,
+93,navigation_system,navigation_system,Navigation System,logical,
+94,nav_w_realtime_traffic,nav_w_realtime_traffic,Nav w/ Real-Time Traffic,logical,
+95,compass,compass,Compass,logical,
+96,tire_pressure_monitoring,tire_pressure_monitoring,Tire Pressure Monitoring,logical,
+97,trip_computer,trip_computer,Trip Computer,logical,
+98,outdoor_temperature_gauge,outdoor_temperature_gauge,Outdoor Temperature Gauge,logical,
+99,boost_gauge,boost_gauge,Boost Gauge,logical,
+100,transmission_temperature_gauge,transmission_temperature_gauge,Transmission Temperature Gauge,logical,
+101,heads_up_display,heads_up_display,Heads Up Display,logical,
+102,power_outlets,power_outlets,Power Outlets,logical,
+103,wireless_charging,wireless_charging,Wireless Charging,logical,
+104,rear_cupholders,rear_cupholders,Rear Cupholders,logical,
+105,video_system,video_system,Video System,logical,
+106,keyless_ignition,keyless_ignition,Keyless Ignition,logical,
+107,remote_engine_start,remote_engine_start,Remote Engine Start,logical,
+108,remote_door_unlock,remote_door_unlock,Remote Door Unlock,logical,
+109,hands_free_entry,hands_free_entry,Hands-Free Entry,logical,
+110,rear_view_camera,rear_view_camera,Rear View Camera,logical,
+111,side_view_camera,side_view_camera,Side View Camera,logical,
+112,front_view_camera,front_view_camera,Front View Camera,logical,
+113,dual_zone_ac,dual_zone_ac,Air Conditioning: Dual Zones,logical,
+114,ac_sun_sensor,ac_sun_sensor,Air Conditioning: Sun Sensor,logical,
+115,adjustable_pedals,adjustable_pedals,Adjustable Pedals,logical,
+116,heated_steering_wheel,heated_steering_wheel,Heated Steering Wheel,logical,
+117,telescopic_steering_wheel,telescopic_steering_wheel,Telescopic Steering Wheel,logical,
+118,tilting_steering_wheel,tilting_steering_wheel,Tilting Steering Wheel,logical,
+119,stability_control,stability_control,Stability Control,logical,
+120,traction_control,traction_control,Traction Control,logical,
+121,cruise_control,cruise_control,Cruise Control,logical,
+122,adaptive_cruise_control,adaptive_cruise_control,Adaptive Cruise Control,logical,
+123,hill_start_assist,hill_start_assist,Hill Start Assist,logical,
+124,descent_control,descent_control,Descent Control,logical,
+125,brake_drying,brake_drying,Brake Drying,logical,
+126,parking_assist,parking_assist,Parking Assist,logical,
+127,automatic_parking_assist,automatic_parking_assist,Automatic Parking Assist,logical,
+128,power_windows,power_windows,Power Windows,logical,
+129,rear_spoiler,rear_spoiler,Rear Spoiler,logical,
+130,roof_rack,roof_rack,Roof Rack,logical,
+131,sunroof,sunroof,Sunroof,logical,
+132,spare_tire,spare_tire,Spare Tire,logical,
+133,front_tow_hooks,front_tow_hooks,Front Tow Hooks,logical,
+134,rear_tow_hooks,rear_tow_hooks,Rear Tow Hooks,logical,
+135,convertible_roof,convertible_roof,Convertible Roof,logical,
+136,heated_windshield,heated_windshield,Heated Windshield,logical,
+137,rain_sensing_wipers,rain_sensing_wipers,Rain-Sensing Wipers,logical,
+138,speed_sensitive_wipers,speed_sensitive_wipers,Speed-Sensitive Wipers,logical,
+139,rear_wipers,rear_wipers,Rear Wipers,logical,
+140,rear_defogger,rear_defogger,Rear Defogger,logical,
+141,alarm_system,alarm_system,Alarm System,logical,
+142,two_stage_unlocking,two_stage_unlocking,2-stage Unlocking,logical,
+143,engine_immobilizer,engine_immobilizer,Engine Immobilizer,logical,
+NA,record_id,carsheet_id,CarSheet Record ID,character,
+NA,trim_name[0],trim_short,Trim (short),character,
+NA,horsepower[rpm],horsepower_rpm,Horsepower RPM,numeric,rpm
+NA,torque[rpm],torque_rpm,Torque RPM,numeric,rpm
+NA,iihs_sm_overlap_driver_side[0],iihs_sm_overlap_driver_side_score,Small Overlap Driver-Side (score),integer,0-4
+NA,iihs_sm_overlap_passenger_side[0],iihs_sm_overlap_passenger_side_score,Small Overlap Passenger-Side (score),integer,0-4
+NA,iihs_md_overlap_driver_side[0],iihs_md_overlap_driver_side_score,Moderate Overlap Driver-Side (score),integer,0-4
+NA,iihs_side_crash[0],iihs_side_crash_score,Side Crash (score),integer,0-4
+NA,iihs_roof_strength[0],iihs_roof_strength_score,Roof Strength (score),integer,0-4
+NA,iihs_head_restraints[0],iihs_head_restraints_score,Head Restraints (rear crash) (score),integer,0-4
+NA,derived,powertrain,Derived Powertrain,character,
