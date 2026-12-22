@@ -129,7 +129,7 @@ in the original fields. The following fields are added.
 | `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
 | `total_range_mi`, `charge_depleting_range_mi` | Positive EPA `range` for BEVs and PHEVs, and EPA `rangeA` in electric operation for PHEVs, respectively. Total already includes travel with a charged battery. |
 | `epa_listing_electric_mi`, `all_electric_range_mi` | Upper end of the individual listing's electric-only range and the selected electric-only distance. BEVs use EPA `range`. PHEVs use the listing, then `rangeA` only if `phevBlended` is false. |
-| `carsheet_match` | `model`, `base_rating`, `reviewed_phev` or missing. Filter to `model` to omit the broader matches. |
+| `carsheet_match` | `model`, `base_rating` or missing for automatic matches. A row with an explicitly included trim gets `reviewed_phev` for plug-in hybrids or `reviewed` otherwise. See the [crosswalk](#reviewed-carsheet-links) for individual decisions. |
 | `carsheet_n`, `evcompare_n` | Number of candidate source rows. Zero means no accepted match. |
 | `carsheet_ids`, `evcompare_ids` | Sorted source IDs separated by a vertical bar. Look them up in `carsheet_id` or EV Compare's `id`. |
 | `carsheet_trim`, `evcompare_trim` | Source trim label when candidates agree. |
@@ -150,7 +150,7 @@ estimate the number of distinct retail trims.
    natural gas and conventional gasoline. Unclassified records stay in the file.
    On the CarSheet side, separate flex fuel from gasoline. When the powertrain
    is missing, a cylinder description and positive electric range together
-   suggest a PHEV. Leave other unknowns unmatched.
+   suggest a PHEV. Leave other unknowns unmatched unless a [reviewed link](#reviewed-carsheet-links) identifies a PHEV.
 2. **Match the CarSheet configuration.** Require equal year, make, model,
    powertrain, drive, manual or automatic transmission, and cylinder count
    (ignored for BEVs and fuel cells). Lowercase names and keep only ASCII
@@ -248,22 +248,43 @@ also extends the upper bound for ID 44268 from $61,750 to $69,500.
 Its 18-mile rating keeps it separate from the 35-mile Extended Range
 version (ID 45200, up to $70,000).
 
-### Reviewed exceptions and conflicting values
+### Reviewed CarSheet links
 
-- **CarSheet.** Fill missing plug-in classifications and align names for
-  Chevrolet Volt (2011–2017), Cadillac ELR (2014 and 2016, excluding Sport),
-  Ford Fusion Energi (2013–2019), C-Max Energi (2013–2017), Toyota Prius
-  Plug-in (2012–2015), Prius Prime (2017 and 2024), Honda Accord Plug-In
-  Hybrid (2014), Clarity plug-in trims (2018–2021) and Hyundai Sonata
-  Plug-in Hybrid (2016–2017). Split the 2024 Prius Prime SE from XSE and
-  XSE Premium. Require exact normalized model matches after these changes
-  and retain the configuration checks. No blanket range tolerance applies.
-- **Prices.** The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
-  starts at $34,490 at Kia and DriveClean. AFDC lists $34,390. Keep all
-  source values and select Kia's $34,490–$40,790 bounds. Exclude conflicting
-  DriveClean observations for Audi ID 48682, the apparent gasoline price for
-  Mazda ID 49030 and the unconfirmed Range Rover price for ID 48668.
-  A single listing cannot establish a trim interval.
+The [crosswalk](data-raw/crosswalk.csv) records decisions about individual
+EPA and CarSheet pairs. The first review includes 61 trims across 35 PHEV
+configurations. It covers the Volt, ELR, Fusion Energi, C-Max Energi, Prius
+Plug-in, Prius Prime, Accord Plug-In Hybrid, Clarity and Sonata Plug-in
+Hybrid. All 61 lack a CarSheet powertrain label. Their combined ratings
+agree with EPA gasoline MPG in 55 cases and electric MPGe in six.
+
+Four exclusions keep the 2016 ELR Base off the Sport record and separate
+the 2024 Prius Prime SE from the XSE and XSE Premium. For example, the SE
+matches the 52 MPG rating on EPA ID 47501. Its exclusion from the 48 MPG
+record 47500 still applies if a later CarSheet refresh fills in its missing
+powertrain and makes it eligible for an automatic match.
+
+To review a link, append one row with the EPA `epa_id`, `source` (currently
+only `carsheet`), `source_id` from `carsheet_id`, `decision`, `reason`,
+`reference_url` and `reviewed_date` in YYYY-MM-DD format. Keep earlier rows.
+The latest date for each `(epa_id, source, source_id)` determines the decision.
+Duplicate dates for the same pair, unresolved IDs and incomplete reviews
+stop the build.
+
+- `include` treats the pair as a model match and can supply a missing PHEV
+  label. The build stops if year, make, drive, transmission, cylinders,
+  body, doors or plug-in range fail the usual checks. The engine comparison
+  cannot discard an included trim.
+- `exclude` removes the pair before choosing between model and base model
+  matches. Other trims and other EPA IDs remain eligible.
+
+### Conflicting prices
+
+The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
+starts at $34,490 at Kia and DriveClean. AFDC lists $34,390. Keep all
+source values and select Kia's $34,490–$40,790 bounds. Exclude conflicting
+DriveClean observations for Audi ID 48682, the apparent gasoline price for
+Mazda ID 49030 and the unconfirmed Range Rover price for ID 48668.
+A single listing cannot establish a trim interval.
 
 ### PHEV listing review on December 22, 2026
 

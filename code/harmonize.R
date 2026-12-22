@@ -37,27 +37,30 @@ consensus <- function(x) {
   if (n_distinct(x) == 1L) first(x) else x[NA_integer_]
 }
 
-# Only these reviewed model years and names can override missing PHEV labels.
-reviewed_phev <- function(make, model, year, trim) {
-  case_when(
-    make == "Chevrolet" & model == "Volt" & year %in% 2011:2017 ~ model,
-    make == "Cadillac" & model == "ELR" & year %in% c(2014, 2016) ~ model,
-    make == "Ford" & model == "Fusion Energi" & year %in% 2013:2019 ~
-      "Fusion Energi Plug-in Hybrid",
-    make == "Ford" & model == "C-Max Energi" & year %in% 2013:2017 ~
-      "C-Max Energi Plug-in Hybrid",
-    make == "Toyota" & model == "Prius Plug-in" & year %in% 2012:2015 ~
-      "Prius Plug-in Hybrid",
-    make == "Toyota" & model == "Prius Prime" & year == 2017 ~ model,
-    make == "Toyota" & model == "Prius Prime" & year == 2024 & trim == "SE" ~
-      "Prius Prime SE",
-    make == "Toyota" & model == "Prius Prime" & year == 2024 &
-      trim %in% c("XSE", "XSE Premium") ~ model,
-    make == "Honda" & model == "Accord Plug-In Hybrid" & year == 2014 ~ model,
-    make == "Honda" & model == "Clarity" & year %in% 2018:2021 &
-      trim %in% c("Plug-In Hybrid", "Touring Plug-In Hybrid") ~ "Clarity Plug-in Hybrid",
-    make == "Hyundai" & model == "Sonata Plug-in Hybrid" & year %in% 2016:2017 ~ model
+read_crosswalk <- function(path = "data-raw/crosswalk.csv") {
+  rows <- readr::read_csv(
+    path, col_types = readr::cols(epa_id = "i", reviewed_date = "D", .default = "c")
   )
+  readr::stop_for_problems(rows)
+  rows |> select(epa_id, source, source_id, decision, reason, reference_url, reviewed_date)
+}
+
+active_links <- function(rows, epa, cars) {
+  stopifnot(
+    all(rows$source == "carsheet"),
+    all(rows$epa_id %in% epa$id),
+    all(rows$source_id %in% cars$carsheet_id),
+    all(rows$decision %in% c("include", "exclude")),
+    all(str_detect(rows$reason, "\\S")),
+    all(str_detect(rows$reference_url, "^https?://\\S+$")),
+    !anyNA(rows$reviewed_date)
+  )
+  if (anyDuplicated(rows[c("epa_id", "source", "source_id", "reviewed_date")])) {
+    stop("Duplicate crosswalk decisions for the same link and review date.")
+  }
+  rows |>
+    slice_max(reviewed_date, n = 1, by = c(epa_id, source, source_id)) |>
+    select(id = epa_id, carsheet_id = source_id, decision)
 }
 
 # Only discard a shared trim when both the trim and the EPA ID have a
@@ -79,10 +82,10 @@ separate_engines <- function(candidates) {
         (!sCharger %in% "S" | engine_aspiration %in% c("Supercharged", "Twincharged"))
     ) |>
     mutate(trim_matched = any(supported), .by = carsheet_id) |>
-    filter(exact_mpg | !trim_matched | !any(supported), .by = id)
+    filter(reviewed | exact_mpg | !trim_matched | !any(supported), .by = id)
 }
 
-match_carsheet <- function(epa, cars) {
+match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
       id, year, powertrain, drivetrain = drive_key(drive),
@@ -108,17 +111,15 @@ match_carsheet <- function(epa, cars) {
     keys |> filter(base_name != name) |> mutate(name = base_name, rule = "base_rating")
   )
 
-  cars |>
+  trims <- cars |>
     transmute(
       carsheet_id, year, drivetrain, trim, msrp, horsepower, curb_weight_lbs,
       city_fuel_economy_mpg, highway_fuel_economy_mpg, combined_fuel_economy_mpg,
       engine_aspiration, body_style, num_doors,
-      reviewed = reviewed_phev(make, model, year, trim),
-      brand = name_key(make), name = name_key(coalesce(reviewed, model)), gearbox = transmission,
+      brand = name_key(make), name = name_key(model), gearbox = transmission,
       powertrain = case_when(
         fuel_type == "Flex Fuel" ~ "flex",
         fuel_type == "Gasoline" ~ "gasoline",
-        is.na(powertrain) & !is.na(reviewed) ~ "phev",
         is.na(powertrain) & !is.na(cylinders) & electric_range_mi > 0 ~ "phev",
         .default = powertrain
       ),
@@ -132,18 +133,36 @@ match_carsheet <- function(epa, cars) {
       cyl = if_else(
         powertrain %in% c("bev", "fcev"), 0, as.numeric(str_extract(cylinders, "[0-9]+$"))
       )
+    )
+
+  # A review can resolve a model alias and an absent PHEV label for this
+  # pair only. Both paths still have to pass the same configuration checks.
+  links <- active_links(crosswalk, epa, cars)
+  included <- links |> filter(decision == "include")
+  reviewed <- included |>
+    inner_join(trims, join_by(carsheet_id)) |>
+    inner_join(
+      keys |> filter(rule == "model"),
+      join_by(id, year, brand, drivetrain, gearbox, cyl),
+      na_matches = "never", suffix = c("", ".epa")
     ) |>
+    filter(powertrain == powertrain.epa | (is.na(powertrain) & powertrain.epa == "phev")) |>
+    mutate(powertrain = powertrain.epa, reviewed = TRUE)
+
+  candidates <- trims |>
     inner_join(
       keys, join_by(year, brand, name, powertrain, drivetrain, gearbox, cyl),
       na_matches = "never", relationship = "many-to-many"
     ) |>
+    anti_join(links, join_by(id, carsheet_id)) |>
+    mutate(reviewed = FALSE) |>
+    bind_rows(reviewed) |>
     # CarSheet's PHEV range can reflect either EPA distance.
     mutate(
       range_match = electric_range_mi == epa_electric_mi |
         (powertrain == "phev" & electric_range_mi == epa_listing_electric_mi)
     ) |>
     filter(
-      is.na(reviewed) | (rule == "model" & powertrain == "phev"),
       is.na(body) | body == str_to_lower(body_style),
       is.na(doors) | as.integer(doors) == num_doors + (body_style == "Hatchback"),
       !powertrain %in% c("bev", "phev") | is.na(epa_electric_mi) |
@@ -155,9 +174,18 @@ match_carsheet <- function(epa, cars) {
       )
     ) |>
     filter(rule == "model" | !any(rule == "model"), .by = id) |>
-    separate_engines() |>
+    separate_engines()
+  missing <- anti_join(included, candidates, join_by(id, carsheet_id))
+  if (nrow(missing) > 0) {
+    stop("Crosswalk includes incompatible EPA/CarSheet pairs: ",
+         str_c(missing$id, "/", missing$carsheet_id, collapse = ", "))
+  }
+
+  candidates |>
     summarise(
-      carsheet_match = if (any(!is.na(reviewed))) "reviewed_phev" else first(rule),
+      carsheet_match = if (any(reviewed)) {
+        if (first(powertrain) == "phev") "reviewed_phev" else "reviewed"
+      } else first(rule),
       carsheet_n = n(),
       carsheet_ids = str_c(sort(carsheet_id), collapse = "|"),
       carsheet_trim = consensus(trim),
@@ -207,7 +235,7 @@ match_evcompare <- function(epa, evs) {
     )
 }
 
-harmonize <- function(epa, cars, evs) {
+harmonize <- function(epa, cars, evs, crosswalk) {
   stopifnot(
     !anyNA(epa$id), !anyDuplicated(epa$id),
     !anyNA(cars$carsheet_id), !anyDuplicated(cars$carsheet_id),
@@ -223,7 +251,7 @@ harmonize <- function(epa, cars, evs) {
       )
     )
   result <- base |>
-    left_join(match_carsheet(base, cars), join_by(id), relationship = "one-to-one") |>
+    left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>
     left_join(match_evcompare(base, evs), join_by(id), relationship = "one-to-one") |>
     mutate(
       across(c(carsheet_n, evcompare_n), ~ coalesce(.x, 0L)),

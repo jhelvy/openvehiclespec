@@ -38,17 +38,63 @@ evs <- tibble(
   epaMiles = "250", usableKwh = 70, maxDcKw = 150, drivetrain = "FWD",
   epaWindowSticker = str_c(link, 5), source = str_c(link, c(5, 5, 6, 5))
 )
-x <- harmonize(epa, cars, evs)
+none <- read_crosswalk()[0, ]
+x <- harmonize(epa, cars, evs, none)
 stopifnot(
   identical(x$id, epa$id), x$carsheet_ids[1] == "a|b", x$carsheet_ids[2] == "c",
   is.na(x$msrp_usd[1]), x$msrp_usd[2] == 21000, x$carsheet_match[2] == "base_rating",
   x$electric_range_mi[3] == 32, is.na(x$electric_range_mi[4]),
   x$evcompare_n[5] == 2, x$msrp_min_usd[5] == 41000, x$msrp_max_usd[5] == 42000,
   x$msrp_source[5] == "evcompare", x$carsheet_n[6] == 0, is.na(x$msrp_usd[6]),
-  inherits(try(harmonize(bind_rows(epa, epa[1, ]), cars, evs), silent = TRUE), "try-error")
+  inherits(try(harmonize(bind_rows(epa, epa[1, ]), cars, evs, none), silent = TRUE), "try-error")
 )
 epa$rangeA[3] <- NA_character_
-stopifnot(harmonize(epa, cars, evs)$electric_range_source[3] == "carsheet")
+stopifnot(harmonize(epa, cars, evs, none)$electric_range_source[3] == "carsheet")
+
+review <- tibble(
+  epa_id = 3L, source = "carsheet", source_id = "d", decision = "include",
+  reason = "The trim identifies the plug-in.", reference_url = str_c(link, 3),
+  reviewed_date = as.Date("2026-12-22")
+)
+
+test_that("a reviewed link can align a name and missing PHEV label only for its pair", {
+  configs <- x[c(3, 3), ] |> mutate(id = 3:4)
+  trims <- cars[c(4, 4), ] |>
+    mutate(carsheet_id = c("d", "other"), model = "Two Plus", electric_range_mi = NA_real_)
+  matched <- match_carsheet(configs, trims, review)
+  expect_equal(matched$id, 3)
+  expect_equal(matched$carsheet_ids, "d")
+  expect_equal(matched$carsheet_match, "reviewed_phev")
+  expect_error(match_carsheet(configs, mutate(trims, year = 2023L), review), "incompatible")
+  expect_error(match_carsheet(configs, mutate(trims, make = "Other"), review), "incompatible")
+  expect_error(match_carsheet(configs, mutate(trims, powertrain = "bev"), review), "incompatible")
+  expect_error(match_carsheet(configs, mutate(trims, electric_range_mi = 31), review), "incompatible")
+})
+
+test_that("the most recent review overrides automatic matching only for that pair", {
+  configs <- x[c(3, 3), ] |> mutate(id = 3:4)
+  exclude <- mutate(review, decision = "exclude", reviewed_date = reviewed_date + 1)
+  history <- bind_rows(exclude, review)
+  expect_equal(match_carsheet(configs, cars, history)$id, 4)
+  configs$model <- "Two Plus"
+  expect_equal(match_carsheet(configs, cars, history)$id, 4)
+  history <- bind_rows(history, mutate(review, reviewed_date = reviewed_date + 2))
+  matched <- match_carsheet(configs, cars, history) |> arrange(id)
+  expect_equal(matched$carsheet_match, c("reviewed_phev", "base_rating"))
+  expect_equal(matched$carsheet_n, c(1, 1))
+})
+
+test_that("invalid or conflicting reviews stop the build", {
+  check <- function(rows) match_carsheet(x, cars, rows)
+  expect_error(check(bind_rows(review, mutate(review, decision = "exclude"))), "Duplicate")
+  expect_error(check(mutate(review, source = "unknown")), "source")
+  expect_error(check(mutate(review, source_id = "missing")), "source_id")
+  expect_error(check(mutate(review, epa_id = 99L)), "epa_id")
+  expect_error(check(mutate(review, decision = "maybe")), "decision")
+  expect_error(check(mutate(review, reason = " ")), "reason")
+  expect_error(check(mutate(review, reference_url = "missing")), "reference_url")
+  expect_error(check(mutate(review, reviewed_date = as.Date(NA))), "reviewed_date")
+})
 
 test_that("PHEV trims must match an exact EPA distance when both sides report range", {
   configs <- x[c(3, 3, 3), ] |>
@@ -57,7 +103,7 @@ test_that("PHEV trims must match an exact EPA distance when both sides report ra
   trims <- cars[rep(4, 6), ] |>
     mutate(carsheet_id = letters[1:6], electric_range_mi = c(26, 27, 31, 32, 500, NA),
            powertrain = "phev")
-  matched <- match_carsheet(configs, trims) |> arrange(id)
+  matched <- match_carsheet(configs, trims, none) |> arrange(id)
   # Only the direct model match can retain a trim with missing range.
   expect_equal(matched$carsheet_ids, c("a|d|f", "a|d", "d"))
   expect_equal(matched$carsheet_electric_mi, c(NA, NA, 32))
@@ -71,18 +117,24 @@ test_that("shared trims need exact MPG evidence on both sides before removal", {
     mutate(carsheet_id = letters[1:5], city_fuel_economy_mpg = c(30, 31, 30, NA, 29),
            highway_fuel_economy_mpg = c(41, 41, 42, 41, 41))
   # IDs 1 and 4 tie. ID 5 has no exact trim. Trims d and e lack an exact home.
-  matched <- match_carsheet(configs, trims) |> arrange(id)
+  matched <- match_carsheet(configs, trims, none) |> arrange(id)
   expect_equal(matched$carsheet_ids, c("a|d|e", "b|d|e", "c|d|e", "a|d|e", "a|b|c|d|e"))
 
+  # Keep an explicit inclusion even when another ID has a better MPG match.
+  keep <- mutate(review, epa_id = 1L, source_id = "b")
+  first_id <- match_carsheet(configs, trims, keep) |> filter(id == 1)
+  expect_equal(first_id$carsheet_ids, "a|b|d|e")
+  expect_equal(first_id$carsheet_match, "reviewed")
+
   flex <- match_carsheet(
-    mutate(configs, powertrain = "flex"), mutate(trims, fuel_type = "Flex Fuel")
+    mutate(configs, powertrain = "flex"), mutate(trims, fuel_type = "Flex Fuel"), none
   )
   expect_equal(flex$carsheet_n, rep(5L, 5))
 
   # A contradictory engine label cannot justify dropping another candidate.
   configs$tCharger[2] <- "T"
   trims$trim[3] <- "3.0L"
-  expect_equal(match_carsheet(configs, trims)$carsheet_n, rep(5L, 5))
+  expect_equal(match_carsheet(configs, trims, none)$carsheet_n, rep(5L, 5))
 })
 
 raw <- read_epa("data-raw/vehicles.csv")

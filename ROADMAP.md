@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 3 is complete. Step 4 is next.** Step 1 still needs live EPA access.
+**Step 4 is complete. Step 5 is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -141,17 +141,16 @@ without a price. All non-PHEV records stayed unchanged.
 
 ### 4. Record reviewed matches in a crosswalk
 
-- [ ] Create `data-raw/crosswalk.csv` for decisions about which source records belong to which vehicles.
+- [x] Create [data-raw/crosswalk.csv](data-raw/crosswalk.csv) for decisions about which source records belong to which vehicles.
 
-Use one row per reviewed link. Record `epa_id`, `source`, `source_id`,
-`decision` (include or exclude), `reason`, `reference_url` and `reviewed_date`.
-Add `ovs_id` for trim-specific decisions if step 8 proceeds. Keep general
-matching rules in code. Move individual exceptions out of code as they
-are reviewed. Preserve earlier decisions when a review changes one.
-
-**Check** that each ID resolves, conflicting active decisions fail validation
-and migrating existing exceptions reproduces the same matches. An explicit
-exclusion must survive subsequent automatic matching.
+The [CarSheet crosswalk](README.md#reviewed-carsheet-links) replaces the
+hardcoded PHEV exceptions with 61 included links for 35 EPA IDs and four
+exclusions for the ELR Sport and Prius Prime variants. The offline rebuild
+produced a byte-for-byte identical Parquet file. Tests verify every active
+decision against the saved IDs, reject unresolved links and same-date
+conflicts, and keep exclusions in effect across both automatic matching
+rules. Append a newer decision to change a link without losing its history.
+Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 
 ### 5. Resolve EV variants by manufacturer
 

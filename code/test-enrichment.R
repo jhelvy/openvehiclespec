@@ -15,14 +15,14 @@ test_that("a listing belongs to one verified EPA configuration", {
 })
 
 source("code/harmonize.R")
-test_that("reviewed PHEV names are specific to make, year and trim", {
-  expect_equal(reviewed_phev("Chevrolet", "Volt", 2011, "Base"), "Volt")
-  expect_equal(reviewed_phev("Ford", "Fusion Energi", 2013, "SE"), "Fusion Energi Plug-in Hybrid")
-  expect_equal(reviewed_phev("Toyota", "Prius Prime", 2024, "SE"), "Prius Prime SE")
-  expect_true(is.na(reviewed_phev("Honda", "Clarity", 2018, "Electric")))
-  expect_true(is.na(reviewed_phev("Toyota", "Prius Prime", 2024, "Unknown")))
-  expect_true(is.na(reviewed_phev("Chevrolet", "Volt", 2025, "Base")))
-  expect_true(is.na(reviewed_phev("Other", "Volt", 2011, "Base")))
+test_that("the saved CarSheet IDs reflect every active review", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  cars <- arrow::read_parquet("data-raw/carsheet.parquet", col_select = "carsheet_id")
+  links <- active_links(read_crosswalk(), out, cars)
+  ids <- out$carsheet_ids[match(links$id, out$id)]
+  present <- mapply(function(id, trims) id %in% trims, links$carsheet_id,
+                    str_split(ids, fixed("|")), USE.NAMES = FALSE)
+  expect_equal(present, links$decision == "include")
 })
 
 test_that("base prices never supply trim bounds and blended miles stay distinct", {
@@ -89,7 +89,7 @@ test_that("the offline build reproduces the saved data", {
   raw <- read_epa("data-raw/vehicles.csv")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")
   ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
-  rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models) |> enrich()
+  rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |> enrich()
   saved <- arrow::read_parquet("data/vehicles.parquet")
   expect_identical(names(rebuilt), names(saved))
   expect_true(all(vapply(names(saved), function(k) identical(saved[[k]], rebuilt[[k]]), logical(1))))
