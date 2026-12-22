@@ -17,18 +17,24 @@ read_records <- function(path) {
   data
 }
 
+add_listings <- function(epa) {
+  listings <- read_records("data-raw/epa-listings.csv")
+  stopifnot(
+    identical(is.na(listings$epa_listing_min_usd), is.na(listings$epa_listing_max_usd)),
+    all(listings$epa_listing_min_usd > 0 &
+          listings$epa_listing_min_usd <= listings$epa_listing_max_usd, na.rm = TRUE)
+  )
+  add_records(epa, listings)
+}
+
 enrich <- function(vehicles) {
   dc <- read_records("data-raw/driveclean.csv")
   afdc <- read_records("data-raw/afdc.csv")
   trims <- read_records("data-raw/manufacturer.csv")
-  listings <- read_records("data-raw/epa-listings.csv")
   stopifnot(
     all(dc$driveclean_msrp_usd > 0), all(afdc$afdc_base_msrp_usd > 0),
     all(afdc$afdc_battery_kwh > 0), all(trims$msrp > 0),
-    !anyDuplicated(trims[c("id", "trim")]),
-    identical(is.na(listings$epa_listing_min_usd), is.na(listings$epa_listing_max_usd)),
-    all(listings$epa_listing_min_usd > 0 &
-          listings$epa_listing_min_usd <= listings$epa_listing_max_usd, na.rm = TRUE)
+    !anyDuplicated(trims[c("id", "trim")])
   )
   prices <- trims |>
     summarise(
@@ -40,7 +46,7 @@ enrich <- function(vehicles) {
     add_records(dc) |>
     add_records(afdc) |>
     add_records(prices) |>
-    add_records(listings) |>
+    relocate(epa_listing_min_usd:epa_listing_electric_mi, .after = manufacturer_max_usd) |>
     mutate(
       listed_msrp_usd = coalesce(driveclean_msrp_usd, afdc_base_msrp_usd),
       listed_msrp_source = case_when(

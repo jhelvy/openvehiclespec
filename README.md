@@ -41,14 +41,15 @@ one observed candidate, so check the source IDs before using it as a trim price.
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Battery electric | 1,107 | 658 | 195 | 853 | 254 |
-| Plug-in hybrid | 404 | 362 | 6 | 368 | 36 |
-| Combined | 1,511 | 1,020 | 201 | 1,221 | 290 |
+| Plug-in hybrid | 404 | 363 | 6 | 369 | 35 |
+| Combined | 1,511 | 1,021 | 201 | 1,222 | 289 |
 
 The initial build priced 666 plug-in configurations. The first source review
-added 406. EPA listing reviews added 65 PHEVs and 84 BEVs.
+added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
+electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 80.8% coverage across plug-ins.
+price. Counting any price gives 80.9% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -59,14 +60,14 @@ Every PHEV has at least a price or an electric-only range.
 
 | Field or match | EPA records |
 | --- | ---: |
-| CarSheet candidates under the model rule | 14,695 |
-| CarSheet candidates under the base model and rating rule | 7,163 |
+| CarSheet candidates under the model rule | 14,698 |
+| CarSheet candidates under the base model and rating rule | 7,174 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| At least one price or price interval excluding listed prices | 22,274 |
-| Any price including listed prices | 22,475 |
+| At least one price or price interval excluding listed prices | 22,275 |
+| Any price including listed prices | 22,476 |
 | One price | 9,684 |
-| Different low and high prices | 12,590 |
+| Different low and high prices | 12,591 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -134,7 +135,7 @@ in the original fields. The following fields are added.
 | `carsheet_trim`, `evcompare_trim` | Source trim label when candidates agree. |
 | `carsheet_msrp_min_usd`, `carsheet_msrp_max_usd`, `evcompare_msrp_min_usd`, `evcompare_msrp_max_usd` | Each source's own bounds before price selection. |
 | `carsheet_horsepower`, `carsheet_curb_weight_lbs` | Reported brake horsepower and curb weight in pounds. |
-| `carsheet_range_mi`, `carsheet_electric_mi` | CarSheet's general range for gasoline, diesel, flex-fuel and non-plug-in hybrid vehicles, and its separate electric range for BEVs and PHEVs, in miles. |
+| `carsheet_range_mi`, `carsheet_electric_mi` | CarSheet's general range for gasoline, diesel, flex-fuel and non-plug-in hybrid vehicles, and its separate electric range for BEVs and PHEVs, in miles. For PHEVs the latter can reflect either electric-only or charge-depleting miles. |
 | `evcompare_battery_kwh`, `evcompare_max_dc_kw` | Usable battery energy in kWh and peak DC charging power in kW. |
 
 ## Matching decisions
@@ -159,12 +160,13 @@ estimate the number of distinct retail trims.
    Missing keys never match. Check explicit sedan, coupe, convertible, wagon
    and hatchback labels. For EPA door labels such as `5Dr`, count the hatch
    as one additional door on CarSheet hatchbacks.
-3. **Resolve model differences.** Reject conflicting electric ranges except for the
-   reviewed PHEV cases below. Prefer the normalized model match. Only when none
-   survives, try EPA's `baseModel` with the same checks and require equal
-   electric miles for plug-ins or equal positive combined fuel economy for
-   other vehicles. Never borrow a different model year. Engine displacement,
-   wheel packages and options can still differ.
+3. **Resolve model differences.** Prefer the normalized model match. When both
+   sources report range, require an exact match to EPA `range` for BEVs or
+   [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
+   model match survives, try EPA's `baseModel` with the same checks. This
+   requires a known, matching distance for plug-ins or equal positive combined
+   fuel economy for other vehicles. Never borrow a different model year.
+   Engine displacement, wheel packages and options can still differ.
 4. **Separate shared CarSheet trims.** For gasoline, diesel and non-plug-in
    hybrids, compare positive city, highway and combined MPG with EPA's
    `city08`, `highway08` and `comb08`. Remove a mismatch only if the trim
@@ -217,6 +219,35 @@ Sonata SEL shares all three ratings with turbocharged trims (43975).
 The 2025 Kona N Line lacks MPG ratings in CarSheet, so it remains a
 candidate for both front-wheel-drive configurations (47952 and 47953).
 
+### PHEV range matching
+
+CarSheet has one electric range field. For 130 PHEVs the EPA listing's
+electric-only upper bound is shorter than the charge-depleting distance.
+Join the listing by ID, year, make and model before selecting trims.
+Accept a positive CarSheet distance that exactly matches either the
+electric-only upper bound or EPA `rangeA`. Never use total range, round
+to a nearby value or infer electric-only miles from a blended match.
+The original `electric_range_mi` definition stays unchanged.
+
+For the [2012 Prius Plug-in](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484),
+CarSheet's 6 miles match the upper end of EPA's 0–6 electric-only interval.
+EPA gives 11 blended miles and 540 total. The [2018–2021 Honda Clarity](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=39782)
+similarly has 47 electric-only and 48 blended miles.
+
+The [2023 Volvo XC60 T8](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46629)
+illustrates both conventions within one model. Five Core, Plus and Ultimate
+trims report 35 miles. The [Polestar Engineered trim](https://www.groovecardirect.com/research/2023/volvo/xc60-recharge/eawd-t8-polestar-engineered-4dr-suv/)
+reports 36 miles and a $74,150 MSRP before destination. [Volvo's 2022 launch ratings for the extended-range powertrain](https://www.volvocars.com/us/media/press-releases/11C10482DFEF2BC9/)
+give both versions 35 electric-only miles, 63 MPGe and 28 MPG.
+Keep all six candidates. Their prices span $57,200–$74,150, while the
+EPA listing retains its own $57,200–$66,950 interval. Leave
+`carsheet_electric_mi` blank because the trims disagree.
+
+The [2022 XC60 Polestar Engineered](https://www.cars.com/research/volvo/xc60_recharge_plug_in_hybrid-2022/specs/422653/)
+also extends the upper bound for ID 44268 from $61,750 to $69,500.
+Its 18-mile rating keeps it separate from the 35-mile Extended Range
+version (ID 45200, up to $70,000).
+
 ### Reviewed exceptions and conflicting values
 
 - **CarSheet.** Fill missing plug-in classifications and align names for
@@ -227,14 +258,6 @@ candidate for both front-wheel-drive configurations (47952 and 47953).
   Plug-in Hybrid (2016–2017). Split the 2024 Prius Prime SE from XSE and
   XSE Premium. Require exact normalized model matches after these changes
   and retain the configuration checks. No blanket range tolerance applies.
-- **Range.** For the [2012 Prius Plug-in](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484),
-  CarSheet's 6 miles correspond to the high end of the EPA electric-only
-  interval of 0–6. EPA reports 11 miles of blended driving and 540 total.
-  The [Clarity](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=39782)
-  similarly has 47 versus 48 miles for 2018–2021. Accept those specific
-  pairs for those IDs. Across the extract, 130 listings give an electric-only
-  upper bound below the charge-depleting distance. Keep the original
-  `electric_range_mi` definition for compatibility.
 - **Prices.** The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
   starts at $34,490 at Kia and DriveClean. AFDC lists $34,390. Keep all
   source values and select Kia's $34,490–$40,790 bounds. Exclude conflicting

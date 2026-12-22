@@ -8,7 +8,7 @@ cars <- arrow::read_parquet("data-raw/carsheet.parquet")
 ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
 stopifnot(nrow(epa) > 0, nrow(cars) > 0, nrow(ev$models) == ev$count, ev$count > 0)
 
-vehicles <- harmonize(epa, cars, ev$models) |> enrich()
+vehicles <- epa |> add_listings() |> harmonize(cars, ev$models) |> enrich()
 dir.create("data", showWarnings = FALSE)
 output <- "data/vehicles.parquet"
 tmp <- tempfile(tmpdir = "data")

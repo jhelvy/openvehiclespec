@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 2 is complete. Step 3 is next.** Step 1 still needs live EPA access.
+**Step 3 is complete. Step 4 is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -118,19 +118,26 @@ unchanged. A narrower interval alone cannot establish accuracy.
 
 ### 3. Use the right PHEV range during matching
 
-- [ ] Bring EPA listing distances into candidate selection before summarizing CarSheet trims.
+- [x] Bring EPA listing distances into candidate selection before summarizing CarSheet trims.
 
-Compare like measurements. Keep electric-only miles, charge-depleting miles
-that can include gasoline use, and total range separate. Preserve unknown
-electric-only values for blended PHEVs without evidence. Avoid a general
-one-mile tolerance.
+The [PHEV range rule](README.md#phev-range-matching) added 38 CarSheet
+trims across 15 IDs without dropping any links. Each new trim also matched
+EPA combined gasoline MPG. CarSheet coverage rose from 234 to 248 PHEVs.
+Exact listing distances now handle the 2012 Prius Plug-in and 2018–2021
+Clarity without ID-specific mileage exceptions. All selected EPA distances
+stayed unchanged, including the 17 unknown electric-only values.
 
-**Check** the [2023 Volvo XC60 T8, ID 46629](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46629).
-EPA gives 0–35 electric-only miles, 36 blended miles and an MSRP interval
-of $57,200–$66,950. Matching only on 36 miles currently retains just the
-$74,150 Polestar Engineered trim. Recover the 35-mile candidates and verify
-the Polestar trim separately. Retest the 2012 Prius Plug-in (6 versus 11
-miles) and 2018–2021 Honda Clarity (47 versus 48).
+| EPA ID | Change in selected MSRP |
+| ---: | --- |
+| 42647 | The 2021 BMW 745e xDrive gained a $95,900 price. |
+| 44268 | The 2022 XC60 T8 upper bound rose from $61,750 to $69,500. |
+| 46629 | The 2023 XC60 T8 went from a single $74,150 Polestar Engineered trim to six candidates spanning $57,200–$74,150. |
+
+The other 12 IDs switched from EPA listing prices to identical CarSheet
+bounds. The 2023 XC60 lost its single trim label and CarSheet distance
+because the trims disagree. No price coverage was lost. Plug-in price
+coverage rose to 1,222 of 1,511 (80.9%), leaving 254 BEVs and 35 PHEVs
+without a price. All non-PHEV records stayed unchanged.
 
 ### 4. Record reviewed matches in a crosswalk
 
@@ -184,9 +191,9 @@ it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 125 plug-ins with both a listed price and selected MSRP bounds
-after the BEV review. In 41 cases the listed price falls outside those
-bounds, up from 21 of 82 after the PHEV review and 19 of 58 at baseline. Review trim coverage,
+**Check** the 125 plug-ins with both a listed price and selected MSRP bounds.
+In 40 cases the listed price falls outside those bounds, down from 41 after
+the BEV review because the 2023 XC60 now includes the entry trim. Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and
 document why one was selected.

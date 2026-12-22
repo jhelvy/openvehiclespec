@@ -15,7 +15,8 @@ epa <- tibble(
   atvType = c(NA, NA, "Plug-in Hybrid", "FFV", "EV", NA),
   fuelType1 = if_else(id == 5, "Electricity", "Regular Gasoline"),
   fuelType2 = c(NA, NA, "Electricity", "E85", NA, NA),
-  range = c(0, 0, 500, 400, 250, 0), rangeA = c(NA, NA, "32", "280", NA, NA)
+  range = c(0, 0, 500, 400, 250, 0), rangeA = c(NA, NA, "32", "280", NA, NA),
+  epa_listing_electric_mi = NA_real_
 )
 cars <- tibble(
   carsheet_id = letters[1:6], year = c(rep(2024L, 5), 2023L), make = "EXAMPLE",
@@ -48,6 +49,19 @@ stopifnot(
 )
 epa$rangeA[3] <- NA_character_
 stopifnot(harmonize(epa, cars, evs)$electric_range_source[3] == "carsheet")
+
+test_that("PHEV trims must match an exact EPA distance when both sides report range", {
+  configs <- x[c(3, 3, 3), ] |>
+    mutate(id = 1:3, model = c("Two", "Two Plus", "Two Recharge"),
+           epa_listing_electric_mi = c(26, 26, NA))
+  trims <- cars[rep(4, 6), ] |>
+    mutate(carsheet_id = letters[1:6], electric_range_mi = c(26, 27, 31, 32, 500, NA),
+           powertrain = "phev")
+  matched <- match_carsheet(configs, trims) |> arrange(id)
+  # Only the direct model match can retain a trim with missing range.
+  expect_equal(matched$carsheet_ids, c("a|d|f", "a|d", "d"))
+  expect_equal(matched$carsheet_electric_mi, c(NA, NA, 32))
+})
 
 test_that("shared trims need exact MPG evidence on both sides before removal", {
   configs <- x[rep(1, 5), ] |>

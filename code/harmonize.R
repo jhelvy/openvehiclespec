@@ -93,7 +93,7 @@ match_carsheet <- function(epa, cars) {
       gearbox = str_extract(str_to_lower(trany), "^(automatic|manual)"),
       cyl = if_else(powertrain %in% c("bev", "fcev"), 0, cylinders),
       base_name = name_key(baseModel), city08, highway08, comb08, epa_electric_mi,
-      displ, tCharger, sCharger
+      epa_listing_electric_mi, displ, tCharger, sCharger
     )
 
   # Older EPA records often combine AWD and 4WD in one drive category.
@@ -137,18 +137,20 @@ match_carsheet <- function(epa, cars) {
       keys, join_by(year, brand, name, powertrain, drivetrain, gearbox, cyl),
       na_matches = "never", relationship = "many-to-many"
     ) |>
+    # CarSheet's PHEV range can reflect either EPA distance.
+    mutate(
+      range_match = electric_range_mi == epa_electric_mi |
+        (powertrain == "phev" & electric_range_mi == epa_listing_electric_mi)
+    ) |>
     filter(
       is.na(reviewed) | (rule == "model" & powertrain == "phev"),
       is.na(body) | body == str_to_lower(body_style),
       is.na(doors) | as.integer(doors) == num_doors + (body_style == "Hatchback"),
       !powertrain %in% c("bev", "phev") | is.na(epa_electric_mi) |
-        is.na(electric_range_mi) | electric_range_mi == epa_electric_mi |
-        (id == 32484 & electric_range_mi == 6 & epa_electric_mi == 11) |
-        (id %in% c(39782, 41183, 42480, 42983) &
-          electric_range_mi == 47 & epa_electric_mi == 48),
+        is.na(electric_range_mi) | range_match,
       rule == "model" | if_else(
         powertrain %in% c("bev", "phev"),
-        electric_range_mi == epa_electric_mi,
+        range_match,
         comb08 > 0 & combined_fuel_economy_mpg == comb08
       )
     ) |>

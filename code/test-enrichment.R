@@ -54,11 +54,42 @@ test_that("base prices never supply trim bounds and blended miles stay distinct"
     is.na(out$epa_listing_electric_mi) & out$powertrain == "phev"])))
 })
 
+test_that("PHEV listings identify trims before CarSheet prices are combined", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  bmw <- filter(out, id == 42647)
+  expect_equal(bmw$msrp_usd, 95900)
+  expect_equal(bmw$msrp_source, "carsheet")
+  expect_equal(bmw$carsheet_electric_mi, 16)
+  expect_equal(bmw$electric_range_mi, 17)
+
+  versions <- out |> filter(id %in% c(44268, 45200)) |> arrange(id)
+  expect_equal(versions$carsheet_electric_mi, c(18, 35))
+  expect_equal(versions$msrp_max_usd, c(69500, 70000))
+
+  xc60 <- filter(out, id == 46629)
+  expect_equal(xc60$carsheet_n, 6)
+  expect_match(xc60$carsheet_ids, "62ed448753dfd5a03b8fa483")
+  expect_equal(xc60$msrp_min_usd, 57200)
+  expect_equal(xc60$msrp_max_usd, 74150)
+  expect_equal(xc60$epa_listing_max_usd, 66950)
+  expect_true(is.na(xc60$msrp_usd))
+  expect_true(is.na(xc60$carsheet_electric_mi))
+  expect_equal(xc60$all_electric_range_mi, 35)
+  expect_equal(xc60$charge_depleting_range_mi, 36)
+  expect_equal(xc60$total_range_mi, 560)
+
+  reviewed <- out |> filter(id %in% c(32484, 39782, 41183, 42480, 42983)) |> arrange(id)
+  expect_equal(reviewed$carsheet_n, rep(2, 5))
+  expect_equal(reviewed$carsheet_electric_mi, c(6, rep(47, 4)))
+  expect_equal(reviewed$all_electric_range_mi, reviewed$carsheet_electric_mi)
+  expect_equal(reviewed$charge_depleting_range_mi, c(11, rep(48, 4)))
+})
+
 test_that("the offline build reproduces the saved data", {
   raw <- read_epa("data-raw/vehicles.csv")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")
   ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
-  rebuilt <- harmonize(raw, cars, ev$models) |> enrich()
+  rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models) |> enrich()
   saved <- arrow::read_parquet("data/vehicles.parquet")
   expect_identical(names(rebuilt), names(saved))
   expect_true(all(vapply(names(saved), function(k) identical(saved[[k]], rebuilt[[k]]), logical(1))))
