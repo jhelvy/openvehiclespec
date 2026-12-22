@@ -58,3 +58,4 @@ stopifnot(
 )
 message("Passed matching and Parquet checks.")
 source("code/test-enrichment.R")
+source("code/test-listings.R")

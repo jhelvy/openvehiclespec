@@ -1,7 +1,10 @@
 id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_mi
+30980,2011,"Chevrolet","Volt",41000,41000,35
 31618,2012,"Chevrolet","Volt",39145,39145,35
 32278,2012,"Ford","Focus Electric",39200,39200,
 32484,2012,"Toyota","Prius Plug-in Hybrid",32000,39525,6
+32516,2012,"Fisker","Karma",102000,115000,33
+32655,2013,"Chevrolet","Volt",39145,39145,38
 33024,2013,"Ford","Focus Electric",39200,39200,
 33306,2013,"smart","fortwo electric drive coupe",25000,25000,
 33335,2013,"Toyota","Prius Plug-in Hybrid",32000,39525,6
@@ -19,22 +22,35 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 34770,2014,"Cadillac","ELR",75000,75000,37
 34775,2014,"Tesla","Model S (85 kW-hr battery pack)",79900,104500,
 34776,2014,"Tesla","Model S (60 kW-hr battery pack)",69900,69900,
+34789,2014,"Porsche","Panamera S E-Hybrid",99000,99000,15
+34856,2015,"Porsche","918 Spyder",845000,929000,12
 35246,2015,"Chevrolet","Volt",34170,34170,38
 35277,2015,"Ford","Fusion Energi Plug-in Hybrid",34800,36630,19
+35278,2015,"Porsche","Panamera S E-Hybrid",99000,99000,15
 35279,2014,"BMW","i3 REX",45200,45200,72
+35317,2015,"Cadillac","ELR",,,37
 35598,2015,"Toyota","Prius Plug-in Hybrid",29990,34905,6
+35599,2014,"BMW","i8",135700,135700,14
+35600,2014,"McLaren Automotive","P1",,,0
 35601,2015,"Kia","Soul Electric",33700,35700,
+35652,2015,"McLaren Automotive","P1",,,0
 35765,2015,"Ford","C-MAX Energi Plug-in Hybrid",31770,31770,19
 35859,2015,"smart","fortwo electric drive coupe",25000,25000,
+35896,2015,"Porsche","Cayenne S e-Hybrid",76400,76400,14
 35970,2015,"Ford","Focus Electric",29170,29170,
 35980,2015,"Tesla","Model S (85 kW-hr battery pack)",80000,80000,
 36008,2015,"Tesla","Model S AWD - P85D",105000,105000,
 36009,2015,"Tesla","Model S AWD - 85D",85000,85000,
 36017,2015,"Tesla","Model S (60 kW-hr battery pack)",69900,69900,
 36030,2015,"BMW","i3 REX",46250,46250,72
+36031,2015,"BMW","i8",136500,136500,14
 36126,2015,"Tesla","Model S AWD - 70D",75000,75000,
 36248,2016,"Ford","Fusion Energi Plug-in Hybrid",33900,35730,19
+36515,2015,"Mercedes-Benz","S550e",94400,94400,12
 36553,2016,"Kia","Soul Electric",31950,35950,
+36709,2016,"Porsche","Cayenne S e-Hybrid",77200,77200,14
+36710,2016,"Porsche","Panamera S E-Hybrid",96100,96100,15
+36862,2016,"Cadillac","ELR",65000,65000,40
 36863,2016,"Chevrolet","Volt",33170,37520,53
 36932,2016,"Ford","C-MAX Energi Plug-in Hybrid",31770,31770,19
 36978,2016,"Ford","Focus Electric",29170,29170,
@@ -42,7 +58,12 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 36980,2016,"Tesla","Model X AWD - P90D",115500,115500,
 36998,2016,"Hyundai","Sonata Plug-in Hybrid",34600,38600,27
 37068,2016,"BMW","X5 xDrive40e",62100,62100,13
+37129,2016,"Audi","A3 e-tron",37900,46800,16
+37130,2016,"Audi","A3 e-tron ultra",37900,46800,17
+37131,2016,"Cadillac","ELR Sport",,,36
+37161,2016,"Mercedes-Benz","S550e",95650,95650,12
 37222,2016,"BMW","i3 REX",46250,46250,72
+37223,2016,"BMW","i8",140700,140700,14
 37224,2016,"Volvo","XC90 AWD PHEV",68100,71600,13
 37233,2016,"Tesla","Model S (70 kW-hr battery pack)",70000,70000,
 37240,2016,"Tesla","Model S AWD - 90D",89500,89500,
@@ -53,6 +74,10 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 37422,2016,"Tesla","Model S AWD - 75D",79500,79500,
 37423,2016,"Tesla","Model X AWD - 75D",83000,83000,
 37470,2017,"Ford","Fusion Energi Plug-in Hybrid",33120,41120,21
+37526,2016,"Mercedes-Benz","GLE550e 4matic",65550,65550,10
+37703,2017,"Volvo","XC90 AWD PHEV",67800,104900,14
+37799,2017,"Porsche","Cayenne S e-Hybrid",78700,81600,14
+38045,2017,"BMW","740e xDrive",89100,89100,14
 38046,2017,"Hyundai","Sonata Plug-in Hybrid",,,27
 38081,2017,"BMW","330e",44100,44100,14
 38168,2017,"Kia","Soul Electric",32250,35950,
@@ -60,6 +85,14 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 38170,2016,"Tesla","Model S (60 kW-hr battery pack)",66000,66000,
 38171,2016,"Tesla","Model S AWD - 60D",71000,71000,
 38172,2016,"Tesla","Model S AWD - P100D",134500,134500,
+38228,2017,"Audi","A3 e-tron",38900,47550,16
+38229,2017,"BMW","i3 REX  (94 Amp-hour battery)",48300,48300,97
+38230,2017,"BMW","i8",143400,143400,14
+38406,2017,"Kia","Optima Plug-in Hybrid",35210,35210,29
+38459,2017,"Mercedes-Benz","GLE550e 4matic",66300,66300,10
+38460,2017,"Mercedes-Benz","S550e",96600,96600,12
+38491,2017,"Chrysler","Pacifica Hybrid",41995,44995,33
+38499,2016,"Mercedes-Benz","C350e",45490,45815,10
 38500,2016,"Tesla","Model X AWD - P100D",136900,159000,
 38505,2017,"Ford","Focus Electric",29120,29120,
 38506,2017,"Ford","C-MAX Energi Plug-In Hybrid",27120,30120,20
@@ -71,87 +104,360 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 38528,2017,"Tesla","Model X AWD - 90D",93500,93500,
 38529,2017,"Tesla","Model X AWD - P90D",117150,143950,
 38530,2017,"Tesla","Model X AWD - P100D",135500,135500,
+38531,2017,"Toyota","Prius Prime",27100,33100,25
 38537,2017,"Tesla","Model S AWD - P90D",87500,87500,
 38557,2017,"Tesla","Model S (60 kW-hr battery pack)",68000,68000,
 38558,2017,"Tesla","Model S (75 kW-hr battery pack)",69500,69500,
 38569,2017,"Tesla","Model S AWD - 90D",78200,78200,
 38640,2017,"Tesla","Model S AWD - 100D",92500,92500,
+38650,2017,"Cadillac","CT6 Plug-In",75095,75095,31
+38754,2018,"BMW","530e",52650,52650,16
+38755,2018,"BMW","530e xDrive",54950,54950,14
+38770,2018,"BMW","740e xDrive",90700,90700,14
+38863,2018,"MINI","Cooper SE Countryman All4",36800,36800,12
+38969,2017,"Mercedes-Benz","C350e",46400,46750,8
+39190,2018,"Chevrolet","Volt",,,53
 39192,2017,"smart","fortwo electric drive coupe",23800,26640,
+39381,2018,"Volvo","S90 AWD PHEV",63650,68150,21
+39382,2018,"Volvo","XC60 AWD PHEV",52900,56700,17
 39383,2018,"Volvo","XC90 AWD PHEV",64950,104900,19
+39407,2018,"BMW","330e",45600,45600,14
+39408,2018,"Ford","Fusion Energi Plug-in Hybrid",33400,41400,21
+39409,2018,"Karma","Revero",,,37
 39483,2018,"Chrysler","Pacifica Hybrid",39995,44995,33
 39526,2018,"BMW","X5 xDrive40e",63750,63750,13
+39589,2018,"Audi","A3 e-tron",39500,48100,16
 39640,2018,"Ford","Focus Electric",29120,29120,
+39742,2018,"Mercedes-Benz","GLE550e 4matic",66700,66700,8
+39767,2018,"Cadillac","CT6 Plug-In",75095,75095,31
+39768,2018,"Hyundai","Ioniq Plug-in Hybrid",24950,28300,29
 39782,2018,"Honda","Clarity Plug-in Hybrid",33400,36600,47
+39783,2018,"Kia","Optima Plug-in Hybrid",35210,35210,29
 39784,2018,"smart","fortwo electric drive coupe",23800,26640,
 39799,2018,"Kia","Niro Plug-in Hybrid",27900,34500,26
+39830,2018,"Mitsubishi","Outlander PHEV",34595,40295,22
 39834,2018,"BMW","i3 (94Ah) with Range Extender",48300,48300,97
+39835,2018,"BMW","i3s (94Ah) with Range Extender",51500,51500,97
 39841,2018,"Tesla","Model X 75D",79500,79500,
 39842,2018,"Tesla","Model X 100D",96000,96000,
 39843,2018,"Tesla","Model X P100D",140000,140000,
+39853,2018,"Mercedes-Benz","C350e",47900,47900,8
+39881,2018,"Mercedes-Benz","GLC350e 4matic",,,9
 39882,2018,"Toyota","Prius Prime",27300,33300,25
+39928,2018,"Porsche","Cayenne S e-Hybrid",79900,82800,14
+39960,2018,"Porsche","Panamera 4 e-Hybrid ST",104000,104000,16
+40055,2018,"Porsche","Panamera Turbo S e-Hybrid",184400,184400,14
+40056,2018,"Porsche","Panamera Turbo S e-Hybrid Executive",194800,194800,14
+40057,2018,"Porsche","Panamera Turbo S e-Hybrid ST",188400,188400,14
 40066,2018,"Hyundai","Sonata Plug-in Hybrid",33250,38850,28
+40079,2019,"BMW","I8 Coupe",147500,147500,17
+40080,2019,"BMW","I8 Roadster",163300,163300,17
+40157,2019,"MINI","Cooper SE Countryman All4",36900,36900,12
+40225,2018,"Porsche","Panamera 4 e-Hybrid",99600,99600,16
+40226,2018,"Porsche","Panamera 4 e-Hybrid Executive",104100,104100,16
+40405,2019,"Volvo","S90 AWD PHEV",63900,69000,21
+40406,2019,"Volvo","XC60 AWD PHEV",52900,60250,17
+40407,2019,"Volvo","XC90 AWD PHEV",66300,104900,17
+40556,2019,"BMW","530e",53400,53400,16
+40557,2019,"BMW","530e xDrive",55700,55700,14
+40558,2019,"BMW","740e xDrive",,,14
 40768,2019,"Kia","Soul Electric",33950,35950,
 40809,2019,"Ford","Fusion Energi Plug-in Hybrid",36595,36595,26
+40810,2019,"Hyundai","Ioniq Plug-in Hybrid",25350,29350,29
+40811,2019,"Kia","Optima Plug-in Hybrid",35390,35390,29
+40830,2019,"Chrysler","Pacifica Hybrid",39995,45545,32
 40863,2019,"Kia","Niro Plug-in Hybrid",28500,35200,26
+40924,2019,"Chevrolet","Volt",33520,38120,53
 40986,2019,"Jaguar","I-Pace",69500,85900,
+41132,2019,"Mercedes-Benz","GLC350e 4matic",50650,50650,9
+41133,2019,"Mitsubishi","Outlander PHEV",35795,41495,22
+41134,2019,"Subaru","Crosstrek Hybrid AWD",34995,34995,17
 41144,2019,"Hyundai","Sonata Plug-in Hybrid",33400,39000,28
 41183,2019,"Honda","Clarity Plug-in Hybrid",33400,36600,47
 41184,2019,"Toyota","Prius Prime",27350,33350,25
 41211,2019,"BMW","i3 with Range Extender",48300,48300,126
+41212,2019,"BMW","i3s with Range Extender",51500,51500,126
+41226,2019,"Ford","Fusion Special Service Vehicle PHEV",,,25
+41255,2019,"Volvo","S60 AWD PHEV",54400,55400,22
+41291,2019,"Porsche","Panamera 4 e-Hybrid",102900,102900,14
+41292,2019,"Porsche","Panamera 4 e-Hybrid Executive",107400,107400,14
+41293,2019,"Porsche","Panamera 4 e-Hybrid ST",106900,106900,14
+41294,2019,"Porsche","Panamera Turbo S e-Hybrid",186200,186200,14
+41295,2019,"Porsche","Panamera Turbo S e-Hybrid Executive",196600,196600,14
+41296,2019,"Porsche","Panamera Turbo S e-Hybrid ST",190200,190200,14
+41373,2020,"BMW","745e xDrive",,,16
 41413,2020,"Jaguar","I-Pace",69850,80900,
 41489,2020,"Toyota","Prius Prime",27600,33500,25
+41529,2020,"Kia","Optima Plug-in Hybrid",36090,36090,28
 41899,2020,"Ford","Fusion Energi Plug-in Hybrid",37000,37000,26
+41900,2020,"Ford","Fusion Special Service PHEV",,,26
+41901,2019,"Porsche","Cayenne e-Hybrid",79900,79900,13
 41943,2020,"Chrysler","Pacifica Hybrid",39995,49140,32
+41944,2020,"Volvo","S60 AWD PHEV",55400,64800,22
+41945,2020,"Volvo","S90 AWD PHEV",63200,63200,21
+41946,2020,"Volvo","V60 AWD PHEV",67300,67300,22
+41947,2020,"Volvo","XC60 AWD PHEV",53950,69500,18
+41948,2020,"Volvo","XC90 AWD PHEV",67000,73800,18
+41978,2019,"Karma","Revero",,,37
+42108,2020,"BMW","530e",53900,53900,20
+42109,2020,"BMW","530e xDrive",56200,56200,18
+42110,2020,"Mitsubishi","Outlander PHEV",36295,41695,22
+42111,2020,"Porsche","Panamera Turbo S e-Hybrid",187700,187700,14
+42112,2020,"Porsche","Panamera Turbo S e-Hybrid Executive",198100,198100,14
+42113,2020,"Porsche","Panamera Turbo S e-Hybrid ST",191700,191700,14
+42209,2019,"Mercedes-Benz","S560e",,,18
+42290,2020,"Hyundai","Ioniq Plug-in Hybrid",26500,32950,29
+42291,2020,"Karma","Revero GT (21-inch wheels)",,,61
+42292,2020,"Subaru","Crosstrek Hybrid AWD",35145,35145,17
 42354,2020,"Kia","Niro Plug-in Hybrid",29490,36390,26
+42355,2020,"Porsche","Panamera 4 e-Hybrid",103800,116900,14
+42356,2020,"Porsche","Panamera 4 e-Hybrid Executive",108300,108300,14
+42357,2020,"Porsche","Panamera 4 e-Hybrid ST",107800,107800,14
+42369,2020,"BMW","I8 Coupe",147500,147500,17
+42370,2020,"BMW","I8 Roadster",163300,163300,17
+42371,2020,"MINI","Cooper SE Countryman All4",37900,37900,17
+42373,2019,"Land Rover","Range Rover PHEV",,,19
+42374,2019,"Land Rover","Range Rover Sport PHEV",,,19
+42375,2020,"Land Rover","Range Rover PHEV",,,19
+42376,2020,"Land Rover","Range Rover Sport PHEV",,,19
+42377,2020,"Lincoln","Aviator PHEV AWD",,,21
+42447,2020,"Audi","A8 L",85200,96800,17
+42448,2020,"Audi","Q5",43300,60350,20
 42480,2020,"Honda","Clarity Plug-in Hybrid",33400,36600,47
+42524,2020,"BMW","X3 xDrive30e",48550,48550,17
+42525,2020,"Mercedes-Benz","S560e",109750,109750,18
+42560,2020,"Bentley","Bentayga",156900,235700,18
+42569,2021,"BMW","330e",,,22
+42570,2021,"BMW","330e xDrive",,,20
 42572,2020,"BMW","i3 with Range Extender",48300,48300,126
+42573,2020,"BMW","i3s with Range Extender",51500,51500,126
+42580,2020,"Porsche","Cayenne e-Hybrid",81100,81100,14
+42581,2020,"Porsche","Cayenne e-Hybrid Coupe",86400,86400,14
+42647,2021,"BMW","745e xDrive",,,16
+42743,2020,"Ford","Escape FWD PHEV",,,37
+42744,2020,"Polestar","1",,,52
+42756,2020,"Mercedes-Benz","GLC350e 4matic",,,22
+42793,2021,"Toyota","RAV4 Prime 4WD",38250,41575,42
+42804,2021,"Volvo","XC90 AWD PHEV",63450,70250,18
+42805,2020,"Porsche","Cayenne Turbo S e-Hybrid",161900,161900,12
+42806,2020,"Porsche","Cayenne Turbo S e-Hybrid Coupe",164400,164400,12
 42807,2021,"BMW","X5 xDrive45e",65400,65400,30
+42814,2021,"Toyota","Prius Prime",28200,34000,25
 42983,2021,"Honda","Clarity Plug-in Hybrid",33400,36600,47
+42984,2021,"Volvo","S90 AWD PHEV",60050,60050,21
+42985,2021,"Volvo","V60 AWD PHEV",,,22
+43033,2021,"Audi","A8 L",,,18
+43143,2021,"MINI","Cooper SE Countryman All4",41500,41500,17
+43144,2021,"Polestar","1",,,52
+43145,2021,"Volvo","XC60 AWD PHEV",53500,69500,18
+43213,2021,"Audi","A7 quattro",69200,80250,24
+43214,2021,"Lincoln","Aviator PHEV AWD",69945,88985,21
+43296,2021,"Ferrari","SF90 Stradale Coupe",,,8
+43321,2021,"Land Rover","Range Rover PHEV",97000,131000,19
+43322,2021,"Land Rover","Range Rover Sport PHEV",83000,90000,19
+43408,2021,"Volvo","S60 AWD PHEV",47650,64800,22
+43424,2021,"Audi","Q5",43300,61700,19
 43497,2021,"Chrysler","Pacifica Hybrid",40620,51550,32
+43606,2021,"Karma","GS-6 (21-inch wheels)",83900,99990,61
+43607,2021,"Karma","GS-6 (22-inch wheels)",83900,99990,54
 43686,2021,"Kia","Niro Plug-in Hybrid",29590,29590,26
+43687,2021,"Subaru","Crosstrek Hybrid AWD",35345,35345,17
+43725,2021,"Hyundai","Ioniq Plug-in Hybrid",26700,33150,29
+43726,2021,"Mitsubishi","Outlander PHEV",36295,41995,24
+43738,2021,"BMW","530e",57200,57200,21
+43739,2021,"BMW","530e xDrive",59500,59500,18
+43740,2021,"BMW","X3 xDrive30e",49600,49600,17
 43745,2021,"BMW","i3 with Range Extender",48300,48300,126
+43746,2021,"BMW","i3s with Range Extender",51500,51500,126
+43774,2021,"Lincoln","Corsair AWD PHEV",,,28
+43775,2021,"Porsche","Cayenne e-Hybrid",81800,81800,16
+43776,2021,"Porsche","Cayenne e-Hybrid Coupe",87600,87600,16
+43777,2021,"Porsche","Cayenne Turbo S e-Hybrid",163200,163200,14
+43778,2021,"Porsche","Cayenne Turbo S e-Hybrid Coupe",166200,166200,14
 43801,2021,"Jeep","Wrangler 4dr 4xe",51525,57100,21
+43912,2021,"Ford","Escape FWD PHEV",32650,38585,
+43913,2021,"Porsche","Panamera 4 e-Hybrid",105000,105000,18
+43914,2021,"Porsche","Panamera 4 e-Hybrid Executive",108300,108300,18
+43915,2021,"Porsche","Panamera 4 e-Hybrid ST",107800,107800,18
+43916,2021,"Porsche","Panamera 4S e-Hybrid",113300,113300,18
+43917,2021,"Porsche","Panamera 4S e-Hybrid Executive",124600,124600,18
+43918,2021,"Porsche","Panamera 4S e-Hybrid ST",117300,117300,18
+43919,2021,"Porsche","Panamera Turbo S e-Hybrid",187700,187700,17
+43920,2021,"Porsche","Panamera Turbo S e-Hybrid Executive",198100,198100,17
+43921,2021,"Porsche","Panamera Turbo S e-Hybrid ST",191700,191700,17
+43965,2022,"MINI","Cooper SE Countryman All4",,,17
 44024,2022,"Hyundai","Santa Fe Plug-in Hybrid",40000,46010,30
+44158,2022,"Audi","A7 TFSI e quattro",75900,81250,26
+44159,2022,"Audi","Q5 TFSI e quattro",55400,64800,23
+44160,2022,"Hyundai","Ioniq Plug-in Hybrid",26800,33250,29
 44211,2022,"Kia","Niro Plug-in Hybrid",29590,36490,26
 44212,2022,"Land Rover","Range Rover Sport PHEV",83000,83000,19
+44266,2022,"Volvo","S60 T8 AWD Recharge",47650,50650,22
+44267,2022,"Volvo","S90 T8 AWD Recharge",61050,61050,21
+44268,2022,"Volvo","XC60 T8 AWD Recharge",54250,61750,18
+44269,2022,"Volvo","XC90 T8 AWD Recharge",64800,71600,18
+44360,2022,"Hyundai","Tucson Plug-in Hybrid",35400,43200,33
+44361,2022,"Kia","Sorento Plug-in Hybrid",45190,48090,32
 44362,2022,"Toyota","Prius Prime",28770,43625,25
+44363,2022,"Volvo","V60 T8 AWD Recharge",67300,67300,22
+44442,2022,"Porsche","Cayenne/Coupe E-Hybrid",83300,88600,16
+44443,2022,"Porsche","Cayenne Turbo S/Coupe E-Hybrid",92700,167800,14
 44444,2022,"Hyundai","Kona Electric",34000,42500,
+44460,2022,"Mitsubishi","Outlander PHEV",36695,42395,24
+44497,2022,"Lincoln","Aviator PHEV AWD",,,21
+44608,2022,"Porsche","Panamera 4 E-Hybrid/Exec/ST",105000,115200,18
+44609,2022,"Porsche","Panamera 4S E-Hybrid/Exec/ST",114700,126000,18
+44830,2022,"Porsche","Panamera Turbo S E-Hybrid/Exec/ST",189800,200200,13
 44930,2022,"Chrysler","Pacifica Hybrid",49000,58050,32
+44931,2022,"Ford","Escape FWD PHEV",35455,40700,
 44932,2022,"Jeep","Wrangler 4dr 4xe",54595,60170,21
+44933,2022,"Lexus","NX 450h Plus AWD",56150,57400,37
+44934,2022,"Lincoln","Corsair AWD PHEV",51810,51810,28
+44983,2022,"Ferrari","SF90 Stradale",,,8
+44984,2022,"Toyota","RAV4 Prime 4WD",,,42
 45116,2022,"BMW","330e Sedan",42950,42950,22
+45117,2022,"BMW","530e Sedan",55550,55550,21
+45118,2022,"BMW","530e xDrive Sedan",57850,57850,18
 45119,2022,"BMW","X5 xDrive45e",63700,63700,30
+45146,2022,"BMW","330e xDrive Sedan",44950,44950,20
+45147,2022,"BMW","745e xDrive",95900,95900,16
+45148,2022,"Jeep","Grand Cherokee 4xe",58465,75675,25
+45179,2022,"Ferrari","SF90 Spider",,,8
+45197,2022,"Volvo","S60 T8 AWD Recharge ext. Range",47650,64800,
+45198,2022,"Volvo","S90 T8 AWD Recharge ext. Range",62050,62050,38
+45200,2022,"Volvo","XC60 T8 AWD Recharge ext. Range",54750,70000,35
 45201,2022,"Volvo","XC90 T8 AWD Recharge ext. Range",65800,72600,35
+45287,2022,"Bentley","Flying Spur Hybrid",210600,291600,21
+45331,2023,"MINI","Cooper SE Countryman All4",41500,41500,17
+45395,2023,"McLaren Automotive","Artura",233000,233000,11
+45398,2022,"Ferrari","296 GTB",,,8
 46213,2023,"Tesla","Model Y Performance AWD",52490,52490,
+46245,2023,"Bentley","Flying Spur Hybrid",214800,297400,21
+46246,2023,"BMW","530e Sedan",56400,56400,21
+46247,2023,"BMW","530e xDrive Sedan",58700,58700,18
 46248,2023,"BMW","X5 xDrive45e",65700,65700,30
 46249,2023,"Chrysler","Pacifica Hybrid",50795,60345,32
 46250,2023,"Hyundai","Santa Fe Plug-in Hybrid",42410,47670,30
+46251,2023,"Hyundai","Tucson Plug-in Hybrid",37500,44760,33
 46252,2023,"Jeep","Wrangler 4dr 4xe",54735,69585,21
+46253,2023,"Jeep","Grand Cherokee 4xe",59865,77075,25
+46254,2023,"Lexus","NX 450h Plus AWD",57505,58755,37
+46255,2023,"Lincoln","Aviator PHEV AWD",69190,89280,21
+46256,2023,"Porsche","Panamera 4 e-Hybrid",109000,109000,18
+46257,2023,"Porsche","Panamera 4S E-Hybrid",119200,119200,18
+46258,2023,"Porsche","Panamera Turbo S e-Hybrid",196400,196400,13
+46259,2023,"Porsche","Cayenne Turbo S e-Hybrid",171300,171300,14
+46260,2023,"Porsche","Cayenne Turbo S e-Hybrid Coupe",91800,173800,14
+46261,2023,"Volvo","S90 T8 AWD Recharge ext. Range",70500,70500,38
+46262,2023,"Volvo","V60 T8 AWD Recharge ext. Range",70550,70550,
+46627,2023,"BMW","XM",159000,159000,31
+46628,2023,"Volvo","S60 T8 AWD Recharge",50300,57950,
+46629,2023,"Volvo","XC60 T8 AWD Recharge",57200,66950,35
 46630,2023,"Volvo","XC90 T8 AWD Recharge",71900,79900,32
+47214,2023,"Bentley","Bentayga Hybrid",197300,197300,
 47215,2023,"BMW","330e Sedan",44900,44900,22
+47216,2023,"BMW","330e xDrive Sedan",46900,46900,20
+47217,2023,"Ferrari","296 GTB Spider",,,7
+47218,2023,"Ferrari","SF90 Spider",,,8
+47219,2023,"Ferrari","SF90 Stradale",,,8
 47220,2023,"Ford","Escape FWD PHEV",40500,40500,37
 47221,2023,"Kia","Niro Plug-in Hybrid",33840,39590,33
+47222,2023,"Kia","Sorento Plug-in Hybrid",,,32
+47223,2023,"Kia","Sportage Plug-in Hybrid",,,34
+47224,2023,"Land Rover","New Range Rover P440 PHEV",,,51
+47225,2023,"Land Rover","New Range Rover Sport P440 PHEV",,,51
+47226,2023,"Lincoln","Corsair AWD PHEV",,,27
+47227,2023,"Subaru","Crosstrek Hybrid AWD",,,17
+47228,2023,"Toyota","Prius Prime",35600,39170,39
 47229,2023,"Toyota","Prius Prime SE",32350,32350,44
+47230,2023,"Toyota","RAV4 Prime 4WD",43090,46960,42
+47274,2024,"Alfa Romeo","Tonale eAWD",43845,48840,33
+47275,2024,"Dodge","Hornet PHEV AWD",41400,46745,33
 47276,2024,"Chrysler","Pacifica Hybrid",50765,59495,32
+47277,2024,"Jeep","Grand Cherokee 4xe",59865,77825,25
 47278,2024,"Jeep","Wrangler 4dr 4xe",50695,70345,21
+47279,2023,"Mercedes-Benz","S580e 4matic",120500,120500,46
+47280,2023,"Mitsubishi","Outlander PHEV",39845,49995,38
+47489,2024,"Bentley","Flying Spur Hybrid",221200,306300,21
 47490,2024,"BMW","330e Sedan",45600,45600,22
+47491,2024,"BMW","330e xDrive Sedan",47600,47600,20
+47492,2024,"BMW","XM",159000,185000,31
+47493,2024,"Ferrari","SF90 Spider",,,8
+47494,2024,"Ferrari","SF90 Stradale",,,8
+47495,2024,"Hyundai","Tucson Plug-in Hybrid",38725,45450,33
+47496,2024,"Kia","Sorento Plug-in Hybrid",49990,49990,32
+47497,2024,"Kia","Sportage Plug-in Hybrid",39590,44090,34
+47498,2024,"Lexus","NX 450h Plus AWD",58755,69230,37
+47499,2024,"Mitsubishi","Outlander PHEV",40345,50345,38
 47500,2024,"Toyota","Prius Prime",36225,39670,39
 47501,2024,"Toyota","Prius Prime SE",32975,32975,44
+47502,2024,"Toyota","RAV4 Prime 4WD",43690,47560,42
+47503,2024,"Volvo","S60 T8 AWD Recharge",51950,58550,
+47504,2024,"Volvo","XC60 T8 AWD Recharge",57900,75250,35
 47505,2024,"Volvo","XC90 T8 AWD Recharge",71900,80100,32
+48652,2025,"Alfa Romeo","Tonale eAWD",45995,54495,33
+48653,2025,"Audi","Q5 Plug-In Hybrid quattro",58500,66700,
+48654,2025,"Bentley","Bentayga Hybrid",203900,238900,
+48655,2025,"BMW","XM",160500,186700,31
 48656,2025,"Chrysler","Pacifica Hybrid",51055,59785,32
+48657,2025,"Dodge","Hornet PHEV AWD",41645,46990,33
+48658,2025,"Ferrari","296 GTB",,,8
+48659,2025,"Ferrari","296 GTS",,,7
+48660,2025,"Ferrari","SF90 Spider",,,8
+48661,2025,"Ferrari","SF90 XX Spider",,,8
+48662,2025,"Ferrari","SF90 XX Stradale",,,8
 48663,2025,"Ford","Escape FWD PHEV",38400,38400,37
 48664,2025,"Jeep","Wrangler 4dr 4xe",50695,70345,21
+48665,2025,"Jeep","Grand Cherokee 4xe",60490,79150,25
 48666,2025,"Kia","Niro Plug-in Hybrid",34490,40790,33
+48667,2025,"Kia","Sportage Plug-in Hybrid",39890,44390,34
 48668,2025,"Land Rover","Range Rover P550 PHEV",119900,151600,
+48669,2025,"Land Rover","Range Rover Sport P460 PHEV",95100,95100,
+48670,2025,"Lexus","NX 450h Plus AWD",61240,62330,37
+48671,2025,"Lincoln","Corsair AWD PHEV",54365,54365,27
 48672,2025,"Mazda","CX-70 4WD PHEV",54400,57450,25
 48673,2025,"Mazda","CX-90 4WD PHEV",49945,57950,25
+48674,2025,"Mercedes-Benz","GLC350e 4matic with EQ Hybrid Tech",59900,59900,54
+48675,2025,"Mercedes-Benz","GLE450e 4matic",71350,71350,50
+48676,2025,"Mitsubishi","Outlander PHEV",40445,50445,38
+48677,2025,"Volvo","S60 T8 AWD",52100,58100,
+48678,2025,"Volvo","V60 T8 AWD",71250,71250,
+48679,2025,"Volvo","XC60 T8 AWD",,,35
 48680,2025,"Volvo","XC90 T8 AWD",71900,80700,32
 48703,2025,"Fiat","500e",30500,35500,
 48997,2025,"Toyota","bZ4X LIMITED",41800,41800,
+48998,2025,"Bentley","Continental GT",326800,326800,30
+48999,2025,"Bentley","Continental GT Speed",302100,302100,30
+49000,2025,"Bentley","Continental GTC",359400,359400,30
+49001,2025,"Bentley","Continental GTC Speed",332200,332200,30
+49002,2025,"Bentley","Flying Spur",294100,294100,30
+49003,2025,"Bentley","Flying Spur Speed",272300,272300,30
+49004,2025,"Lamborghini","Urus SE",,,35
+49005,2025,"BMW","550e xDrive Sedan",,,33
+49006,2025,"BMW","M5 Sedan",119500,119500,25
+49007,2025,"BMW","M5 Touring",121500,121500,24
+49008,2025,"BMW","750e xDrive Sedan",108000,108000,33
+49009,2025,"BMW","X5 xDrive50e",,,39
+49010,2025,"BMW","XM Label",,,31
+49011,2025,"Hyundai","Tucson Plug-in Hybrid",39730,47440,32
+49012,2025,"Kia","Sorento Plug-in Hybrid",47990,53090,
+49013,2025,"Lexus","TX 550h Plus AWD",77210,77210,33
+49014,2025,"Toyota","Prius PHEV",36625,40070,40
+49015,2025,"Toyota","Prius PHEV SE",33375,33375,45
+49016,2025,"Mercedes-Benz","AMG GT 63 S E Performance (coupe)",195900,195900,1
+49017,2025,"Mercedes-Benz","AMG SL63 S E Performance",187150,207150,1
+49018,2025,"Mercedes-Benz","AMG C63 S E Performance",86050,86050,1
+49019,2025,"Mercedes-Benz","AMG E53 Hybrid 4matic Plus",88000,88000,43
+49020,2025,"Mercedes-Benz","AMG S63 E Performance",186200,186200,16
+49021,2025,"Mercedes-Benz","S580e 4matic",128200,128200,47
+49022,2025,"Mercedes-Benz","AMG GLC63 S E Performance",86050,91450,1
 49023,2025,"Porsche","Cayenne e-Hybrid",97200,97200,29
 49024,2025,"Porsche","Cayenne e-Hybrid Coupe",101200,101200,29
 49025,2025,"Porsche","Cayenne S E-Hybrid",105100,105100,27
 49026,2025,"Porsche","Cayenne S E-Hybrid Coupe",110400,110400,27
 49027,2025,"Porsche","Cayenne Turbo E-Hybrid",157000,157000,24
 49028,2025,"Porsche","Cayenne Turbo E-Hybrid Coupe",161500,161500,24
+49029,2025,"Volvo","S90 T8 AWD",65650,71200,38
+49030,2024,"Mazda","CX-90 4WD",37845,55950,26
 49126,2025,"Toyota","bZ4X",37070,37070,
 49129,2025,"Toyota","bZ4X LIMITED AWD",43880,43880,

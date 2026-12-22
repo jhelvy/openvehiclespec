@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Start with step 1.** Work through one step at a time. Check it off after
+**Step 1 is in progress.** Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
 step 7. Step 8 tests whether separate retail trim rows improve the file.
@@ -38,7 +38,25 @@ inflate coverage.
 
 ### 1. Collect individual FuelEconomy.gov listings
 
-- [ ] Expand the [156 saved listings](data-raw/epa-listings.csv) into a repeatable collection process.
+- [x] Add a [repeatable collector](README.md#collect-individual-epa-listings) and test the original 84 PHEVs missing both fields.
+- [x] Review the remaining PHEV gaps and record the [source pages and exceptions](data-raw/epa-listings-review.csv).
+- [ ] Verify live HTML against the pilot, then expand to BEVs and the other powertrains.
+
+**December 22, 2026 progress.** The [PHEV review](README.md#phev-listing-review-on-december-22-2026)
+expanded the extract from 156 to 462 IDs. The archived EPA rows and all
+previously populated values stayed unchanged. Direct requests failed at DNS
+resolution. An offline replay using indexed text reproduced the updated
+extract and skipped all 318 cached requests on the second run.
+
+| PHEV coverage | Baseline | After pilot | After review |
+| --- | ---: | ---: | ---: |
+| Any price | 303 | 356 | 368 |
+| Electric-only upper bound | 140 | 220 | 387 |
+| Missing both | 84 | 0 | 0 |
+
+Of the 17 unresolved electric-only ranges, 16 exceed the reported blended
+distance and one listing was unavailable. Recheck these on a fresh EPA
+archive. The remaining 374 plug-in price gaps include 338 BEVs.
 
 First check for a bulk source or documented endpoint with MSRP bounds and
 electric-only range. If needed, fetch [individual pages by EPA ID](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).
@@ -144,8 +162,9 @@ it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 58 plug-ins with both a listed price and selected MSRP bounds.
-In 19 cases the listed price falls outside those bounds. Review trim coverage,
+**Check** the 82 plug-ins with both a listed price and selected MSRP bounds
+after the PHEV review. In 21 cases the listed price falls outside those
+bounds, up from 19 of 58 at baseline. Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and
 document why one was selected.

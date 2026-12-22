@@ -41,17 +41,19 @@ one observed candidate, so check the source IDs before using it as a trim price.
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Battery electric | 1,107 | 531 | 238 | 769 | 338 |
-| Plug-in hybrid | 404 | 273 | 30 | 303 | 101 |
-| Combined | 1,511 | 804 | 268 | 1,072 | 439 |
+| Plug-in hybrid | 404 | 362 | 6 | 368 | 36 |
+| Combined | 1,511 | 893 | 244 | 1,137 | 374 |
 
-The initial build priced 666 plug-in configurations. The December 22, 2026
-review added prices for 406. Use `msrp_min_usd` and `msrp_max_usd` for observed
+The initial build priced 666 plug-in configurations. The first source review
+added 406 and the EPA listing expansion added 65 more.
+Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 70.9% coverage across plug-ins.
+price. Counting any price gives 75.2% coverage across plug-ins.
 
-All 1,511 plug-ins have a positive EPA range figure. For 140 of 404 PHEVs
+All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
-Use `all_electric_range_mi` for that comparison. The other 264 are unknown.
+Use `all_electric_range_mi` for that comparison. The other 17 are unknown.
+Every PHEV has at least a price or an electric-only range.
 
 ### Coverage across all powertrains
 
@@ -61,10 +63,10 @@ Use `all_electric_range_mi` for that comparison. The other 264 are unknown.
 | CarSheet candidates under the base model and rating rule | 7,163 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| At least one price or price interval excluding listed prices | 22,058 |
-| Any price including listed prices | 22,326 |
-| One price | 8,033 |
-| Different low and high prices | 14,025 |
+| At least one price or price interval excluding listed prices | 22,147 |
+| Any price including listed prices | 22,391 |
+| One price | 8,088 |
+| Different low and high prices | 14,059 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -84,7 +86,7 @@ match accuracy. Counts give each configuration equal weight, regardless of sales
 
 The following extracts are targeted selections reviewed on December 22,
 2026 using publicly indexed pages and guides. They can be older than the
-current pages. These are manual inputs to the offline build. Each row records
+current pages. The offline build uses saved extracts. Each row records
 the EPA configuration that was checked. Coverage depends on which models were
 reviewed and which pages were available.
 
@@ -93,7 +95,7 @@ reviewed and which pages were available.
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 270 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 30 trim prices for 17 IDs from Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 156 EPA IDs with 155 prices or intervals and 94 electric-only range values. Replace `32484` in the link with the row's EPA ID. Use only the matching vehicle section on comparison pages. |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 462 EPA IDs with 404 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV expansion and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -195,7 +197,7 @@ estimate the number of distinct retail trims.
   interval of 0–6. EPA reports 11 miles of blended driving and 540 total.
   The [Clarity](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=39782)
   similarly has 47 versus 48 miles for 2018–2021. Accept those specific
-  pairs for those IDs. Across the extract, 42 listings give an electric-only
+  pairs for those IDs. Across the extract, 130 listings give an electric-only
   upper bound below the charge-depleting distance. Keep the original
   `electric_range_mi` definition for compatibility.
 - **Prices.** The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
@@ -205,12 +207,40 @@ estimate the number of distinct retail trims.
   Mazda ID 49030 and the unconfirmed Range Rover price for ID 48668.
   A single listing cannot establish a trim interval.
 
+### PHEV listing review on December 22, 2026
+
+The [review log](data-raw/epa-listings-review.csv) records the original 84
+pilot IDs, then 225 other PHEVs without a saved listing and a recheck of
+ID 48668. We used indexed EPA pages because direct downloads were unavailable.
+We required the ID in the URL and a unique matching year, make and model
+section. We checked gasoline MPG, total miles and blended miles when published.
+The [parser](code/listings.R) reproduced the saved prices and distances for
+nine comparison records. Live HTML still needs a direct check.
+
+The pilot supplied 53 prices and 80 electric-only bounds. Across both batches,
+89 PHEVs gained MSRP bounds, including 24 with an existing listed price.
+Electric-only coverage rose from 140 to 387. No previously populated output
+value changed. The 156 original listing rows remain in the extract.
+
+- Retain explicit zero miles for the [2014](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=35600)
+  and [2015](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=35652)
+  McLaren P1. A missing field stays blank.
+- Withhold electric-only miles for 16 IDs where the reported upper bound
+  exceeds charge-depleting distance. Keep independently supported prices.
+  The [2021 Bentley Bentayga](https://www.fueleconomy.gov/feg/noframes/43724.shtml)
+  had no verifiable mobile listing in the index.
+- For Bentley IDs 48998–49003, the listings show 46 MPGe and the archive
+  shows 52. The vehicle identities, gasoline MPG, total and blended distances
+  agree. Keep the listing prices and electric-only miles alongside the
+  original EPA efficiency ratings.
+
 ## Rebuild and test
 
 Use R 4.3 or later and dplyr 1.1 or later. Install the packages once.
 
 ```r
-install.packages(c("arrow", "dplyr", "jsonlite", "readr", "stringr", "httr2", "testthat"))
+install.packages(c("arrow", "dplyr", "jsonlite", "readr", "stringr", "httr2",
+                   "rvest", "xml2", "testthat"))
 ```
 
 Run these commands from the repository root. The saved inputs are sufficient
@@ -247,15 +277,52 @@ The EV Compare step selects fields from the feed's `models` array.
 To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
-Update the four additional CSV extracts manually using the references above.
+Update DriveClean, AFDC and manufacturer prices manually using the references above.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
 any revised EPA values and resolve mismatches in the extracts before rebuilding.
-The two refresh commands leave all four extracts untouched.
+The two refresh commands leave these extracts and the individual listings untouched.
 
 For each update, review the printed coverage by powertrain, record source
 dates and counts here, and keep the inputs and output together. When changing
 a match rule, add a test for the affected case and document the reason here.
+
+### Collect individual EPA listings
+
+The [web service field list](https://fueleconomy.gov/feg/ws/) describes
+charge-depleting distance. We found MSRP and separate electric-only miles
+on the [mobile vehicle pages](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).
+The [collector](code/collect-listings.R) reads the current EPA CSV directly.
+Run one scope at a time. The optional number limits new requests to 100 by
+default, at most one per second.
+
+```sh
+Rscript code/collect-listings.R pilot 5
+Rscript code/collect-listings.R plugins 100
+Rscript code/collect-listings.R all 100
+```
+
+`pilot` selects the original 84 IDs from the [review log](data-raw/epa-listings-review.csv).
+`plugins` selects all BEVs and PHEVs. `all` selects every powertrain from
+[model year 2010 onward](https://www.fueleconomy.gov/feg/powerSearch.jsp),
+when the site starts reporting MSRP.
+
+Review `.cache/epa-listings/last-run.csv` after each batch. The local cache
+stores each successful page with its EPA ID, URL, retrieval date, status and
+EPA `modifiedOn` value. Reruns skip cached IDs until that value changes.
+Remove an ID's cache file to recheck a listing independently of EPA revisions.
+The first live run also checks IDs collected from indexed pages.
+
+- `saved` adds evidence to [epa-listings.csv](data-raw/epa-listings.csv).
+  `no_fields` means a matching page had no usable price or electric-only
+  range. A note identifies any range withheld because it exceeds blended miles.
+- `review` keeps the earlier row when evidence changes or disappears.
+  Compare the linked page with the extract and document any correction.
+- `failed` leaves earlier evidence intact. Three consecutive failures stop
+  the batch. Unresolved requests are retried on the next run.
+
+Check the extract before running the offline build and tests. The collector
+does not modify the public Parquet file.
 
 ## License and data reuse
 
