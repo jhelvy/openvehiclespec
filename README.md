@@ -40,15 +40,15 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 531 | 238 | 769 | 338 |
+| Battery electric | 1,107 | 658 | 195 | 853 | 254 |
 | Plug-in hybrid | 404 | 362 | 6 | 368 | 36 |
-| Combined | 1,511 | 893 | 244 | 1,137 | 374 |
+| Combined | 1,511 | 1,020 | 201 | 1,221 | 290 |
 
 The initial build priced 666 plug-in configurations. The first source review
-added 406 and the EPA listing expansion added 65 more.
+added 406. EPA listing reviews added 65 PHEVs and 84 BEVs.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 75.2% coverage across plug-ins.
+price. Counting any price gives 80.8% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -63,10 +63,10 @@ Every PHEV has at least a price or an electric-only range.
 | CarSheet candidates under the base model and rating rule | 7,163 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| At least one price or price interval excluding listed prices | 22,147 |
-| Any price including listed prices | 22,391 |
-| One price | 8,088 |
-| Different low and high prices | 14,059 |
+| At least one price or price interval excluding listed prices | 22,274 |
+| Any price including listed prices | 22,475 |
+| One price | 8,175 |
+| Different low and high prices | 14,099 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -95,7 +95,7 @@ reviewed and which pages were available.
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 270 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 30 trim prices for 17 IDs from Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 462 EPA IDs with 404 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV expansion and [collection instructions](#collect-individual-epa-listings). |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 589 EPA IDs with 531 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV and BEV expansions and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -234,6 +234,28 @@ value changed. The 156 original listing rows remain in the extract.
   agree. Keep the listing prices and electric-only miles alongside the
   original EPA efficiency ratings.
 
+### BEV listing review on December 22, 2026
+
+We checked 553 BEVs from model year 2010 onward without MSRP bounds.
+Of these, 315 lacked any price and 238 had a listed starting price.
+Another 23 BEVs predate the [EPA site's MSRP coverage](https://www.fueleconomy.gov/feg/powerSearch.jsp).
+
+We matched 518 indexed mobile listings and manually checked 34 indexed
+desktop listings using the EPA ID, year, make, model, combined MPGe and
+all-electric miles. The [review log](data-raw/epa-listings-review.csv)
+records each URL. The mobile pages supplied 122 prices and the desktop
+pages supplied five. Another 425 listings showed no MSRP. We could not
+verify a price listing for Rivian ID 47477. All BEV distances still come
+from the archived EPA file.
+
+The 127 additions include 87 single prices and 40 intervals. They filled
+84 price gaps and supplemented 43 listed prices. Treat the bounds as
+published for the model. For example, the 2016 Nissan Leaf with a
+[24 kWh pack](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=37066)
+and the [30 kWh version](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=37067)
+both show $29,010–$36,790 despite different ranges of 84 and 107 miles.
+The listings alone cannot assign either price to a battery pack.
+
 ## Rebuild and test
 
 Use R 4.3 or later and dplyr 1.1 or later. Install the packages once.
@@ -298,11 +320,15 @@ default, at most one per second.
 
 ```sh
 Rscript code/collect-listings.R pilot 5
+Rscript code/collect-listings.R bev-review 100
 Rscript code/collect-listings.R plugins 100
 Rscript code/collect-listings.R all 100
 ```
 
 `pilot` selects the original 84 IDs from the [review log](data-raw/epa-listings-review.csv).
+`bev-review` rechecks the 553 reviewed BEV IDs on the mobile site, including
+those originally checked on desktop. The collector requires the archived
+combined MPGe and all-electric miles to match before accepting a BEV price.
 `plugins` selects all BEVs and PHEVs. `all` selects every powertrain from
 [model year 2010 onward](https://www.fueleconomy.gov/feg/powerSearch.jsp),
 when the site starts reporting MSRP.
@@ -331,6 +357,7 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 [vehicles.parquet](data/vehicles.parquet) file.
 
 [EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
-The EPA and DOE data come from FuelEconomy.gov. Redistribution
-terms for CarSheet, DriveClean and manufacturer extracts are unverified.
+The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
+credit Edmunds.com for MSRP and tank size. Redistribution terms for those
+prices and the CarSheet, DriveClean and manufacturer extracts are unverified.
 Check source terms before publishing the extracts or the combined file. No blanket data license is asserted here.

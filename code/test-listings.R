@@ -42,8 +42,27 @@ test_that("only the exact EPA section supplies prices and electric-only miles", 
   expect_error(parse_listing(sub("6 miles", "unknown", page), prius))
   missing <- sub("<p>Electric Range: .*?</p>", "", page)
   expect_true(is.na(parse_listing(missing, prius)$epa_listing_electric_mi))
-  bev <- mutate(prius, powertrain = "bev", comb08 = 95)
-  expect_equal(parse_listing(page, bev)$epa_listing_min_usd, 32000)
+})
+
+test_that("BEV listings require the archived MPGe and all-electric range", {
+  mini <- tibble(
+    id = 42508L, year = 2020L, make = "MINI", model = "Cooper SE Hardtop 2 door",
+    powertrain = "bev", comb08 = 108, range = 110
+  )
+  listing <- paste(
+    "<h2>2020 MINI Cooper SE Hardtop 2 door <a>Delete vehicle</a></h2>",
+    "<p>MSRP: $29,900</p><h3>EPA Fuel Economy</h3>",
+    "Combined: 108 mpge* (31 kWh/100 miles)",
+    "<p>All-Electric Range: 110 miles</p>"
+  )
+  parsed <- parse_listing(paste(page, listing), mini)
+  expect_equal(parsed$epa_listing_min_usd, 29900)
+  expect_true(is.na(parsed$epa_listing_electric_mi))
+  expect_error(parse_listing(sub("108 mpge", "108 mpg", listing), mini))
+  expect_error(parse_listing(sub("108 mpge", "109 mpge", listing), mini))
+  expect_error(parse_listing(sub("110 miles", "111 miles", listing), mini))
+  expect_error(parse_listing(sub("All-Electric", "Total", listing), mini))
+  expect_error(parse_listing(paste(listing, "All-Electric Range: 111 miles"), mini))
 })
 
 test_that("cache skips unchanged IDs, retries failures and preserves previous evidence", {
@@ -99,13 +118,26 @@ test_that("the HTTP client requests the EPA ID and stops after repeated failures
   expect_equal(collect_listings(batch, path, cache, offline, 1)$status, c("cached", "failed"))
 })
 
-test_that("the pilot sources and published values resolve to the intended configurations", {
+test_that("the reviewed sources and published values resolve to the intended configurations", {
   review <- readr::read_csv("data-raw/epa-listings-review.csv", show_col_types = FALSE)
   pilot <- filter(review, batch == "pilot")
   expect_equal(n_distinct(pilot$id), 84)
   expect_true(all(str_detect(review$source_url, paste0("&id=", review$id, "(&|$)"))))
   out <- arrow::read_parquet("data/vehicles.parquet")
   expect_setequal(listing_targets(out, "pilot")$id, pilot$id)
+  bev <- filter(review, batch == "bev-review")
+  targets <- listing_targets(out, "bev-review")
+  expect_equal(n_distinct(bev$id), 553)
+  expect_setequal(targets$id, bev$id)
+  expect_true(all(targets$powertrain == "bev" & targets$year >= 2010))
+  expect_true(all(is.na(targets$epa_listing_electric_mi)))
+  expect_equal(filter(targets, id == 42508)$msrp_usd, 29900)
+  expect_equal(filter(targets, id == 35994)$msrp_usd, 79900)
+  leaf <- filter(targets, id %in% c(37066, 37067))
+  expect_equal(sort(leaf$all_electric_range_mi), c(84, 107))
+  expect_equal(leaf$msrp_min_usd, c(29010, 29010))
+  expect_equal(leaf$msrp_max_usd, c(36790, 36790))
+  expect_true(all(is.na(leaf$msrp_usd)))
   expect_true(all(listing_targets(out, "plugins")$powertrain %in% c("phev", "bev")))
   expect_true(all(listing_targets(out, "all")$year >= 2010))
   expect_error(listing_targets(out, "unknown"))

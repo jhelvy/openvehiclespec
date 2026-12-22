@@ -21,6 +21,11 @@ listing_fields <- function(section, vehicle) {
   unit <- if (vehicle$powertrain %in% c("bev", "fcev")) "mpge" else "mpg"
   stopifnot(str_count(section, "EPA Fuel Economy") == 1L,
             str_detect(section, paste0("Combined: *", vehicle$comb08, " ", unit, "\\b")))
+  if (vehicle$powertrain == "bev") {
+    # The archive supplies BEV miles. Use the listing distance to verify the variant.
+    stopifnot(str_count(section, "All-Electric Range") == 1L,
+              str_detect(section, paste0("All-Electric Range: *", vehicle$range, " miles\\b")))
+  }
   low <- high <- electric <- NA_real_
   if (str_detect(section, "MSRP")) {
     dollars <- "\\$([1-9]\\d{0,2}(?:,\\d{3})+|[1-9]\\d+)"
@@ -137,14 +142,15 @@ collect_listings <- function(vehicles, path, cache, fetch = fetch_listing, limit
 
 listing_targets <- function(vehicles, scope) {
   switch(scope,
-    pilot = {
-      pilot <- readr::read_csv("data-raw/epa-listings-review.csv", show_col_types = FALSE) |>
-        filter(batch == "pilot")
-      stopifnot(all(pilot$id %in% vehicles$id))
-      filter(vehicles, id %in% pilot$id)
+    pilot = ,
+    "bev-review" = {
+      reviewed <- readr::read_csv("data-raw/epa-listings-review.csv", show_col_types = FALSE) |>
+        filter(batch == .env$scope)
+      stopifnot(nrow(reviewed) > 0, all(reviewed$id %in% vehicles$id))
+      filter(vehicles, id %in% reviewed$id)
     },
     plugins = filter(vehicles, powertrain %in% c("phev", "bev")),
     all = filter(vehicles, year >= 2010),
-    stop("Choose pilot, plugins or all")
+    stop("Choose pilot, bev-review, plugins or all")
   )
 }

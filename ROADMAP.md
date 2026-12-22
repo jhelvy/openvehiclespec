@@ -40,7 +40,8 @@ inflate coverage.
 
 - [x] Add a [repeatable collector](README.md#collect-individual-epa-listings) and test the original 84 PHEVs missing both fields.
 - [x] Review the remaining PHEV gaps and record the [source pages and exceptions](data-raw/epa-listings-review.csv).
-- [ ] Verify live HTML against the pilot, then expand to BEVs and the other powertrains.
+- [x] Review the 553 BEVs from model year 2010 onward without MSRP bounds.
+- [ ] Verify live HTML against the pilot and BEV review, then expand to the other powertrains.
 
 **December 22, 2026 progress.** The [PHEV review](README.md#phev-listing-review-on-december-22-2026)
 expanded the extract from 156 to 462 IDs. The archived EPA rows and all
@@ -56,7 +57,23 @@ extract and skipped all 318 cached requests on the second run.
 
 Of the 17 unresolved electric-only ranges, 16 exceed the reported blended
 distance and one listing was unavailable. Recheck these on a fresh EPA
-archive. The remaining 374 plug-in price gaps include 338 BEVs.
+archive. After the PHEV review, 374 plug-in price gaps remained, including 338 BEVs.
+
+The [BEV review](README.md#bev-listing-review-on-december-22-2026) added
+127 EPA prices or intervals, bringing the extract to 589 IDs. It filled
+84 gaps and added bounds alongside 43 existing listed prices. No populated
+values changed. An offline replay of 518 indexed mobile sections skipped
+all 518 on the second pass. We reviewed 34 desktop listings separately.
+Rivian ID 47477 still needs a verifiable listing.
+
+| BEV coverage | Before review | After review |
+| --- | ---: | ---: |
+| MSRP or interval | 531 | 658 |
+| Listed price only | 238 | 195 |
+| No price | 338 | 254 |
+
+Plug-in price coverage rose from 75.2% to 80.8%. The remaining 290 gaps
+include 254 BEVs and 36 PHEVs. Direct downloads still fail at DNS resolution.
 
 First check for a bulk source or documented endpoint with MSRP bounds and
 electric-only range. If needed, fetch [individual pages by EPA ID](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).
@@ -162,9 +179,9 @@ it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 82 plug-ins with both a listed price and selected MSRP bounds
-after the PHEV review. In 21 cases the listed price falls outside those
-bounds, up from 19 of 58 at baseline. Review trim coverage,
+**Check** the 125 plug-ins with both a listed price and selected MSRP bounds
+after the BEV review. In 41 cases the listed price falls outside those
+bounds, up from 21 of 82 after the PHEV review and 19 of 58 at baseline. Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and
 document why one was selected.
