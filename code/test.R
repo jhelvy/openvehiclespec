@@ -203,6 +203,43 @@ test_that("Tesla labels separate equal ranges and limit wheel and pack evidence"
   expect_true(all(is.na(match_carsheet(result, trims, drop)$carsheet_variant_id)))
 })
 
+test_that("equal Ford ranges do not merge performance, fleet or battery variants", {
+  configs <- epa[rep(5, 8), ] |>
+    mutate(
+      id = 1:8, make = "Ford", drive = "All-Wheel Drive", range = 270,
+      year = c(rep(2021L, 4), rep(2024L, 4)),
+      baseModel = c(rep("Mustang Mach-E", 4), rep("F-150 Lightning", 4)),
+      model = c("Mustang Mach-E AWD Extended", "Mustang Mach-E GT",
+                "Mustang Mach-E GT Performance", "Mustang Mach-E AWD",
+                "F-150 Lightning 4WD Extended Range", "F-150 Lightning PRO 4WD Extended Range",
+                "F-150 Lightning Platinum 4WD", "F-150 Lightning 4WD")
+    )
+  trims <- cars[rep(5, 8), ] |>
+    mutate(
+      carsheet_id = letters[1:8], make = "Ford", model = configs$baseModel,
+      year = configs$year, drivetrain = c(rep("AWD", 4), rep("4WD", 4)),
+      trim = c("First Edition", "GT", "GT", "Select", "Flash", "Lariat", "Platinum", "Pro"),
+      electric_range_mi = c(270, 270, NA, rep(270, 5))
+    )
+  refs <- evs |> mutate(make = "Ford", drivetrain = "AWD", epaMiles = "270")
+  result <- harmonize(configs, trims, refs, none)
+  expect_equal(result$carsheet_ids, c("a", "b", NA, "d", "e|f", NA, "g", "h"))
+  expect_equal(result$drivetrain, rep("AWD", 8))
+  expect_equal(result$performance_variant[2:3], c(FALSE, TRUE))
+  expect_equal(result$battery_pack[5:6], rep("Extended Range", 2))
+  expect_error(match_carsheet(result, trims, mutate(review, source_id = "b")), "incompatible")
+  # A 300-mile Flash cannot stand in for the 300-mile Platinum.
+  next_year <- result[5:7, ] |>
+    mutate(year = 2025L, drivetrain = "4WD", epa_electric_mi = 300,
+           model = c("F-150 Lightning 4WD ER2", "F-150 Lightning 4WD PRO ER1",
+                     "F-150 Lightning Platinum 4WD"))
+  flash <- trims[5, ] |> mutate(year = 2025L, electric_range_mi = 300)
+  expect_equal(match_carsheet(next_year, flash, none)$id, 5)
+  trims$city_fuel_economy_mpg[5] <- 29
+  trims$electric_range_mi[6] <- 269
+  expect_false(5 %in% match_carsheet(result, trims, none)$id)
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

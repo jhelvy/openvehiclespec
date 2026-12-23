@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian and Tesla are complete. Ford is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian, Tesla and Ford are complete. BMW is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -156,12 +156,13 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 
 - [x] Resolve [Rivian variants](README.md#rivian-variants) and recount missing prices.
 - [x] Resolve [Tesla variants](README.md#tesla-variants) and check changed matches against EPA listings.
-- [ ] Review Ford, then prioritize the remaining makes by outstanding gaps.
+- [x] Resolve [Ford variants](README.md#ford-variants) and check battery and performance packages.
+- [ ] Review BMW, then prioritize the remaining makes by outstanding gaps.
 
-| Make | Missing at baseline | After steps 1–4 | After Rivian and Tesla |
+| Make | Missing at baseline | After steps 1–4 | After Rivian, Tesla and Ford |
 | --- | ---: | ---: | ---: |
 | Tesla | 39 | 30 | 9 |
-| Ford | 27 | 20 | 20 |
+| Ford | 27 | 20 | 11 |
 | Rivian | 67 | 66 | 16 |
 | BMW | 42 | 15 | 15 |
 | Ferrari | 12 | 12 | 12 |
@@ -185,6 +186,14 @@ IDs 41515 and 42279. The review added seven prices to the EPA extract.
 No selected ranges changed and no ID lost price coverage. Plug-in coverage
 rose to 1,293 of 1,511 (85.6%), leaving 183 BEVs and 35 PHEVs.
 
+The Ford review filled nine gaps across 85 plug-ins. Five Lightnings and
+four Mach-Es gained prices. Four more IDs with listed prices gained bounds.
+Two new listed prices replaced an unsupported CarSheet price on ID 46513.
+Four intervals narrowed, and Ford's standard-range AWD
+prices replaced the GT price on 47824. All selected ranges stayed
+unchanged. Plug-in coverage rose to 1,302 of 1,511 (86.2%), leaving
+174 BEVs and 35 PHEVs. BMW leads the unreviewed makes with 15 gaps.
+
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions
 stay separate even when ranges agree. If only a common starting price is
@@ -201,11 +210,14 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 153 plug-ins with both a listed price and selected MSRP bounds.
-In 41 cases the listed price falls outside those bounds. The Tesla review
+**Check** the 166 plug-ins with both a listed price and selected MSRP bounds.
+In 47 cases the listed price falls outside those bounds. The Tesla review
 added one such case on ID 38569 ($78,200 EPA and $87,500 CarSheet).
 Also check the two starting prices on 39831 and the CarSheet and EPA
-bounds on 43403. Review trim coverage,
+bounds on 43403. The Ford review added six outside the bounds. Check the
+Premium and First Edition on 43603, GT Performance on 44798, the Lightning
+price revision on 46327 and delivery fees on 47823, 47826 and 47827.
+Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and
 document why one was selected.

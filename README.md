@@ -40,18 +40,18 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 672 | 252 | 924 | 183 |
+| Battery electric | 1,107 | 680 | 253 | 933 | 174 |
 | Plug-in hybrid | 404 | 363 | 6 | 369 | 35 |
-| Combined | 1,511 | 1,035 | 258 | 1,293 | 218 |
+| Combined | 1,511 | 1,043 | 259 | 1,302 | 209 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
-The [Rivian review](#rivian-variants) filled 50 gaps and the
-[Tesla review](#tesla-variants) filled 21.
+The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
+21 for [Tesla](#tesla-variants) and nine for [Ford](#ford-variants).
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 85.6% coverage across plug-ins.
+price. Counting any price gives 86.2% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -62,14 +62,14 @@ Every PHEV has at least a price or an electric-only range.
 
 | Field or match | EPA records |
 | --- | ---: |
-| CarSheet candidates under the model rule | 14,698 |
-| CarSheet candidates under the base model and rating rule | 7,186 |
+| CarSheet candidates under the model rule | 14,700 |
+| CarSheet candidates under the base model and rating rule | 7,189 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| At least one price or price interval excluding listed prices | 22,289 |
-| Any price including listed prices | 22,547 |
-| One price | 9,705 |
-| Different low and high prices | 12,584 |
+| At least one price or price interval excluding listed prices | 22,297 |
+| Any price including listed prices | 22,556 |
+| One price | 9,710 |
+| Different low and high prices | 12,587 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -95,12 +95,12 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 270 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
-| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian and five [Tesla](#tesla-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 281 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants) and nine [Ford](#ford-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla IDs from six US model-year tables. Match model, year, drive and full trim. Keep the published style label and URL. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
-| [Manufacturer pricing](data-raw/manufacturer.csv) | 30 trim prices for 17 IDs from Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 596 EPA IDs with 538 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV and Tesla reviews and [collection instructions](#collect-individual-epa-listings). |
+| [Manufacturer pricing](data-raw/manufacturer.csv) | 46 trim prices for 26 IDs from Ford, Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 598 EPA IDs with 540 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla and Ford reviews and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -128,7 +128,7 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1 and Tesla model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla and Ford model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
 | `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim table URL. |
@@ -171,6 +171,7 @@ estimate the number of distinct retail trims.
    as one additional door on CarSheet hatchbacks. The [Rivian rule](#rivian-variants)
    checks additional trim details and accepts a specific drive label difference.
    The [Tesla rule](#tesla-variants) checks trim designations and wheel sizes.
+   The [Ford rule](#ford-variants) separates Mach-E and Lightning variants.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -384,6 +385,61 @@ Nine IDs still lack prices. Tesla [canceled the 40 kWh pack](https://ir.tesla.co
 and 42289. For Model Y, leave 45017, 45196 and 48474 open. A
 [regional inventory offer](https://insideevs.com/news/586630/tesla-modely-standard-range-awd-4680-delivery/)
 for the 279-mile AWD does not establish a national starting price.
+
+### Ford variants
+
+For the 2021–2025 Mustang Mach-E and 2022–2025 F-150 Lightning, require
+an exact CarSheet range and a compatible trim. Keep the original EPA
+`model` and extract explicit pack labels such as `LFP`, `Extended`,
+`ER1` and `ER2`. A blank pack means the name gave no label.
+
+**Mustang Mach-E.** Match Select and Premium to standard versions, and
+California Route 1 to either spelling of that trim. In 2021–2023 the
+performance flag distinguishes GT Performance from GT. A GT with an
+unspecified optional upgrade in 2024 or 2025 keeps a missing flag.
+
+| EPA ID | Evidence and decision |
+| --- | --- |
+| 43603 and 44797 | Both 2021 AWD cars go 270 miles. Match the 90 MPGe First Edition at $58,900 and the 84 MPGe GT at $59,900 separately. The [EPA listing for 43603](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=43603) retains its wider interval. |
+| 44798 | EPA lists $59,900. [InsideEVs](https://insideevs.com/news/515893/ford-mache-gt-performance-range/) lists the 260-mile GT Performance at $64,900. Keep both observations. |
+| 46513 | CarSheet's 290-mile Premium AWD carries the $49,995 base price. [Ford priced the extended battery separately](https://s201.q4cdn.com/693218008/files/doc_news/2023/05/press-release-mustang-mach-e-23my.pdf#page=2). Drop the link and leave bounds empty. DriveClean lists $45,895 and InsideEVs lists $56,995. |
+| 47824 | The 230-mile AWD previously matched a GT with no CarSheet range. Ford gives $43,495–$46,995 for standard-range AWD. The $53,995 GT belongs to 47826. |
+
+For [2021](https://insideevs.com/news/515893/ford-mache-gt-performance-range/),
+[2022](https://insideevs.com/news/567953/2022-ford-mache-range-efficiency/)
+and [2023](https://insideevs.com/news/666124/2023-ford-mache-tesla-modely-comparison/),
+retain InsideEVs' Premium extended-range and GT Performance prices
+separately from [DriveClean](https://driveclean.ca.gov/taxonomy/term/44204?page=2).
+DriveClean takes precedence for the listed field and can repeat the
+base price across packages. For 2024 use [Ford's trim prices](https://www.fromtheroad.ford.com/us/en/articles/2024/electric-love--engineering-prowess-helps-enhance-mustang-mach-e)
+before the $1,895 delivery fee. Check [wheels, drive and miles](https://insideevs.com/news/722612/2024-ford-mustang-mache-epa-range/)
+and exclude optional performance and appearance upgrades.
+
+**F-150 Lightning.** [Ford describes a 4x4 system](https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2022/Ford-2022MY-Whats-New-Product-Guide.pdf#page=10).
+Accept CarSheet 4WD for EPA AWD only on 2022–2024 Lightnings. Keep EPA's
+drive fields unchanged and require equal positive city, highway and
+combined MPGe. Match standard Pro and XLT, plus Lariat in 2022–2023.
+Keep Platinum separate. The 2025 Flash matches ER2 in EV Compare.
+Both it and Platinum go 300 miles.
+
+- In 2022 the EPA interval spans $39,974–$90,874 on all three IDs.
+  CarSheet narrows standard range to $39,974–$67,474 and Platinum to
+  $90,874. Extended range retains the EPA interval and a
+  [listed $72,474](https://driveclean.ca.gov/taxonomy/term/42292).
+- Use [Ford's July 2023 revised prices](https://cdn.kscope.io/11f536b3cdf9de01eca4c04c9f28f748.pdf#page=3)
+  before delivery and incentives. The extended-range XLT and Lariat
+  span $69,995–$77,495. DriveClean's $80,974 matches an
+  [earlier XLT price](https://insideevs.com/news/653849/2023-ford-f150-lightning-price-range/).
+- In [2024](https://insideevs.com/news/715715/2024-ford-f150-lightning-prices-cut-5500usd/)
+  Flash and Lariat share the 320-mile rating on 47818. The separate
+  [Pro extended-range ID 47820](https://driveclean.ca.gov/taxonomy/term/42704)
+  has identical ratings. Keep only its own $76,995 listing.
+
+Eleven Ford IDs remain unpriced. Five Ranger EVs, two USPS Explorers and
+the Th!nk predate 2010. [Ranger lease payments](https://www.theautochannel.com/news/press/date/19981203/press001158.html)
+cannot establish MSRP. Leave the two special-service Fusion plug-ins
+separate from retail Energi trims and the [delayed 2020 Escape PHEV](https://insideevs.com/news/452296/ford-escape-phev-delayed-2021-battery-quality/)
+separate from the 2021 model.
 
 ### Conflicting prices
 

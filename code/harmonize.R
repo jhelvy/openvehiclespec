@@ -151,13 +151,55 @@ tesla_specs <- function(epa) {
     )
 }
 
+ford_specs <- function(epa) {
+  epa |>
+    filter(make == "Ford", powertrain == "bev",
+           baseModel %in% c("Mustang Mach-E", "F-150 Lightning")) |>
+    transmute(
+      id, battery_pack = str_extract(model, "\\b(Extended Range|Extended|ER[12]?|SR|LFP)\\b"),
+      performance_variant = case_when(
+        model == "Mustang Mach-E GT Performance" ~ TRUE,
+        model == "Mustang Mach-E GT" & year %in% 2021:2023 ~ FALSE
+      )
+    )
+}
+
+# CarSheet lists base trims. An optional extended battery or GT Performance
+# package needs its own price, even if another trim has the same range.
+ford_trim_matches <- function(label, year, trim) {
+  case_when(
+    label %in% c("Mustang Mach-E AWD", "Mustang Mach-E RWD", "Mustang Mach-E RWD LFP") ~
+      trim %in% c("Select", "Premium"),
+    label == "Mustang Mach-E AWD Extended" & year == 2021 ~ trim == "First Edition",
+    label == "Mustang Mach-E GT" ~ trim == "GT",
+    str_to_upper(label) %in% c("MUSTANG MACH-E RWD CALIFORNIA ROUTE 1",
+                               "MUSTANG MACH-E CAL RT 1 ER AWD",
+                               "MUSTANG MACH-E CAL RT 1 ER RWD") ~ trim == "California Route 1",
+    label == "F-150 Lightning Platinum 4WD" ~ trim == "Platinum",
+    label == "F-150 Lightning 4WD ER2" & year == 2025 ~ trim == "Flash",
+    label == "F-150 Lightning 4WD Extended Range" & year == 2024 ~ trim %in% c("Flash", "Lariat"),
+    label == "F-150 Lightning 4WD" ~ trim %in% c("Pro", "XLT") |
+      (year < 2024 & trim == "Lariat"),
+    .default = FALSE
+  )
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
       id, year, powertrain,
       r1 = make == "Rivian" & baseModel %in% c("R1T", "R1S") &
         powertrain == "bev" & year %in% 2024:2025,
-      drivetrain = if_else(r1 & drivetrain == "4WD", "AWD", drivetrain),
+      lightning = make == "Ford" & powertrain == "bev" & baseModel == "F-150 Lightning" &
+        year %in% 2022:2025,
+      mach_e = make == "Ford" & powertrain == "bev" & baseModel == "Mustang Mach-E" &
+        year %in% 2021:2025,
+      ford_label = if_else(lightning | mach_e, model, NA_character_),
+      drivetrain = case_when(
+        r1 & drivetrain == "4WD" ~ "AWD",
+        lightning & year <= 2024 & drivetrain == "AWD" ~ "4WD",
+        .default = drivetrain
+      ),
       wheel_size_in,
       tesla = make == "Tesla" & powertrain == "bev" & baseModel %in% tesla_models &
         year >= 2013,
@@ -238,6 +280,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
     mutate(
       range_match = electric_range_mi == epa_electric_mi |
         (powertrain == "phev" & electric_range_mi == epa_listing_electric_mi),
+      mpge_match = city08 > 0 & highway08 > 0 & comb08 > 0 &
+        city08 == city_fuel_economy_mpg & highway08 == highway_fuel_economy_mpg &
+        comb08 == combined_fuel_economy_mpg,
       # A published wheel size needs both a known pairing and the exact range.
       wheel_only = tesla & !is.na(wheel_size_in) &
         !(coalesce(range_match, FALSE) &
@@ -252,10 +297,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       msrp > 0,
       (r1 & (year == 2025 | wheel_size_in != 21)) |
         (wheel_only & trim %in% c("Performance", "Plaid")) |
-        (tesla & str_ends(trim, "D") & is.na(electric_range_mi) &
-           city08 > 0 & highway08 > 0 & comb08 > 0 &
-           city08 == city_fuel_economy_mpg & highway08 == highway_fuel_economy_mpg &
-           comb08 == combined_fuel_economy_mpg)
+        (tesla & str_ends(trim, "D") & is.na(electric_range_mi) & mpge_match)
     ) |>
     filter(n() == 1L, .by = id) |>
     select(id, carsheet_variant_id = carsheet_id, carsheet_variant_trim = trim,
@@ -265,6 +307,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
     filter(
       !wheel_only,
       !r1 | (year == 2024 & wheel_size_in == 21 & range_match),
+      is.na(ford_label) | (name == base_name & range_match &
+        ford_trim_matches(ford_label, year, trim)),
+      !lightning | (drivetrain == "4WD" & mpge_match),
       is.na(body) | body == str_to_lower(body_style),
       is.na(doors) | as.integer(doors) == num_doors + (body_style == "Hatchback"),
       !powertrain %in% c("bev", "phev") | is.na(epa_electric_mi) |
@@ -354,7 +399,7 @@ harmonize <- function(epa, cars, evs, crosswalk) {
           as.numeric(str_extract(rangeA, "^[1-9][0-9]*$"))
       )
     )
-  specs <- bind_rows(rivian_specs(base), tesla_specs(base))
+  specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>

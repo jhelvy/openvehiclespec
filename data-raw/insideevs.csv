@@ -44,3 +44,12 @@ id,year,make,model,insideevs_label,insideevs_base_msrp_usd,insideevs_url
 46210,2023,Tesla,Model X Plaid (22 inch wheels),2023 Tesla Model X Plaid 22-inch,100490,https://insideevs.com/news/692446/tesla-increased-modelx-plaid-price-5000/
 47916,2024,Tesla,Model X Plaid (20in wheels),2024 Tesla Model X Plaid (6-seat) 20-in,92990,https://insideevs.com/news/719349/2024-tesla-modelx-epa-range-consumption/
 47917,2024,Tesla,Model X Plaid (22in wheels),2024 Tesla Model X Plaid (6-seat) 22-in,98490,https://insideevs.com/news/719349/2024-tesla-modelx-epa-range-consumption/
+43603,2021,Ford,Mustang Mach-E AWD Extended,2021 Ford Mustang Mach-E Premium ER AWD,55300,https://insideevs.com/news/515893/ford-mache-gt-performance-range/
+43605,2021,Ford,Mustang Mach-E RWD Extended,2021 Ford Mustang Mach-E Premium ER RWD,52600,https://insideevs.com/news/515893/ford-mache-gt-performance-range/
+44798,2021,Ford,Mustang Mach-E GT Performance,2021 Ford Mustang Mach-E GT Perf. ER AWD,64900,https://insideevs.com/news/515893/ford-mache-gt-performance-range/
+45139,2022,Ford,Mustang Mach-E AWD Extended,"2022 Ford Mustang Mach-E Premium ER AWD 19""",57800,https://insideevs.com/news/567953/2022-ford-mache-range-efficiency/
+45143,2022,Ford,Mustang Mach-E GT Performance,"2022 Ford Mustang Mach-E GT Perf. ER AWD 20""",67995,https://insideevs.com/news/567953/2022-ford-mache-range-efficiency/
+45145,2022,Ford,Mustang Mach-E RWD Extended,"2022 Ford Mustang Mach-E Premium ER RWD 19""",55100,https://insideevs.com/news/567953/2022-ford-mache-range-efficiency/
+46513,2023,Ford,Mustang Mach-E AWD Extended,2023 Ford Mustang Mach-E Premium ER AWD 19-inch,56995,https://insideevs.com/news/666124/2023-ford-mache-tesla-modely-comparison/
+46516,2023,Ford,Mustang Mach-E GT Performance,2023 Ford Mustang Mach-E GT Perf. ER AWD 20-inch,64995,https://insideevs.com/news/666124/2023-ford-mache-tesla-modely-comparison/
+46518,2023,Ford,Mustang Mach-E RWD Extended,2023 Ford Mustang Mach-E Premium ER RWD 19-inch,53995,https://insideevs.com/news/666124/2023-ford-mache-tesla-modely-comparison/

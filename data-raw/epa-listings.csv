@@ -286,6 +286,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 43408,2021,"Volvo","S60 AWD PHEV",47650,64800,22
 43424,2021,"Audi","Q5",43300,61700,19
 43497,2021,"Chrysler","Pacifica Hybrid",40620,51550,32
+43603,2021,"Ford","Mustang Mach-E AWD Extended",58900,59900,
 43606,2021,"Karma","GS-6 (21-inch wheels)",83900,99990,61
 43607,2021,"Karma","GS-6 (22-inch wheels)",83900,99990,54
 43685,2021,"Porsche","Taycan 4S Perf Battery Plus",103800,103800,
@@ -346,6 +347,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 44608,2022,"Porsche","Panamera 4 E-Hybrid/Exec/ST",105000,115200,18
 44609,2022,"Porsche","Panamera 4S E-Hybrid/Exec/ST",114700,126000,18
 44780,2022,"Audi","e-tron S Sportback (21/22 inch wheels)",87400,92400,
+44797,2021,"Ford","Mustang Mach-E GT",59900,59900,
 44798,2021,"Ford","Mustang Mach-E GT Performance",59900,59900,
 44830,2022,"Porsche","Panamera Turbo S E-Hybrid/Exec/ST",189800,200200,13
 44929,2022,"Volvo","C40 Recharge twin",58750,58750,

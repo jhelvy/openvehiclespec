@@ -871,3 +871,7 @@ tesla,41515,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=41515,2026-12-
 tesla,42279,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=42279,2026-12-22,
 tesla,43403,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=43403,2026-12-22,EPA lists $99990. CarSheet Long Range Plus remains the selected source.
 tesla,44051,https://fueleconomy.gov/m/m.do?action=vehicles&id=44051,2026-12-22,
+ford,43603,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=43603,2026-12-22,EPA interval includes the GT price. Only First Edition matches the non-GT CarSheet configuration.
+ford,44797,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=44797,2026-12-22,GT price agrees with CarSheet.
+ford,46513,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46513,2026-12-22,No MSRP. The Premium base price omits the optional extended battery.
+ford,47824,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47824,2026-12-22,No MSRP. Use Ford standard-range AWD prices and keep GT separate.
