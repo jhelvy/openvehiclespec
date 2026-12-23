@@ -169,6 +169,8 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 40157,2019,"MINI","Cooper SE Countryman All4",36900,36900,12
 40225,2018,"Porsche","Panamera 4 e-Hybrid",99600,99600,16
 40226,2018,"Porsche","Panamera 4 e-Hybrid Executive",104100,104100,16
+40385,2018,"Tesla","Model 3 Long Range  AWD",55000,55000,
+40386,2018,"Tesla","Model 3 Long Range  AWD Performance",64000,64000,
 40405,2019,"Volvo","S90 AWD PHEV",63900,69000,21
 40406,2019,"Volvo","XC60 AWD PHEV",52900,60250,17
 40407,2019,"Volvo","XC90 AWD PHEV",66300,104900,17
@@ -191,6 +193,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 41183,2019,"Honda","Clarity Plug-in Hybrid",33400,36600,47
 41184,2019,"Toyota","Prius Prime",27350,33350,25
 41186,2019,"smart","EQ fortwo (coupe)",23900,26740,
+41191,2019,"Tesla","Model 3 Long Range AWD Performance",56990,56990,
 41195,2019,"Tesla","Model X 75D",82000,82000,
 41211,2019,"BMW","i3 with Range Extender",48300,48300,126
 41212,2019,"BMW","i3s with Range Extender",51500,51500,126
@@ -205,6 +208,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 41373,2020,"BMW","745e xDrive",,,16
 41413,2020,"Jaguar","I-Pace",69850,80900,
 41489,2020,"Toyota","Prius Prime",27600,33500,25
+41515,2019,"Tesla","Model X Performance (22in Wheels)",104990,104990,
 41529,2020,"Kia","Optima Plug-in Hybrid",36090,36090,28
 41899,2020,"Ford","Fusion Energi Plug-in Hybrid",37000,37000,26
 41900,2020,"Ford","Fusion Special Service PHEV",,,26
@@ -223,6 +227,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 42112,2020,"Porsche","Panamera Turbo S e-Hybrid Executive",198100,198100,14
 42113,2020,"Porsche","Panamera Turbo S e-Hybrid ST",191700,191700,14
 42209,2019,"Mercedes-Benz","S560e",,,18
+42279,2020,"Tesla","Model 3 Long Range Performance AWD (18in)",54990,54990,
 42280,2020,"Tesla","Model 3 Long Range Performance AWD (19in)",54990,54990,
 42284,2020,"Tesla","Model S Performance (21in Wheels)",91990,91990,
 42288,2020,"Tesla","Model X Performance (22in Wheels)",99990,99990,
@@ -277,6 +282,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 43296,2021,"Ferrari","SF90 Stradale Coupe",,,8
 43321,2021,"Land Rover","Range Rover PHEV",97000,131000,19
 43322,2021,"Land Rover","Range Rover Sport PHEV",83000,90000,19
+43403,2021,"Tesla","Model X Long Range Plus",99990,99990,
 43408,2021,"Volvo","S60 AWD PHEV",47650,64800,22
 43424,2021,"Audi","Q5",43300,61700,19
 43497,2021,"Chrysler","Pacifica Hybrid",40620,51550,32
@@ -312,6 +318,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 43921,2021,"Porsche","Panamera Turbo S e-Hybrid ST",191700,191700,17
 43965,2022,"MINI","Cooper SE Countryman All4",,,17
 44024,2022,"Hyundai","Santa Fe Plug-in Hybrid",40000,46010,30
+44051,2021,"Tesla","Model S Long Range",89990,89990,
 44069,2021,"Tesla","Model S Plaid (21inch wheels)",129990,129990,
 44158,2022,"Audi","A7 TFSI e quattro",75900,81250,26
 44159,2022,"Audi","Q5 TFSI e quattro",55400,64800,23

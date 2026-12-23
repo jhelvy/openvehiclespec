@@ -175,6 +175,34 @@ test_that("Rivian trim prices require the right pack, motors, performance and wh
   expect_error(run(mutate(review, epa_id = 1L, source_id = "b")), "incompatible")
 })
 
+test_that("Tesla labels separate equal ranges and limit wheel and pack evidence", {
+  configs <- epa[rep(5, 7), ] |>
+    mutate(
+      id = 1:7, make = "Tesla", drive = "All-Wheel Drive", range = 310,
+      baseModel = c(rep("Model 3", 3), rep("Model S", 4)),
+      model = c("Model 3 Long Range  AWD", "Model 3 Long Range AWD Performance",
+                "Model 3 Long Range AWD-E", "Model S AWD - 85D", "Model S AWD - P85D",
+                "Model S Plaid (19 inch wheels)", "Model S Plaid (21in wheels)")
+    )
+  trims <- cars[rep(5, 6), ] |>
+    mutate(carsheet_id = letters[1:6], make = "Tesla", drivetrain = "AWD",
+           model = c(rep("Model 3", 2), rep("Model S", 4)),
+           trim = c("Long Range", "Performance", "85D", "P85D", "90D", "Plaid"),
+           electric_range_mi = c(310, 310, NA, 310, 310, 310))
+  refs <- evs |> mutate(make = "Tesla", drivetrain = "AWD", epaMiles = "310")
+  result <- harmonize(configs, trims, refs, none)
+  expect_equal(result$carsheet_ids, c("a", "b", NA, NA, "d", "f", NA))
+  expect_equal(result$carsheet_variant_id, c(NA, NA, NA, "c", NA, NA, "f"))
+  expect_equal(result$performance_variant, c(FALSE, TRUE, NA, FALSE, TRUE, TRUE, TRUE))
+  expect_equal(result$wheel_size_in[6:7], c(19, 21))
+  expect_equal(result$battery_pack[4:5], c("85", "85"))
+  expect_error(match_carsheet(result, trims, mutate(review, epa_id = 1L, source_id = "b")),
+               "incompatible")
+  trims$city_fuel_economy_mpg[3] <- 29
+  drop <- mutate(review, epa_id = 7L, source_id = "f", decision = "exclude")
+  expect_true(all(is.na(match_carsheet(result, trims, drop)$carsheet_variant_id)))
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

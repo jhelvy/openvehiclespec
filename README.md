@@ -8,7 +8,7 @@ Each row represents **one EPA vehicle ID**. A model can have several IDs for
 different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID.
 
-**Current snapshot** — 48,671 EPA records, 137 columns, model years 1984–2026.
+**Current snapshot** — 48,671 EPA records, 140 columns, model years 1984–2026.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -40,17 +40,18 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 672 | 231 | 903 | 204 |
+| Battery electric | 1,107 | 672 | 252 | 924 | 183 |
 | Plug-in hybrid | 404 | 363 | 6 | 369 | 35 |
-| Combined | 1,511 | 1,035 | 237 | 1,272 | 239 |
+| Combined | 1,511 | 1,035 | 258 | 1,293 | 218 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
-The [Rivian review](#rivian-variants) filled 50 gaps.
+The [Rivian review](#rivian-variants) filled 50 gaps and the
+[Tesla review](#tesla-variants) filled 21.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 84.2% coverage across plug-ins.
+price. Counting any price gives 85.6% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -62,13 +63,13 @@ Every PHEV has at least a price or an electric-only range.
 | Field or match | EPA records |
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,698 |
-| CarSheet candidates under the base model and rating rule | 7,188 |
+| CarSheet candidates under the base model and rating rule | 7,186 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | At least one price or price interval excluding listed prices | 22,289 |
-| Any price including listed prices | 22,526 |
-| One price | 9,698 |
-| Different low and high prices | 12,591 |
+| Any price including listed prices | 22,547 |
+| One price | 9,705 |
+| Different low and high prices | 12,584 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -95,10 +96,11 @@ reviewed and which pages were available.
 | Input | Coverage and use |
 | --- | --- |
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 270 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
-| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian base prices by model year, body, motors, pack, performance and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian and five [Tesla](#tesla-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla IDs from six US model-year tables. Match model, year, drive and full trim. Keep the published style label and URL. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 30 trim prices for 17 IDs from Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 589 EPA IDs with 531 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV and BEV expansions and [collection instructions](#collect-individual-epa-listings). |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 596 EPA IDs with 538 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV and Tesla reviews and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -126,10 +128,11 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Rivian R1 model labels only. Named battery pack, number of motors, wheel diameter in inches and whether the recognized variant says Performance. Unidentified attributes stay missing. |
-| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs` and `carsheet_variant`. May exclude wheel packages and other options. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1 and Tesla model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
+| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
-| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
+| `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim table URL. |
+| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian or Tesla variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
 | `driveclean_msrp_usd`, `driveclean_url` | DriveClean price and page. |
 | `afdc_page`, `afdc_base_msrp_usd`, `afdc_battery_kwh`, `afdc_electric_mi`, `afdc_total_mi` | Guide page, starting price, reported capacity and guide distances. Battery capacity may differ from usable energy. The guide's electric distance is for cross-checking and can include blended use. |
 | `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
@@ -167,6 +170,7 @@ estimate the number of distinct retail trims.
    and hatchback labels. For EPA door labels such as `5Dr`, count the hatch
    as one additional door on CarSheet hatchbacks. The [Rivian rule](#rivian-variants)
    checks additional trim details and accepts a specific drive label difference.
+   The [Tesla rule](#tesla-variants) checks trim designations and wheel sizes.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -326,6 +330,61 @@ DriveClean takes priority where the sources disagree on IDs 47000, 47001
 and 47861. For 47861, retain both $82,850 from DriveClean and $82,500 from
 InsideEVs. The file assigns no wheel-specific MSRP from either listing.
 
+### Tesla variants
+
+For Models 3, S, X and Y from 2013 onward, match the full CarSheet trim
+within the same model, year and drivetrain. Keep Standard Range Plus and
+Long Range Plus distinct from the corresponding trims without Plus.
+Both word orders of Long Range AWD Performance mean Performance. A bare
+model or drive label maps to Base. The 2012 Model S has no trim designation
+and retains its original interval. The 2014 Model S with EPA drive 4WD
+gets no AWD exception. Leave unfamiliar suffixes such as AWD-I unresolved.
+
+[Tesla's Model S specifications](https://www.tesla.com/sites/default/files/tesla-model-s.pdf#page=13)
+distinguish 85, 85D and P85D. Preserve the numeric pack label separately
+from the full trim. A P prefix, Performance or Plaid sets the performance
+flag. Non-P D trims and other recognized Range labels set it to false.
+When CarSheet lacks range for a D trim, require all three positive MPGe
+ratings to agree before using its starting price. This supplies no trim
+bounds. For ID 39831, retain CarSheet's $98,500 alongside the selected
+[$96,000 Cars.com starting price](https://www.cars.com/research/tesla-model_x-2017/trims/).
+The published trim table takes precedence over a match with missing range.
+For ID 37238, use the [2016 70D](https://www.cars.com/research/tesla-model_s-2016/trims/)
+at $75,000. The same table lists a separate 2016.5 version at $76,500.
+
+When EPA names wheels, require exact range and a reviewed wheel size
+for a full CarSheet match. These are 19 inches for Model S and 20 for
+Models X and 3. A unique Performance or Plaid trim can still supply a
+common starting price for other wheels or a different range. Keep the
+CarSheet specifications off those rows. The [EPA listing review](data-raw/epa-listings-review.csv)
+checked all nine IDs whose CarSheet matches changed and found seven prices.
+
+| EPA ID | Reason for change | Previous bounds | Selected MSRP |
+| ---: | --- | ---: | ---: |
+| 40385, 40386 | 2018 Model 3 AWD, both rated at 310 miles | $55,000–$64,000 | $55,000 Long Range and $64,000 Performance |
+| 41190, 41191 | 2019 Model 3 AWD, both rated at 310 miles | $47,990–$56,990 | $47,990 Long Range and $56,990 Performance |
+| 41193 | 2019 Model S 100D, exclude Base | $85,000–$94,000 | $94,000 |
+| 41515 | 2019 Model X Performance, exclude Base | $88,000 | [$104,990 from EPA](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=41515) |
+| 42279 | 2020 Model 3 Performance, exclude Long Range | $46,990 | [$54,990 from EPA](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=42279) |
+| 43403 | 2021 Model X Long Range Plus, exclude Long Range | $79,990–$104,990 | $79,990 from CarSheet. [EPA lists $99,990](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=43403). |
+| 44051 | 2021 Model S Long Range, exclude Base | $89,990–$94,990 | $89,990 |
+
+Use InsideEVs' US base prices before destination and incentives for
+[2022 Model S and X Plaid](https://insideevs.com/news/592585/us-tesla-increased-prices-across-lineup/)
+and [2023](https://insideevs.com/news/692446/tesla-increased-modelx-plaid-price-5000/)
+and [2024 Model X Plaid](https://insideevs.com/news/719349/2024-tesla-modelx-epa-range-consumption/).
+The 2024 table lists $92,990 for 20 inches and $98,490 for 22 inches.
+For 2025, [Cars.com](https://www.cars.com/research/tesla-model_x-2025/trims/)
+provides one $99,990 starting price. Both rows share it and neither
+receives wheel-specific bounds. Never carry an option charge across years.
+
+Nine IDs still lack prices. Tesla [canceled the 40 kWh pack](https://ir.tesla.com/press-release/tesla-model-s-sales-exceed-target)
+(33612) and [discontinued the rear-drive 90 kWh option](https://electrek.co/2016/01/05/tesla-discontinued-the-90-kwh-battery-pack-option-for-rwd-model-s-now-only-available-with-awd/)
+(37235). The 2020 tables lack matching versions for 42274, 42276, 42285
+and 42289. For Model Y, leave 45017, 45196 and 48474 open. A
+[regional inventory offer](https://insideevs.com/news/586630/tesla-modely-standard-range-awd-4680-delivery/)
+for the 279-mile AWD does not establish a national starting price.
+
 ### Conflicting prices
 
 The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
@@ -427,7 +486,7 @@ The EV Compare step selects fields from the feed's `models` array.
 To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
-Update DriveClean, AFDC, InsideEVs and manufacturer prices manually using the references above.
+Update DriveClean, AFDC, InsideEVs, Cars.com and manufacturer prices manually using the references above.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
 any revised EPA values and resolve mismatches in the extracts before rebuilding.
@@ -487,5 +546,5 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 [EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
 credit Edmunds.com for MSRP and tank size. Redistribution terms for those
-prices and the CarSheet, DriveClean, InsideEVs and manufacturer extracts are unverified.
+prices and the CarSheet, DriveClean, InsideEVs, Cars.com and manufacturer extracts are unverified.
 Check source terms before publishing the extracts or the combined file. No blanket data license is asserted here.
