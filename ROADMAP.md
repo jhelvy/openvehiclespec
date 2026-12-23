@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 4 is complete. Step 5 is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian is complete and Tesla is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -154,30 +154,33 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 
 ### 5. Resolve EV variants by manufacturer
 
-- [ ] Start with Rivian, then prioritize makes by outstanding gaps after steps 1–4.
+- [x] Resolve [Rivian variants](README.md#rivian-variants) and recount missing prices.
+- [ ] Review Tesla, then prioritize the remaining makes by outstanding gaps.
 
-| Make | Missing plug-in prices at baseline |
-| --- | ---: |
-| Rivian | 67 |
-| BMW | 42 |
-| Tesla | 39 |
-| Porsche | 28 |
-| Ford | 27 |
-| Mercedes-Benz | 26 |
-| Volvo | 19 |
-| Audi | 16 |
-| Ferrari | 12 |
-| MINI | 9 |
+| Make | Missing at baseline | After steps 1–4 | After Rivian |
+| --- | ---: | ---: | ---: |
+| Tesla | 39 | 30 | 30 |
+| Ford | 27 | 20 | 20 |
+| Rivian | 67 | 66 | 16 |
+| BMW | 42 | 15 | 15 |
+| Ferrari | 12 | 12 | 12 |
+| Volvo | 19 | 11 | 11 |
+| Mercedes-Benz | 26 | 9 | 9 |
+| Porsche | 28 | 9 | 9 |
+| MINI | 9 | 5 | 5 |
+| Audi | 16 | 3 | 3 |
 
-Rivian accounts for 34 R1T and 33 R1S gaps. Extract `battery_pack`,
-`motor_count`, `wheel_size_in`, `performance_variant` and `drivetrain`
-where supported. Keep the original labels. For example, compare EPA's
-R1T Dual Large (21in) and (22in) with CarSheet's Adventure w/Dual-Motor,
-Large Pack. Verify the drive terminology and whether wheel options cost extra.
+The Rivian review filled 50 gaps across 111 EPA IDs. Fourteen 2024
+configurations gained exact CarSheet prices, including one with a listed
+price already. InsideEVs filled 26 gaps and common CarSheet starting prices
+filled 11. No previously populated prices or ranges changed. All 16
+remaining Rivian gaps are from 2025. Reserve them for a later source review.
+Plug-in coverage rose to 1,272 of 1,511 (84.2%), leaving 204 BEVs and 35 PHEVs.
 
-**Check** that Large and Max packs stay separate, as do standard and
-performance versions. If only a common starting price is supported, keep
-it as a listed price and leave the wheel-specific MSRP unknown.
+For each make, keep the original labels, check drive terminology and
+verify wheel costs. **Check** that different packs and performance versions
+stay separate even when ranges agree. If only a common starting price is
+supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 
 ### 6. Expose match quality and conflicting evidence
 
@@ -190,7 +193,7 @@ it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 125 plug-ins with both a listed price and selected MSRP bounds.
+**Check** the 128 plug-ins with both a listed price and selected MSRP bounds.
 In 40 cases the listed price falls outside those bounds, down from 41 after
 the BEV review because the 2023 XC60 now includes the entry trim. Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.

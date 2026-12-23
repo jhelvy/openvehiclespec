@@ -137,6 +137,44 @@ test_that("shared trims need exact MPG evidence on both sides before removal", {
   expect_equal(match_carsheet(configs, trims, none)$carsheet_n, rep(5L, 5))
 })
 
+test_that("Rivian trim prices require the right pack, motors, performance and wheels", {
+  configs <- epa[rep(5, 8), ] |>
+    mutate(
+      id = 1:8, make = "Rivian", baseModel = "R1T", range = 352,
+      drive = "Part-time 4-Wheel Drive",
+      model = c("R1T Dual Large (21in)", "R1T Dual Large (22in)",
+                "R1T Performance Dual Large (21in)", "R1T Dual Max (21in)",
+                "R1T Quad Large (21in)", "R1T Dual Large Plus (21in)",
+                "R1T Dual Large (21in)", "R1T Dual Large (21in)")
+    )
+  configs$range[c(2, 7)] <- 341
+  configs$drive[8] <- "Rear-Wheel Drive"
+  trims <- cars[rep(5, 3), ] |>
+    mutate(carsheet_id = letters[1:3], make = "Rivian", model = "R1T",
+           drivetrain = "AWD", electric_range_mi = 352, msrp = c(79000, 84000, 89000),
+           trim = c("Adventure w/Dual-Motor, Large Pack",
+                    "Adventure w/Performance Dual-Motor, Large Pack",
+                    "Adventure w/Dual-Motor, Max Pack"))
+  # Include the example BEV so the EV Compare fixture still has a match.
+  run <- function(rows) {
+    inputs <- bind_rows(configs, mutate(epa[5, ], id = 9L))
+    refs <- mutate(evs, epaWindowSticker = str_c(link, 9), source = str_c(link, 9))
+    harmonize(inputs, trims, refs, rows) |> filter(id != 9L)
+  }
+  result <- run(none)
+  expect_equal(result$msrp_usd, c(79000, NA, 84000, 89000, rep(NA, 4)))
+  expect_equal(result$carsheet_variant_id, c(NA, "a", rep(NA, 6)))
+  expect_equal(result$wheel_size_in[1:2], c(21, 22))
+  expect_equal(result$performance_variant[1:3], c(FALSE, FALSE, TRUE))
+  expect_equal(result$motor_count[4:5], c(2, 4))
+  expect_equal(result$battery_pack[4:6], c("Max", "Large", "Large Plus"))
+  drop <- mutate(review, epa_id = 1L, source_id = "a", decision = "exclude")
+  excluded <- run(bind_rows(drop, mutate(drop, epa_id = 2L)))
+  expect_true(is.na(excluded$carsheet_variant_id[2]))
+  expect_true(is.na(excluded$msrp_usd[1]))
+  expect_error(run(mutate(review, epa_id = 1L, source_id = "b")), "incompatible")
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

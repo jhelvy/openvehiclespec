@@ -8,7 +8,7 @@ Each row represents **one EPA vehicle ID**. A model can have several IDs for
 different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID.
 
-**Current snapshot** — 48,671 EPA records, 126 columns, model years 1984–2026.
+**Current snapshot** — 48,671 EPA records, 137 columns, model years 1984–2026.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -40,16 +40,17 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 658 | 195 | 853 | 254 |
+| Battery electric | 1,107 | 672 | 231 | 903 | 204 |
 | Plug-in hybrid | 404 | 363 | 6 | 369 | 35 |
-| Combined | 1,511 | 1,021 | 201 | 1,222 | 289 |
+| Combined | 1,511 | 1,035 | 237 | 1,272 | 239 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
+The [Rivian review](#rivian-variants) filled 50 gaps.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 80.9% coverage across plug-ins.
+price. Counting any price gives 84.2% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -61,12 +62,12 @@ Every PHEV has at least a price or an electric-only range.
 | Field or match | EPA records |
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,698 |
-| CarSheet candidates under the base model and rating rule | 7,174 |
+| CarSheet candidates under the base model and rating rule | 7,188 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| At least one price or price interval excluding listed prices | 22,275 |
-| Any price including listed prices | 22,476 |
-| One price | 9,684 |
+| At least one price or price interval excluding listed prices | 22,289 |
+| Any price including listed prices | 22,526 |
+| One price | 9,698 |
 | Different low and high prices | 12,591 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
@@ -94,6 +95,7 @@ reviewed and which pages were available.
 | Input | Coverage and use |
 | --- | --- |
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 270 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian base prices by model year, body, motors, pack, performance and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 30 trim prices for 17 IDs from Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
 | [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 589 EPA IDs with 531 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV and BEV expansions and [collection instructions](#collect-individual-epa-listings). |
@@ -123,7 +125,11 @@ in the original fields. The following fields are added.
 | `msrp_min_usd`, `msrp_max_usd`, `msrp_usd` | Lowest and highest matched MSRP, plus a single value where the bounds coincide. Nominal dollars as reported. No adjustments for inflation, fees, taxes, options or incentives. |
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
-| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`. May apply to an entry trim, excluding wheel packages and other options. |
+| `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Rivian R1 model labels only. Named battery pack, number of motors, wheel diameter in inches and whether the recognized variant says Performance. Unidentified attributes stay missing. |
+| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs` and `carsheet_variant`. May exclude wheel packages and other options. |
+| `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
+| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
 | `driveclean_msrp_usd`, `driveclean_url` | DriveClean price and page. |
 | `afdc_page`, `afdc_base_msrp_usd`, `afdc_battery_kwh`, `afdc_electric_mi`, `afdc_total_mi` | Guide page, starting price, reported capacity and guide distances. Battery capacity may differ from usable energy. The guide's electric distance is for cross-checking and can include blended use. |
 | `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
@@ -159,7 +165,8 @@ estimate the number of distinct retail trims.
    accepts either. A generic 2WD category cannot establish front or rear drive.
    Missing keys never match. Check explicit sedan, coupe, convertible, wagon
    and hatchback labels. For EPA door labels such as `5Dr`, count the hatch
-   as one additional door on CarSheet hatchbacks.
+   as one additional door on CarSheet hatchbacks. The [Rivian rule](#rivian-variants)
+   checks additional trim details and accepts a specific drive label difference.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -277,6 +284,48 @@ stop the build.
 - `exclude` removes the pair before choosing between model and base model
   matches. Other trims and other EPA IDs remain eligible.
 
+### Rivian variants
+
+For the 2024 and 2025 R1T and R1S, require the same body, model year and
+automatic electric drivetrain. [Rivian calls the systems AWD](https://rivian.com/stories/difference-between-r1-drive-systems).
+Accept CarSheet AWD for EPA 4WD within this rule. Preserve EPA's original
+`drive` and the normalized `drivetrain`. Read Dual, Tri or Quad, the
+Performance designation and the full pack name from EPA's `model`.
+Require the corresponding full CarSheet trim label. For example,
+[Standard and Standard+](https://rivian.com/stories/standard-pack-options)
+are distinct, as are Large, Large Plus and Max.
+
+For 2024, the [R1T](https://insideevs.com/news/721219/2024-rivian-r1t-epa-range-consumption-price/)
+and [R1S](https://insideevs.com/news/721071/2024-rivian-r1s-epa-range-consumption-price/)
+used 21-inch wheels by default. Only these rows can receive CarSheet MSRP
+bounds, and only with exact EPA miles. Performance can change price without
+changing range. Other wheels can change both.
+
+| 2024 R1T EPA ID | Configuration | EPA miles | CarSheet MSRP | Selected listed price |
+| ---: | --- | ---: | ---: | ---: |
+| 47868 | Dual Large, 21 inch | 352 | $79,000 | — |
+| 47869 | Dual Large, 22 inch | 341 | — | $81,500 from InsideEVs |
+| 47876 | Performance Dual Large, 21 inch | 352 | $84,000 | — |
+| 47870 | Dual Max, 21 inch | 410 | $89,000 | — |
+
+For the other 2024 wheels and all 2025 variants, one unambiguous CarSheet
+trim can supply a common starting price even if wheel ranges differ.
+CarSheet lacks 2025 R1 ranges. Rivian's [R1T](https://assets.ctfassets.net/2md5qhoeajym/3UpbsXT5cIL6fLVALlqCaa/68bcc3b3d3031d8dba61bf4fbd9a0986/R1T-Compare-09-30-24.pdf)
+and [R1S](https://assets.ctfassets.net/2md5qhoeajym/23Zy1iyi4SEoVbcLSUHAlH/b031b69fb056d6483d4b0aae79bc5b62/R1S-Compare-09-11-24.pdf)
+guides show several wheel prices at the same diameter. Keep the starting
+price separate and never calculate an option charge. The 2025 gaps include
+ten Large Plus configurations and six Performance versions with Large or Max.
+
+InsideEVs supplies 26 selected listed prices and 14 additional observations
+alongside DriveClean. Keep All-Terrain prices separate from road wheels.
+For 2023 ID 46993, the four motor ratings in `evMotor`, the All-Terrain
+label and 274 EPA miles identify the Quad in the R1S table. The model name
+alone leaves the pack and motor fields blank. For 2024 ID 47903, EPA says
+Performance Dual Standard. Do not substitute the Standard+ price.
+DriveClean takes priority where the sources disagree on IDs 47000, 47001
+and 47861. For 47861, retain both $82,850 from DriveClean and $82,500 from
+InsideEVs. The file assigns no wheel-specific MSRP from either listing.
+
 ### Conflicting prices
 
 The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
@@ -378,7 +427,7 @@ The EV Compare step selects fields from the feed's `models` array.
 To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
-Update DriveClean, AFDC and manufacturer prices manually using the references above.
+Update DriveClean, AFDC, InsideEVs and manufacturer prices manually using the references above.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
 any revised EPA values and resolve mismatches in the extracts before rebuilding.
@@ -438,5 +487,5 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 [EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
 credit Edmunds.com for MSRP and tank size. Redistribution terms for those
-prices and the CarSheet, DriveClean and manufacturer extracts are unverified.
+prices and the CarSheet, DriveClean, InsideEVs and manufacturer extracts are unverified.
 Check source terms before publishing the extracts or the combined file. No blanket data license is asserted here.

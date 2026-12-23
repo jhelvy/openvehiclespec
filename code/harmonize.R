@@ -85,10 +85,45 @@ separate_engines <- function(candidates) {
     filter(reviewed | exact_mpg | !trim_matched | !any(supported), .by = id)
 }
 
+rivian_specs <- function(epa) {
+  r1 <- epa |>
+    filter(make == "Rivian", powertrain == "bev", baseModel %in% c("R1T", "R1S"),
+           str_sub(model, 1, 3) == baseModel)
+  label <- str_squish(r1$model)
+  variant <- label |>
+    str_remove("^R1[ST] (?:2[0-2] inch )?(?:(?:All-Terrain|AT) )?") |>
+    str_remove(" \\(2[0-2] ?in(?:ch)?\\)$") |>
+    str_match("^(Performance )?(Dual|Tri|Quad) (Standard Plus|Standard|Large Plus|Large|Max)$")
+  r1 |>
+    transmute(
+      id, battery_pack = variant[, 4],
+      motor_count = match(variant[, 3], c("Dual", "Tri", "Quad")) + 1L,
+      wheel_size_in = as.integer(str_match(label, "\\b(\\d+) ?in(?:ch)?\\b")[, 2]),
+      performance_variant = if_else(!is.na(motor_count), !is.na(variant[, 2]), NA)
+    )
+}
+
+# Match the complete CarSheet label for each generation. An unfamiliar
+# package must not silently fall back to a less specific trim.
+rivian_trim <- function(year, motor_count, battery_pack, performance_variant) {
+  motors <- str_c(if_else(performance_variant, "Performance ", ""),
+                  c("Dual", "Tri", "Quad")[motor_count - 1L])
+  if_else(
+    year == 2024,
+    str_c("Adventure w/", motors, "-Motor, ", str_replace(battery_pack, " Plus$", "+"), " Pack"),
+    str_c(if_else(motor_count == 3L, "Ascend ", "Adventure "), motors, " ", battery_pack)
+  )
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
-      id, year, powertrain, drivetrain = drive_key(drive),
+      id, year, powertrain,
+      r1 = make == "Rivian" & baseModel %in% c("R1T", "R1S") &
+        powertrain == "bev" & year %in% 2024:2025,
+      drivetrain = if_else(r1 & drivetrain == "4WD", "AWD", drivetrain),
+      wheel_size_in,
+      variant = rivian_trim(year, motor_count, battery_pack, performance_variant),
       brand = name_key(make),
       name = name_key(str_remove(model, " (AWD|FWD|RWD|4WD|2WD)$")),
       body = str_extract(str_to_lower(model), "\\b(sedan|coupe|convertible|wagon|hatchback)\\b"),
@@ -149,7 +184,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
     filter(powertrain == powertrain.epa | (is.na(powertrain) & powertrain.epa == "phev")) |>
     mutate(powertrain = powertrain.epa, reviewed = TRUE)
 
-  candidates <- trims |>
+  pairs <- trims |>
     inner_join(
       keys, join_by(year, brand, name, powertrain, drivetrain, gearbox, cyl),
       na_matches = "never", relationship = "many-to-many"
@@ -157,12 +192,24 @@ match_carsheet <- function(epa, cars, crosswalk) {
     anti_join(links, join_by(id, carsheet_id)) |>
     mutate(reviewed = FALSE) |>
     bind_rows(reviewed) |>
+    filter(!r1 | (name == base_name & drivetrain == "AWD" & trim == variant))
+
+  # A variant can span wheels with different prices and ranges. Keep this
+  # evidence separate from the configuration match and its specifications.
+  variants <- pairs |>
+    filter(r1, year == 2025 | wheel_size_in != 21, msrp > 0) |>
+    filter(n() == 1L, .by = id) |>
+    select(id, carsheet_variant_id = carsheet_id, carsheet_variant_trim = trim,
+           carsheet_variant_msrp_usd = msrp)
+
+  candidates <- pairs |>
     # CarSheet's PHEV range can reflect either EPA distance.
     mutate(
       range_match = electric_range_mi == epa_electric_mi |
         (powertrain == "phev" & electric_range_mi == epa_listing_electric_mi)
     ) |>
     filter(
+      !r1 | (year == 2024 & wheel_size_in == 21 & range_match),
       is.na(body) | body == str_to_lower(body_style),
       is.na(doors) | as.integer(doors) == num_doors + (body_style == "Hatchback"),
       !powertrain %in% c("bev", "phev") | is.na(epa_electric_mi) |
@@ -196,7 +243,8 @@ match_carsheet <- function(epa, cars, crosswalk) {
       carsheet_electric_mi = consensus(electric_range_mi),
       carsheet_range_mi = consensus(range_mi),
       .by = id
-    )
+    ) |>
+    full_join(variants, join_by(id), relationship = "one-to-one")
 }
 
 epa_id <- function(url) {
@@ -243,6 +291,7 @@ harmonize <- function(epa, cars, evs, crosswalk) {
   )
   base <- epa |>
     mutate(
+      drivetrain = drive_key(drive),
       powertrain = epa_powertrain(atvType, fuelType1),
       epa_electric_mi = case_when(
         powertrain == "bev" & range > 0 ~ as.numeric(range),
@@ -250,6 +299,7 @@ harmonize <- function(epa, cars, evs, crosswalk) {
           as.numeric(str_extract(rangeA, "^[1-9][0-9]*$"))
       )
     )
+  base <- base |> left_join(rivian_specs(base), join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>
     left_join(match_evcompare(base, evs), join_by(id), relationship = "one-to-one") |>
