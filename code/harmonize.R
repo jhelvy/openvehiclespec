@@ -223,6 +223,13 @@ bmw_wheel <- function(base_name, trim) {
   )
 }
 
+ferrari_specs <- function(epa) {
+  epa |>
+    filter(make == "Ferrari", powertrain == "phev",
+           str_detect(model, "^SF90 (XX )?(Spider|Stradale|Stradale Coupe)$")) |>
+    transmute(id, performance_variant = str_starts(model, "SF90 XX "))
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
@@ -257,6 +264,10 @@ match_carsheet <- function(epa, cars, crosswalk) {
       body = case_when(
         bmw & baseModel == "i4" ~ "sedan",
         make == "BMW" & baseModel == "i8" & model == "I8 Roadster" ~ "convertible",
+        make == "Ferrari" & powertrain == "phev" &
+          str_ends(model, "(Spider| GTS)") ~ "convertible",
+        make == "Ferrari" & powertrain == "phev" &
+          str_ends(model, "(Stradale| GTB)") ~ "coupe",
         .default = str_extract(str_to_lower(model), "\\b(sedan|coupe|convertible|wagon|hatchback)\\b")
       ),
       doors = str_match(str_to_lower(model), "\\b([2-5])[- ]?dr\\b")[, 2],
@@ -275,7 +286,10 @@ match_carsheet <- function(epa, cars, crosswalk) {
   )
   keys <- bind_rows(
     keys |> mutate(rule = "model"),
-    keys |> filter(base_name != name) |> mutate(name = base_name, rule = "base_rating")
+    keys |>
+      # All three 2025 SF90 variants have the same drive and range.
+      filter(base_name != name, !(brand == "ferrari" & base_name == "sf90")) |>
+      mutate(name = base_name, rule = "base_rating")
   )
 
   trims <- cars |>
@@ -456,7 +470,8 @@ harmonize <- function(epa, cars, evs, crosswalk) {
           as.numeric(str_extract(rangeA, "^[1-9][0-9]*$"))
       )
     )
-  specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base))
+  specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base),
+                     ferrari_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>

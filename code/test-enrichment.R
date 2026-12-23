@@ -223,6 +223,28 @@ test_that("BMW wheel prices, badges and body styles retain separate evidence", {
   expect_true(all(is.na(excluded$listed_msrp_usd) & is.na(excluded$msrp_min_usd)))
 })
 
+test_that("Ferrari listed prices stay with their year, body and XX designation", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  one <- function(key) filter(out, id == key)
+  expect_equal(one(43296)$listed_msrp_usd, 507300)
+  expect_equal(one(45179)$listed_msrp_usd, 573956)
+  expect_equal(one(45179)$cars_com_base_msrp_usd, 568956)
+  expect_equal(one(47217)$cars_com_label, "296 GTS Convertible")
+  expect_true(is.na(one(47217)$driveclean_msrp_usd))
+  expect_equal(one(47217)$listed_msrp_usd, 367189)
+  expect_equal(one(47493)$afdc_base_msrp_usd, 575445)
+  expect_equal(one(47493)$listed_msrp_usd, 580000)
+  expect_equal(one(47494)$listed_msrp_usd, 524815)
+  expect_equal(one(48658)$listed_msrp_usd, 343000)
+  expect_equal(one(48659)$listed_msrp_usd, 376000)
+  sf90 <- out |> filter(id %in% 48660:48662) |> arrange(id)
+  expect_equal(sf90$listed_msrp_source, c("cars_com", "cargurus", "cargurus"))
+  expect_equal(sf90$listed_msrp_usd, c(590000, 991706, 890000))
+  expect_equal(sf90$cargurus_base_msrp_usd, c(572439, 991706, 890000))
+  expect_equal(sf90$performance_variant, c(FALSE, TRUE, TRUE))
+  expect_true(all(is.na(sf90$msrp_min_usd)))
+})
+
 test_that("the offline build reproduces the saved data", {
   raw <- read_epa("data-raw/vehicles.csv")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")

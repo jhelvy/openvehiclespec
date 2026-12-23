@@ -271,6 +271,26 @@ test_that("BMW badges and wheels separate trims even at the same range", {
   expect_equal(changed$carsheet_variant_id, "a")
 })
 
+test_that("a generic SF90 and a matching range cannot identify a Ferrari variant", {
+  configs <- epa[rep(3, 3), ] |>
+    mutate(
+      id = 1:3, year = 2025L, make = "Ferrari", baseModel = "SF90",
+      model = c("SF90 Spider", "SF90 XX Spider", "SF90 XX Stradale"),
+      drive = "All-Wheel Drive", cylinders = 8, rangeA = "8"
+    )
+  trims <- cars[rep(4, 3), ] |>
+    mutate(
+      carsheet_id = letters[1:3], year = 2025L, make = "Ferrari",
+      model = c("SF90", "SF90 Spider", "SF90 XX Stradale"),
+      body_style = "Convertible", drivetrain = "AWD", cylinders = "V8",
+      electric_range_mi = 8
+    )
+  result <- harmonize(bind_rows(configs, epa[5, ]), trims, evs, none) |>
+    filter(make == "Ferrari")
+  expect_equal(result$performance_variant, c(FALSE, TRUE, TRUE))
+  expect_equal(result$carsheet_ids, c("b", NA, NA))
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

@@ -9,5 +9,16 @@ id,year,make,model,cars_com_label,cars_com_base_msrp_usd,cars_com_url
 38173,2016,Tesla,Model X AWD - 60D,AWD 4dr 60D *Ltd Avail*,74000,https://www.cars.com/research/tesla-model_x-2016/trims/
 39831,2017,Tesla,Model X AWD - 100D,100D AWD,96000,https://www.cars.com/research/tesla-model_x-2017/trims/
 42277,2020,Tesla,Model 3 Standard Range,Standard Range RWD,35000,https://www.cars.com/research/tesla-model_3-2020/trims/
+44983,2022,Ferrari,SF90 Stradale,SF90 Stradale Coupe,511295,https://www.cars.com/research/ferrari-sf90_stradale-2022/specs/
+45179,2022,Ferrari,SF90 Spider,SF90 Spider Convertible,568956,https://www.cars.com/research/ferrari-sf90_spider-2022/specs/
+45398,2022,Ferrari,296 GTB,296 GTB Coupe,321400,https://www.cars.com/research/ferrari-296_gtb-2022/specs/
+47217,2023,Ferrari,296 GTB Spider,296 GTS Convertible,367189,https://www.cars.com/research/ferrari-296_gts-2023/specs/
+47218,2023,Ferrari,SF90 Spider,SF90 Spider Convertible,575445,https://www.cars.com/research/ferrari-sf90_spider-2023/specs/
+47219,2023,Ferrari,SF90 Stradale,SF90 Stradale Coupe,524815,https://www.cars.com/research/ferrari-sf90_stradale-2023/specs/
+47493,2024,Ferrari,SF90 Spider,SF90 Spider Convertible,580000,https://www.cars.com/research/ferrari-sf90_spider-2024/specs/
+47494,2024,Ferrari,SF90 Stradale,SF90 Stradale Coupe,524814,https://www.cars.com/research/ferrari-sf90_stradale-2024/specs/
+48658,2025,Ferrari,296 GTB,296 GTB Coupe,343000,https://www.cars.com/research/ferrari-296_gtb-2025/specs/
+48659,2025,Ferrari,296 GTS,296 GTS Convertible,376000,https://www.cars.com/research/ferrari-296_gts-2025/specs/
+48660,2025,Ferrari,SF90 Spider,SF90 Spider Convertible,590000,https://www.cars.com/research/ferrari-sf90_spider-2025/specs/
 48768,2025,Tesla,Model X Plaid (20in wheels),Plaid AWD,99990,https://www.cars.com/research/tesla-model_x-2025/trims/
 48769,2025,Tesla,Model X Plaid (22in wheels),Plaid AWD,99990,https://www.cars.com/research/tesla-model_x-2025/trims/

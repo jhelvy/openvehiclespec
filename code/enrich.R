@@ -32,10 +32,12 @@ enrich <- function(vehicles) {
   afdc <- read_records("data-raw/afdc.csv")
   insideevs <- read_records("data-raw/insideevs.csv")
   cars_com <- read_records("data-raw/cars-com.csv")
+  cargurus <- read_records("data-raw/cargurus.csv")
   trims <- read_records("data-raw/manufacturer.csv")
   stopifnot(
     all(insideevs$insideevs_base_msrp_usd > 0),
     all(cars_com$cars_com_base_msrp_usd > 0),
+    all(cargurus$cargurus_base_msrp_usd > 0),
     all(dc$driveclean_msrp_usd > 0), all(afdc$afdc_base_msrp_usd > 0),
     all(afdc$afdc_battery_kwh > 0), all(trims$msrp > 0),
     !anyDuplicated(trims[c("id", "trim")])
@@ -51,17 +53,19 @@ enrich <- function(vehicles) {
     add_records(afdc) |>
     add_records(insideevs) |>
     add_records(cars_com) |>
+    add_records(cargurus) |>
     add_records(prices) |>
     relocate(epa_listing_min_usd:epa_listing_electric_mi, .after = manufacturer_max_usd) |>
     mutate(
       listed_msrp_usd = coalesce(driveclean_msrp_usd, afdc_base_msrp_usd,
                                  insideevs_base_msrp_usd, cars_com_base_msrp_usd,
-                                 carsheet_variant_msrp_usd),
+                                 cargurus_base_msrp_usd, carsheet_variant_msrp_usd),
       listed_msrp_source = case_when(
         !is.na(driveclean_msrp_usd) ~ "driveclean",
         !is.na(afdc_base_msrp_usd) ~ "afdc",
         !is.na(insideevs_base_msrp_usd) ~ "insideevs",
         !is.na(cars_com_base_msrp_usd) ~ "cars_com",
+        !is.na(cargurus_base_msrp_usd) ~ "cargurus",
         !is.na(carsheet_variant_msrp_usd) ~ "carsheet_variant"
       ),
       msrp_source = case_when(

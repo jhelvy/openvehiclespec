@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian, Tesla, Ford and BMW are complete. Ferrari is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian, Tesla, Ford, BMW and Ferrari are complete. Volvo is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -158,15 +158,16 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 - [x] Resolve [Tesla variants](README.md#tesla-variants) and check changed matches against EPA listings.
 - [x] Resolve [Ford variants](README.md#ford-variants) and check battery and performance packages.
 - [x] Resolve [BMW variants](README.md#bmw-variants) and review US availability.
-- [ ] Review Ferrari, then prioritize the remaining makes by outstanding gaps.
+- [x] Resolve [Ferrari variants](README.md#ferrari-variants) and separate the SF90 XX prices by body.
+- [ ] Review Volvo, then prioritize the remaining makes by outstanding gaps.
 
-| Make | Missing at baseline | After steps 1–4 | After Rivian, Tesla, Ford and BMW |
+| Make | Missing at baseline | After steps 1–4 | After Ferrari review |
 | --- | ---: | ---: | ---: |
 | Tesla | 39 | 30 | 9 |
 | Ford | 27 | 20 | 11 |
 | Rivian | 67 | 66 | 16 |
 | BMW | 42 | 15 | 9 |
-| Ferrari | 12 | 12 | 12 |
+| Ferrari | 12 | 12 | 0 |
 | Volvo | 19 | 11 | 11 |
 | Mercedes-Benz | 26 | 9 | 9 |
 | Porsche | 28 | 9 | 9 |
@@ -201,8 +202,14 @@ intervals narrowed to single prices. Six IDs gained bounds, while three
 2024 iX IDs moved to wheel-specific listed prices only. The nine remaining
 gaps cover the lease-only ActiveE, six iX xDrive40s and two 2025 i4
 eDrive35s. All selected ranges stayed unchanged. Plug-in price coverage
-rose to 1,308 of 1,511 (86.6%), leaving 168 BEVs and 35 PHEVs. Ferrari
-leads the unreviewed makes with 12 gaps.
+rose to 1,308 of 1,511 (86.6%), leaving 168 BEVs and 35 PHEVs.
+
+The Ferrari review filled all 12 gaps with listed prices. DriveClean
+filled five, Cars.com four and CarGurus three. The two 2024 SF90s gained
+distinct DriveClean prices while retaining the shared AFDC price in the
+source field. No MSRP bounds or ranges changed. Plug-in coverage rose to
+1,320 of 1,511 (87.4%), leaving 168 BEVs and 23 PHEVs. Volvo leads the
+unreviewed makes with 11 gaps.
 
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions
@@ -229,7 +236,8 @@ Premium and First Edition on 43603, GT Performance on 44798, the Lightning
 price revision on 46327 and delivery fees on 47823, 47826 and 47827.
 The BMW review added two cases. Compare the 22-inch iX M60 (45327)
 with EPA's price and the i4 eDrive40 (46921) with DriveClean's price.
-Review trim coverage,
+Compare the Ferrari listed prices on 45179, 45398, 47493, 47494 and
+48660 separately because those IDs have no MSRP bounds. Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and
 document why one was selected.

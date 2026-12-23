@@ -8,7 +8,7 @@ Each row represents **one EPA vehicle ID**. A model can have several IDs for
 different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID.
 
-**Current snapshot** — 48,671 EPA records, 140 columns, model years 1984–2026.
+**Current snapshot** — 48,671 EPA records, 143 columns, model years 1984–2026.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -41,18 +41,19 @@ one observed candidate, so check the source IDs before using it as a trim price.
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Battery electric | 1,107 | 683 | 256 | 939 | 168 |
-| Plug-in hybrid | 404 | 363 | 6 | 369 | 35 |
-| Combined | 1,511 | 1,046 | 262 | 1,308 | 203 |
+| Plug-in hybrid | 404 | 363 | 18 | 381 | 23 |
+| Combined | 1,511 | 1,046 | 274 | 1,320 | 191 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
 The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
-21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants) and ten for
-[BMW](#bmw-variants). We also withdrew four disputed BMW prices.
+21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants), ten for
+[BMW](#bmw-variants) and 12 for [Ferrari](#ferrari-variants).
+We also withdrew four disputed BMW prices.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 86.6% coverage across plug-ins.
+price. Counting any price gives 87.4% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -68,7 +69,7 @@ Every PHEV has at least a price or an electric-only range.
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | At least one price or price interval excluding listed prices | 22,300 |
-| Any price including listed prices | 22,562 |
+| Any price including listed prices | 22,574 |
 | One price | 9,721 |
 | Different low and high prices | 12,579 |
 | EPA battery electric range | 1,107 |
@@ -96,9 +97,10 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 279 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 286 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
 | InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants) and 37 [BMW](#bmw-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
-| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla IDs from six US model-year tables. Match model, year, drive and full trim. Keep the published style label and URL. |
+| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla and 11 Ferrari IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
+| CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 46 trim prices for 26 IDs from Ford, Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
 | [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 602 EPA IDs with 544 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford and BMW reviews and [collection instructions](#collect-individual-epa-listings). |
@@ -129,10 +131,11 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford and BMW model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
-| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com` and `carsheet_variant`. May exclude wheel packages and other options. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW and Ferrari model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
+| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
-| `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim table URL. |
+| `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim or specification URL. |
+| `cargurus_label`, `cargurus_base_msrp_usd`, `cargurus_url` | CarGurus trim and drive label, base MSRP and model-year URL. |
 | `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian, Tesla or BMW variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
 | `driveclean_msrp_usd`, `driveclean_url` | DriveClean price and page. |
 | `afdc_page`, `afdc_base_msrp_usd`, `afdc_battery_kwh`, `afdc_electric_mi`, `afdc_total_mi` | Guide page, starting price, reported capacity and guide distances. Battery capacity may differ from usable energy. The guide's electric distance is for cross-checking and can include blended use. |
@@ -174,6 +177,7 @@ estimate the number of distinct retail trims.
    The [Tesla rule](#tesla-variants) checks trim designations and wheel sizes.
    The [Ford rule](#ford-variants) separates Mach-E and Lightning variants.
    The [BMW rule](#bmw-variants) checks body labels, drive, trim and wheel size.
+   The [Ferrari rule](#ferrari-variants) checks body style and excludes generic SF90 matches.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -503,6 +507,45 @@ DriveClean observations from the accepted extract. Retain the EPA rows.
   [48309](https://driveclean.ca.gov/taxonomy/term/42496) lists 318 miles
   against EPA's 244.
 
+### Ferrari variants
+
+All 14 Ferrari plug-ins now have a listed price. The CarSheet snapshot
+has no contemporary Ferrari trims. Leave MSRP bounds empty and keep EPA
+distances. For CarSheet matching, require a coupe for Stradale and GTB,
+and a convertible for Spider and GTS. The Spider suffix takes precedence.
+
+EPA calls [ID 47217](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=47217)
+the 2023 296 GTB Spider. [Ferrari calls the spider the 296 GTS](https://cdn.ferrari.com/cms/network/media/pdf/CS_296_GTS_final_gbr.pdf#page=1).
+Its [seven electric miles](https://www.caranddriver.com/reviews/a45559580/2023-ferrari-296-gts-drive/)
+agree with EPA. Use the [GTS convertible at $367,189](https://www.cars.com/research/ferrari-296_gts-2023/specs/).
+Exclude [DriveClean's $338,255](https://driveclean.ca.gov/taxonomy/term/42544),
+which matches the [GTB coupe](https://www.cars.com/research/ferrari-296_gtb-2023/specs/).
+
+The 2025 SF90s share EPA base model, AWD, eight electric miles and 330
+total miles. Disable the generic `SF90` fallback. Set `performance_variant`
+to true for the [XX versions](https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_SF90XXStradale_SF90XXSpider_gbr_update.pdf#page=2)
+and false for the regular SF90 Spider and Stradale. Leave it unknown for the 296.
+
+| EPA ID | 2025 SF90 | [Cars.com](https://www.cars.com/research/ferrari-sf90_spider-2025/specs/) | [CarGurus](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) | Selected listed price |
+| ---: | --- | ---: | ---: | ---: |
+| 48660 | Spider | $590,000 | $572,439 | $590,000 |
+| 48661 | XX Spider | | $991,706 | $991,706 |
+| 48662 | XX Stradale | | $890,000 | $890,000 |
+
+Keep Cars.com ahead of CarGurus where both report prices. For the
+[2021 Stradale coupe](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168),
+use $507,300 because [Cars.com lists zero](https://www.cars.com/research/ferrari-sf90_stradale-2021/specs/420866/).
+
+For 2024, [AFDC](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles#page=10)
+reports $575,445 for both bodies. Keep those observations and select
+DriveClean's [Spider at $580,000](https://driveclean.ca.gov/taxonomy/term/42270)
+and [Stradale at $524,815](https://driveclean.ca.gov/taxonomy/term/42239).
+Cars.com agrees on the Spider and lists the Stradale one dollar lower.
+DriveClean repeats the Stradale's distances on the Spider, so rely on
+the matching ID, model, drive, MPG and Cars.com price for that link.
+For the 2022 Spider and 296 GTB, retain both sources' prices and select
+DriveClean by ID. The differences are $5,000 and $886 respectively.
+
 ### Conflicting prices
 
 The [2025 Niro PHEV](https://www.kiamedia.com/us/en/models/niro-phev/2025/pricing)
@@ -604,7 +647,7 @@ The EV Compare step selects fields from the feed's `models` array.
 To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
-Update DriveClean, AFDC, InsideEVs, Cars.com and manufacturer prices manually using the references above.
+Update DriveClean, AFDC, InsideEVs, Cars.com, CarGurus and manufacturer prices manually using the references above.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
 any revised EPA values and resolve mismatches in the extracts before rebuilding.
@@ -664,5 +707,5 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 [EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
 credit Edmunds.com for MSRP and tank size. Redistribution terms for those
-prices and the CarSheet, DriveClean, InsideEVs, Cars.com and manufacturer extracts are unverified.
+prices and the CarSheet, DriveClean, InsideEVs, Cars.com, CarGurus and manufacturer extracts are unverified.
 Check source terms before publishing the extracts or the combined file. No blanket data license is asserted here.
