@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian, Tesla and Ford are complete. BMW is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian, Tesla, Ford and BMW are complete. Ferrari is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -157,14 +157,15 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 - [x] Resolve [Rivian variants](README.md#rivian-variants) and recount missing prices.
 - [x] Resolve [Tesla variants](README.md#tesla-variants) and check changed matches against EPA listings.
 - [x] Resolve [Ford variants](README.md#ford-variants) and check battery and performance packages.
-- [ ] Review BMW, then prioritize the remaining makes by outstanding gaps.
+- [x] Resolve [BMW variants](README.md#bmw-variants) and review US availability.
+- [ ] Review Ferrari, then prioritize the remaining makes by outstanding gaps.
 
-| Make | Missing at baseline | After steps 1–4 | After Rivian, Tesla and Ford |
+| Make | Missing at baseline | After steps 1–4 | After Rivian, Tesla, Ford and BMW |
 | --- | ---: | ---: | ---: |
 | Tesla | 39 | 30 | 9 |
 | Ford | 27 | 20 | 11 |
 | Rivian | 67 | 66 | 16 |
-| BMW | 42 | 15 | 15 |
+| BMW | 42 | 15 | 9 |
 | Ferrari | 12 | 12 | 12 |
 | Volvo | 19 | 11 | 11 |
 | Mercedes-Benz | 26 | 9 | 9 |
@@ -192,7 +193,16 @@ Two new listed prices replaced an unsupported CarSheet price on ID 46513.
 Four intervals narrowed, and Ford's standard-range AWD
 prices replaced the GT price on 47824. All selected ranges stayed
 unchanged. Plug-in coverage rose to 1,302 of 1,511 (86.2%), leaving
-174 BEVs and 35 PHEVs. BMW leads the unreviewed makes with 15 gaps.
+174 BEVs and 35 PHEVs.
+
+The BMW review filled ten gaps across 164 plug-ins and withdrew four
+disputed DriveClean prices. Six i3 and i3s intervals and two i8 Roadster
+intervals narrowed to single prices. Six IDs gained bounds, while three
+2024 iX IDs moved to wheel-specific listed prices only. The nine remaining
+gaps cover the lease-only ActiveE, six iX xDrive40s and two 2025 i4
+eDrive35s. All selected ranges stayed unchanged. Plug-in price coverage
+rose to 1,308 of 1,511 (86.6%), leaving 168 BEVs and 35 PHEVs. Ferrari
+leads the unreviewed makes with 12 gaps.
 
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions
@@ -210,13 +220,15 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 166 plug-ins with both a listed price and selected MSRP bounds.
-In 47 cases the listed price falls outside those bounds. The Tesla review
+**Check** the 186 plug-ins with both a listed price and selected MSRP bounds.
+In 49 cases the listed price falls outside those bounds. The Tesla review
 added one such case on ID 38569 ($78,200 EPA and $87,500 CarSheet).
 Also check the two starting prices on 39831 and the CarSheet and EPA
 bounds on 43403. The Ford review added six outside the bounds. Check the
 Premium and First Edition on 43603, GT Performance on 44798, the Lightning
 price revision on 46327 and delivery fees on 47823, 47826 and 47827.
+The BMW review added two cases. Compare the 22-inch iX M60 (45327)
+with EPA's price and the i4 eDrive40 (46921) with DriveClean's price.
 Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and

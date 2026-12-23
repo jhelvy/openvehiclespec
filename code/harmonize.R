@@ -184,6 +184,45 @@ ford_trim_matches <- function(label, year, trim) {
   )
 }
 
+bmw_trim <- function(model) {
+  label <- str_remove(model, " \\(\\d{2} ?inch [Ww]heels\\)$")
+  case_when(
+    label %in% c("i3", "i3 (94Ah)") ~ "Base",
+    label %in% c("i3s", "i3s (94Ah)") ~ "s",
+    str_detect(label, "^i4 (eDrive35|eDrive40|xDrive40|M50) Gran Coupe$") |
+      str_detect(label, "^i5 (eDrive40|xDrive40|M60 xDrive) Sedan$") |
+      str_detect(label, "^i7 (eDrive50|xDrive60|M70 xDrive) Sedan$") |
+      str_detect(label, "^iX (xDrive40|xDrive50|M60)$") ~ word(label, 2)
+  )
+}
+
+bmw_specs <- function(epa) {
+  epa |>
+    filter(make == "BMW", powertrain %in% c("bev", "phev"),
+           baseModel %in% c("i3", "i4", "i5", "i7", "iX")) |>
+    transmute(
+      id, wheel_size_in = as.integer(str_match(model, "\\((\\d+) ?inch [Ww]heels\\)$")[, 2]),
+      battery_pack = str_extract(model, "\\d+\\s*Amp-hour|\\d+Ah") |> str_squish(),
+      performance_variant = case_when(
+        baseModel == "i3" ~ str_starts(model, "i3s"),
+        .default = str_detect(bmw_trim(model), "^M")
+      )
+    )
+}
+
+# These are the wheel sizes represented by the reviewed CarSheet trims.
+# Even identical iX ranges can hide different wheel prices.
+bmw_wheel <- function(base_name, trim) {
+  case_when(
+    base_name == "i4" ~ if_else(trim == "M50", 19L, 18L),
+    base_name == "i5" ~ 19L,
+    base_name == "i7" & trim == "eDrive50" ~ 19L,
+    base_name == "i7" & trim == "xDrive60" ~ 20L,
+    base_name == "i7" & trim == "M70" ~ 21L,
+    base_name == "ix" ~ if_else(trim == "M60", 21L, 20L)
+  )
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
@@ -195,19 +234,31 @@ match_carsheet <- function(epa, cars, crosswalk) {
       mach_e = make == "Ford" & powertrain == "bev" & baseModel == "Mustang Mach-E" &
         year %in% 2021:2025,
       ford_label = if_else(lightning | mach_e, model, NA_character_),
+      bmw = make == "BMW" & powertrain == "bev" & year %in% 2018:2025 &
+        baseModel %in% c("i3", "i4", "i5", "i7", "iX"),
+      tesla = make == "Tesla" & powertrain == "bev" & baseModel %in% tesla_models &
+        year >= 2013,
+      variant = case_when(
+        bmw ~ bmw_trim(model),
+        tesla ~ tesla_trim(model),
+        r1 ~ rivian_trim(year, motor_count, battery_pack, performance_variant)
+      ),
       drivetrain = case_when(
         r1 & drivetrain == "4WD" ~ "AWD",
         lightning & year <= 2024 & drivetrain == "AWD" ~ "4WD",
+        bmw & year == 2024 & drivetrain == "4WD" &
+          variant %in% c("xDrive40", "M50", "M60", "xDrive60") &
+          baseModel %in% c("i4", "i5", "i7") ~ "AWD",
         .default = drivetrain
       ),
       wheel_size_in,
-      tesla = make == "Tesla" & powertrain == "bev" & baseModel %in% tesla_models &
-        year >= 2013,
-      variant = if_else(tesla, tesla_trim(model),
-                        rivian_trim(year, motor_count, battery_pack, performance_variant)),
       brand = name_key(make),
       name = name_key(str_remove(model, " (AWD|FWD|RWD|4WD|2WD)$")),
-      body = str_extract(str_to_lower(model), "\\b(sedan|coupe|convertible|wagon|hatchback)\\b"),
+      body = case_when(
+        bmw & baseModel == "i4" ~ "sedan",
+        make == "BMW" & baseModel == "i8" & model == "I8 Roadster" ~ "convertible",
+        .default = str_extract(str_to_lower(model), "\\b(sedan|coupe|convertible|wagon|hatchback)\\b")
+      ),
       doors = str_match(str_to_lower(model), "\\b([2-5])[- ]?dr\\b")[, 2],
       gearbox = str_extract(str_to_lower(trany), "^(automatic|manual)"),
       cyl = if_else(powertrain %in% c("bev", "fcev"), 0, cylinders),
@@ -275,7 +326,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
     bind_rows(reviewed) |>
     filter(
       !r1 | (name == base_name & drivetrain == "AWD" & trim == variant),
-      !tesla | (name == base_name & trim == variant)
+      !(tesla | bmw) | (name == base_name & trim == variant),
+      is.na(body) | body == str_to_lower(body_style),
+      !bmw | base_name == "i3" | wheel_size_in %in% 18:22
     ) |>
     mutate(
       range_match = electric_range_mi == epa_electric_mi |
@@ -284,6 +337,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
         city08 == city_fuel_economy_mpg & highway08 == highway_fuel_economy_mpg &
         comb08 == combined_fuel_economy_mpg,
       # A published wheel size needs both a known pairing and the exact range.
+      bmw_listed = bmw & base_name != "i3" &
+        !(year <= 2024 & wheel_size_in == bmw_wheel(base_name, trim) &
+            coalesce(range_match, FALSE)),
       wheel_only = tesla & !is.na(wheel_size_in) &
         !(coalesce(range_match, FALSE) &
             ((base_name == "models" & wheel_size_in == 19) |
@@ -296,6 +352,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
     filter(
       msrp > 0,
       (r1 & (year == 2025 | wheel_size_in != 21)) |
+        bmw_listed |
         (wheel_only & trim %in% c("Performance", "Plaid")) |
         (tesla & str_ends(trim, "D") & is.na(electric_range_mi) & mpge_match)
     ) |>
@@ -306,11 +363,11 @@ match_carsheet <- function(epa, cars, crosswalk) {
   candidates <- pairs |>
     filter(
       !wheel_only,
+      !bmw | (range_match & !bmw_listed),
       !r1 | (year == 2024 & wheel_size_in == 21 & range_match),
       is.na(ford_label) | (name == base_name & range_match &
         ford_trim_matches(ford_label, year, trim)),
       !lightning | (drivetrain == "4WD" & mpge_match),
-      is.na(body) | body == str_to_lower(body_style),
       is.na(doors) | as.integer(doors) == num_doors + (body_style == "Hatchback"),
       !powertrain %in% c("bev", "phev") | is.na(epa_electric_mi) |
         is.na(electric_range_mi) | range_match,
@@ -399,7 +456,7 @@ harmonize <- function(epa, cars, evs, crosswalk) {
           as.numeric(str_extract(rangeA, "^[1-9][0-9]*$"))
       )
     )
-  specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base))
+  specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>

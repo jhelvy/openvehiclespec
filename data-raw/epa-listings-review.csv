@@ -875,3 +875,12 @@ ford,43603,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=43603,2026-12-2
 ford,44797,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=44797,2026-12-22,GT price agrees with CarSheet.
 ford,46513,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46513,2026-12-22,No MSRP. The Premium base price omits the optional extended battery.
 ford,47824,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47824,2026-12-22,No MSRP. Use Ford standard-range AWD prices and keep GT separate.
+bmw,41054,https://fueleconomy.gov/m/m.do?action=vehicles&id=41054,2026-12-23,No MSRP. Match the i3 and i3s badges separately.
+bmw,41055,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=41055,2026-12-23,No MSRP. Match the i3 and i3s badges separately.
+bmw,42512,https://fueleconomy.gov/m/m.do?action=vehicles&id=42512,2026-12-23,Upper bound matches the range extender. Use the BEV trim only.
+bmw,42513,https://fueleconomy.gov/m/m.do?action=vehicles&id=42513,2026-12-23,Upper bound matches the range extender. Use the BEV trim only.
+bmw,43662,https://fueleconomy.gov/m/m.do?action=vehicles&id=43662,2026-12-23,Price agrees with the CarSheet trim.
+bmw,43819,https://fueleconomy.gov/m/m.do?action=vehicles&id=43819,2026-12-23,Price agrees with the CarSheet trim.
+bmw,46938,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46938,2026-12-23,No MSRP. Use the InsideEVs wheel price only as a listed price.
+bmw,46943,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46943,2026-12-23,No MSRP. Use the InsideEVs wheel price only as a listed price.
+bmw,46944,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46944,2026-12-23,No MSRP. Use the InsideEVs wheel price only as a listed price.

@@ -250,6 +250,8 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 42448,2020,"Audi","Q5",43300,60350,20
 42480,2020,"Honda","Clarity Plug-in Hybrid",33400,36600,47
 42508,2020,"MINI","Cooper SE Hardtop 2 door",29900,29900,
+42512,2020,"BMW","i3",44450,48300,
+42513,2020,"BMW","i3s",47650,51500,
 42514,2020,"Kia","Niro Electric",39090,44590,
 42524,2020,"BMW","X3 xDrive30e",48550,48550,17
 42525,2020,"Mercedes-Benz","S560e",109750,109750,18
@@ -289,6 +291,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 43603,2021,"Ford","Mustang Mach-E AWD Extended",58900,59900,
 43606,2021,"Karma","GS-6 (21-inch wheels)",83900,99990,61
 43607,2021,"Karma","GS-6 (22-inch wheels)",83900,99990,54
+43662,2021,"BMW","i3s",47650,47650,
 43685,2021,"Porsche","Taycan 4S Perf Battery Plus",103800,103800,
 43686,2021,"Kia","Niro Plug-in Hybrid",29590,29590,26
 43687,2021,"Subaru","Crosstrek Hybrid AWD",35345,35345,17
@@ -306,6 +309,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 43778,2021,"Porsche","Cayenne Turbo S e-Hybrid Coupe",166200,166200,14
 43801,2021,"Jeep","Wrangler 4dr 4xe",51525,57100,21
 43803,2021,"Porsche","Taycan Perf Battery Plus",82700,82700,
+43819,2021,"BMW","i3",44450,44450,
 43820,2021,"Kia","Niro Electric",39090,44650,
 43912,2021,"Ford","Escape FWD PHEV",32650,38585,
 43913,2021,"Porsche","Panamera 4 e-Hybrid",105000,105000,18

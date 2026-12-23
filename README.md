@@ -40,18 +40,19 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 680 | 253 | 933 | 174 |
+| Battery electric | 1,107 | 683 | 256 | 939 | 168 |
 | Plug-in hybrid | 404 | 363 | 6 | 369 | 35 |
-| Combined | 1,511 | 1,043 | 259 | 1,302 | 209 |
+| Combined | 1,511 | 1,046 | 262 | 1,308 | 203 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
 The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
-21 for [Tesla](#tesla-variants) and nine for [Ford](#ford-variants).
+21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants) and ten for
+[BMW](#bmw-variants). We also withdrew four disputed BMW prices.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 86.2% coverage across plug-ins.
+price. Counting any price gives 86.6% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -63,13 +64,13 @@ Every PHEV has at least a price or an electric-only range.
 | Field or match | EPA records |
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,700 |
-| CarSheet candidates under the base model and rating rule | 7,189 |
+| CarSheet candidates under the base model and rating rule | 7,196 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| At least one price or price interval excluding listed prices | 22,297 |
-| Any price including listed prices | 22,556 |
-| One price | 9,710 |
-| Different low and high prices | 12,587 |
+| At least one price or price interval excluding listed prices | 22,300 |
+| Any price including listed prices | 22,562 |
+| One price | 9,721 |
+| Different low and high prices | 12,579 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -87,7 +88,7 @@ match accuracy. Counts give each configuration equal weight, regardless of sales
 
 ### Additional plug-in sources
 
-The following extracts are targeted selections reviewed on December 22,
+The following extracts are targeted selections reviewed on December 22–23,
 2026 using publicly indexed pages and guides. They can be older than the
 current pages. The offline build uses saved extracts. Each row records
 the EPA configuration that was checked. Coverage depends on which models were
@@ -95,12 +96,12 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 281 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
-| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants) and nine [Ford](#ford-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 279 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants) and 37 [BMW](#bmw-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla IDs from six US model-year tables. Match model, year, drive and full trim. Keep the published style label and URL. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 46 trim prices for 26 IDs from Ford, Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 598 EPA IDs with 540 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla and Ford reviews and [collection instructions](#collect-individual-epa-listings). |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 602 EPA IDs with 544 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford and BMW reviews and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -128,11 +129,11 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla and Ford model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford and BMW model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
 | `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim table URL. |
-| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian or Tesla variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
+| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian, Tesla or BMW variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
 | `driveclean_msrp_usd`, `driveclean_url` | DriveClean price and page. |
 | `afdc_page`, `afdc_base_msrp_usd`, `afdc_battery_kwh`, `afdc_electric_mi`, `afdc_total_mi` | Guide page, starting price, reported capacity and guide distances. Battery capacity may differ from usable energy. The guide's electric distance is for cross-checking and can include blended use. |
 | `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
@@ -172,6 +173,7 @@ estimate the number of distinct retail trims.
    checks additional trim details and accepts a specific drive label difference.
    The [Tesla rule](#tesla-variants) checks trim designations and wheel sizes.
    The [Ford rule](#ford-variants) separates Mach-E and Lightning variants.
+   The [BMW rule](#bmw-variants) checks body labels, drive, trim and wheel size.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -440,6 +442,66 @@ the Th!nk predate 2010. [Ranger lease payments](https://www.theautochannel.com/n
 cannot establish MSRP. Leave the two special-service Fusion plug-ins
 separate from retail Energi trims and the [delayed 2020 Escape PHEV](https://insideevs.com/news/452296/ford-escape-phev-delayed-2021-battery-quality/)
 separate from the 2021 model.
+
+### BMW variants
+
+**i3 and i8.** Keep the amp-hour labels on the 2017–2018 i3 and flag
+the i3s as the performance version. For 2018–2021 BEVs, match CarSheet
+`Base` to i3 and `s` to i3s with exact range. In 2019–2021 both went
+153 miles. Six shared intervals resolve to [$44,450 and $47,650](https://www.cars.com/research/bmw-i3-2019/specs/).
+The [2020 i3s EPA interval](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=42513)
+extends to $51,500, the price of the range extender. Keep that observation
+separate. Match the [2019](https://www.press.bmwgroup.com/usa/article/attachment/T0276421EN_US/402586#page=1)
+and [2020](https://www.cars.com/research/bmw-i8-2020/specs/) i8 Roadsters
+to CarSheet Convertible. IDs 40080 and 42370 now carry $163,300. The
+$147,500 coupe has its own EPA IDs.
+
+**i4, i5, i7 and iX.** Match the full EPA designation to the CarSheet
+trim, including the M50, M60 and M70 performance badges. CarSheet files
+the four-door i4 Gran Coupe under Sedan. For the 2024 i4 M50 and
+[xDrive40](https://www.press.bmwgroup.com/usa/article/detail/T0418502EN_US/bmw-model-updates-for-summer-2023),
+[i5 M60](https://www.press.bmwgroup.com/usa/article/attachment/T0418778EN_US/624324#page=9)
+and i7 xDrive60, accept EPA 4WD as CarSheet AWD for matching. Retain
+EPA's drive label in the output.
+
+For 2022–2024 require exact miles and the wheel diameter below before
+using any CarSheet specifications or bounds. For other wheels, unmatched
+distances and the partial 2025 scrape, a unique trim can supply only
+a common starting price. Keep separate EPA listing prices where available.
+
+| Model and wheel references | CarSheet trim and matching diameter in inches |
+| --- | --- |
+| i4 [2022](https://insideevs.com/news/557180/bmw-i4-tesla-model3-comparison/), [2023](https://insideevs.com/news/653198/2023-bmw-i4-brings-price-epa-range/), [2024](https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/) | eDrive35, eDrive40 and xDrive40 on 18, M50 on 19 |
+| [2024 i5](https://insideevs.com/news/700682/2024-bmw-i5-epa-range-pricing-overview/) | eDrive40 and M60 on 19 |
+| i7 [2023](https://insideevs.com/news/653300/2023-bmw-i7-318miles-epa-range-price/), [2024](https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/) | eDrive50 on 19, xDrive60 on 20, M70 on 21 |
+| iX [2022](https://insideevs.com/news/556758/bmw-ix-324miles-epa-range/), [2023](https://insideevs.com/news/653476/2023-bmw-ix-xdrive50-m60-epa-range/), [2024](https://insideevs.com/news/700756/2024-bmw-ix-epa-range-pricing-overview/) | xDrive50 on 20, M60 on 21 |
+
+InsideEVs supplies 37 US prices before destination for these four 2024
+models and the 2023 and [2025 iX](https://insideevs.com/news/728229/2025-bmw-ix-range-pricing/).
+All three 2024 iX xDrive50 versions report 307 miles and 83 combined MPGe.
+Keep $87,100 as the CarSheet price for 20 inches (46942). Use only listed
+prices of $88,050 and $89,000 for 21 and 22 inches (46943–46944).
+Likewise the 22-inch M60 (46938) lists at $112,450 even though both
+sizes get 296 miles. DriveClean supplies the 2025 i7 eDrive50 prices
+for [19 inches](https://driveclean.ca.gov/taxonomy/term/42525) and
+[20 inches](https://driveclean.ca.gov/taxonomy/term/42526).
+
+**Nine unresolved US prices.** The December 23 review withdrew four
+DriveClean observations from the accepted extract. Retain the EPA rows.
+
+- BMW offered the [ActiveE](https://www.press.bmwgroup.com/usa/article/detail/T0124511EN_US)
+  (32276) only for lease.
+- The [2024 iX xDrive40](https://insideevs.com/news/700756/2024-bmw-ix-epa-range-pricing-overview/)
+  was rated for Canada. The [2025 US lineup](https://www.edmunds.com/bmw/ix/2025/)
+  also lists only xDrive50 and M60. Leave 46939–46941 and 48335–48337
+  empty. Exclude [46941 at $89,000 and 48337 at $90,700](https://driveclean.ca.gov/taxonomy/term/42532)
+  and [48335 at $87,250](https://driveclean.ca.gov/taxonomy/term/42530).
+- For the 2025 i4 eDrive35 (48308–48309), an [early BMW pricing guide](https://bmwi.bimmerpost.com/forums/attachment.php?attachmentid=3469592#page=3)
+  shows $52,800, but [Cars.com reports discontinuation](https://www.cars.com/articles/how-much-is-the-2025-bmw-i4-505165/).
+  Exclude [48308 at $57,900](https://driveclean.ca.gov/taxonomy/term/42495),
+  which matches the [eDrive40 starting price](https://insideevs.com/news/728082/2025-bmw-i4-more-epa-range/).
+  [48309](https://driveclean.ca.gov/taxonomy/term/42496) lists 318 miles
+  against EPA's 244.
 
 ### Conflicting prices
 

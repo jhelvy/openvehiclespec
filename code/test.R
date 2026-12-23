@@ -240,6 +240,37 @@ test_that("equal Ford ranges do not merge performance, fleet or battery variants
   expect_false(5 %in% match_carsheet(result, trims, none)$id)
 })
 
+test_that("BMW badges and wheels separate trims even at the same range", {
+  configs <- epa[rep(5, 7), ] |>
+    mutate(
+      id = 1:7, make = "BMW", range = 307,
+      baseModel = c(rep("i4", 4), rep("iX", 3)),
+      drive = c(rep("4-Wheel Drive", 4), rep("All-Wheel Drive", 3)),
+      model = c("i4 xDrive40 Gran Coupe (18 inch Wheels)",
+                "i4 xDrive40 Gran Coupe (19 inch Wheels)",
+                "i4 M50 Gran Coupe (19 inch wheels)",
+                "i4 M50 Edition Gran Coupe (19 inch wheels)",
+                "iX xDrive50 (20 inch wheels)", "iX xDrive50 (22 inch wheels)",
+                "iX xDrive40 (20 inch Wheels)")
+    )
+  trims <- cars[rep(5, 4), ] |>
+    mutate(carsheet_id = letters[1:4], make = "BMW", drivetrain = "AWD",
+           model = c("i4", "i4", "iX", "iX"), trim = c("xDrive40", "M50", "xDrive50", "M60"),
+           body_style = c("Sedan", "Sedan", "SUV", "SUV"), electric_range_mi = 307)
+  refs <- evs |> mutate(make = "BMW", drivetrain = "AWD", epaMiles = "307")
+  result <- harmonize(configs, trims, refs, none)
+  expect_equal(result$carsheet_ids, c("a", NA, "b", NA, "c", NA, NA))
+  expect_equal(result$carsheet_variant_id, c(NA, "a", NA, NA, NA, "c", NA))
+  expect_equal(result$drivetrain[1], "4WD")
+  expect_equal(result$performance_variant[1:4], c(FALSE, FALSE, TRUE, NA))
+  expect_error(match_carsheet(result, trims, mutate(review, epa_id = 1L, source_id = "b")),
+               "incompatible")
+  trims$electric_range_mi[1] <- 306
+  changed <- match_carsheet(result, trims, none) |> filter(id == 1)
+  expect_true(is.na(changed$carsheet_ids))
+  expect_equal(changed$carsheet_variant_id, "a")
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

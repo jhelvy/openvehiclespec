@@ -53,3 +53,40 @@ id,year,make,model,insideevs_label,insideevs_base_msrp_usd,insideevs_url
 46513,2023,Ford,Mustang Mach-E AWD Extended,2023 Ford Mustang Mach-E Premium ER AWD 19-inch,56995,https://insideevs.com/news/666124/2023-ford-mache-tesla-modely-comparison/
 46516,2023,Ford,Mustang Mach-E GT Performance,2023 Ford Mustang Mach-E GT Perf. ER AWD 20-inch,64995,https://insideevs.com/news/666124/2023-ford-mache-tesla-modely-comparison/
 46518,2023,Ford,Mustang Mach-E RWD Extended,2023 Ford Mustang Mach-E Premium ER RWD 19-inch,53995,https://insideevs.com/news/666124/2023-ford-mache-tesla-modely-comparison/
+45326,2023,BMW,iX M60 (21 inch wheels),2023 BMW iX M60 21-inch,108900,https://insideevs.com/news/653476/2023-bmw-ix-xdrive50-m60-epa-range/
+45327,2023,BMW,iX M60 (22 inch wheels),2023 BMW iX M60 22-inch,109750,https://insideevs.com/news/653476/2023-bmw-ix-xdrive50-m60-epa-range/
+45996,2023,BMW,iX xDrive50 (20 inch wheels),2023 BMW iX xDrive50 20-inch,84100,https://insideevs.com/news/653476/2023-bmw-ix-xdrive50-m60-epa-range/
+45997,2023,BMW,iX xDrive50 (21 inch wheels),2023 BMW iX xDrive50 21-inch,85050,https://insideevs.com/news/653476/2023-bmw-ix-xdrive50-m60-epa-range/
+45998,2023,BMW,iX xDrive50 (22 inch wheels),2023 BMW iX xDrive50 22-inch,86000,https://insideevs.com/news/653476/2023-bmw-ix-xdrive50-m60-epa-range/
+46915,2024,BMW,i4 M50 Gran Coupe (19 inch wheels),2024 BMW i4 M50 19-inch,69700,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46916,2024,BMW,i4 M50 Gran Coupe (20 inch wheels),2024 BMW i4 M50 20-inch,72200,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46917,2024,BMW,i4 xDrive40 Gran Coupe (18 inch Wheels),2024 BMW i4 xDrive40 18-inch,61600,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46918,2024,BMW,i4 xDrive40 Gran Coupe (19 inch Wheels),2024 BMW i4 xDrive40 19-inch,62200,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46919,2024,BMW,i4 eDrive35 Gran Coupe (18 inch Wheels),2024 BMW i4 eDrive35 18-inch,52200,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46920,2024,BMW,i4 eDrive35 Gran Coupe (19 inch Wheels),2024 BMW i4 eDrive35 19-inch,52800,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46921,2024,BMW,i4 eDrive40 Gran Coupe (18 inch Wheels),2024 BMW i4 eDrive40 18-inch,57300,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46922,2024,BMW,i4 eDrive40 Gran Coupe (19 inch Wheels),2024 BMW i4 eDrive40 19-inch,57900,https://insideevs.com/news/700124/2024-bmw-i4-epa-range-pricing-overview/
+46923,2024,BMW,i5 eDrive40 Sedan (19 inch Wheels),2024 BMW i5 eDrive40 19-inch,66800,https://insideevs.com/news/700682/2024-bmw-i5-epa-range-pricing-overview/
+46924,2024,BMW,i5 eDrive40 Sedan (20 inch Wheels),2024 BMW i5 eDrive40 20-inch,67600,https://insideevs.com/news/700682/2024-bmw-i5-epa-range-pricing-overview/
+46925,2024,BMW,i5 eDrive40 Sedan (21 inch Wheels),2024 BMW i5 eDrive40 21-inch,72150,https://insideevs.com/news/700682/2024-bmw-i5-epa-range-pricing-overview/
+46926,2024,BMW,i5 M60 xDrive Sedan (19 inch Wheels),2024 BMW i5 M60 19-inch,84100,https://insideevs.com/news/700682/2024-bmw-i5-epa-range-pricing-overview/
+46927,2024,BMW,i5 M60 xDrive Sedan (20 inch Wheels),2024 BMW i5 M60 20-inch,84900,https://insideevs.com/news/700682/2024-bmw-i5-epa-range-pricing-overview/
+46928,2024,BMW,i5 M60 xDrive Sedan (21 inch Wheels),2024 BMW i5 M60 21-inch,85900,https://insideevs.com/news/700682/2024-bmw-i5-epa-range-pricing-overview/
+46929,2024,BMW,i7 eDrive50 Sedan (19 inch Wheels),2024 BMW i7 eDrive50 19-inch,105700,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46930,2024,BMW,i7 eDrive50 Sedan (20 inch Wheels),2024 BMW i7 eDrive50 20-inch,107000,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46931,2024,BMW,i7 eDrive50 Sedan (21 inch Wheels),2024 BMW i7 eDrive50 21-inch,107000,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46932,2024,BMW,i7 M70 xDrive Sedan (20 inch Wheels),2024 BMW i7 M70 20-inch,168500,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46933,2024,BMW,i7 M70 xDrive Sedan (21 inch Wheels),2024 BMW i7 M70 21-inch,168500,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46934,2024,BMW,i7 xDrive60 Sedan (19 inch wheels),2024 BMW i7 xDrive60 19-inch,124200,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46935,2024,BMW,i7 xDrive60 Sedan (20 inch wheels),2024 BMW i7 xDrive60 20-inch,124200,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46936,2024,BMW,i7 xDrive60 Sedan (21 inch wheels),2024 BMW i7 xDrive60 21-inch,125500,https://insideevs.com/news/700721/2024-bmw-i7-epa-range-pricing-overview/
+46937,2024,BMW,iX M60 (21 inch Wheels),2024 BMW iX M60 21-inch,111500,https://insideevs.com/news/700756/2024-bmw-ix-epa-range-pricing-overview/
+46938,2024,BMW,iX M60 (22 inch Wheels),2024 BMW iX M60 22-inch,112450,https://insideevs.com/news/700756/2024-bmw-ix-epa-range-pricing-overview/
+46942,2024,BMW,iX xDrive50 (20 inch wheels),2024 BMW iX xDrive50 20-inch,87100,https://insideevs.com/news/700756/2024-bmw-ix-epa-range-pricing-overview/
+46943,2024,BMW,iX xDrive50 (21 inch wheels),2024 BMW iX xDrive50 21-inch,88050,https://insideevs.com/news/700756/2024-bmw-ix-epa-range-pricing-overview/
+46944,2024,BMW,iX xDrive50 (22 inch wheels),2024 BMW iX xDrive50 22-inch,89000,https://insideevs.com/news/700756/2024-bmw-ix-epa-range-pricing-overview/
+48333,2025,BMW,iX M60 (21 inch Wheels),2025 BMW iX M60 21-in,111500,https://insideevs.com/news/728229/2025-bmw-ix-range-pricing/
+48334,2025,BMW,iX M60 (22 inch Wheels),2025 BMW iX M60 22-in,112450,https://insideevs.com/news/728229/2025-bmw-ix-range-pricing/
+48338,2025,BMW,iX xDrive50 (20 inch wheels),2025 BMW iX xDrive50 20-in,87250,https://insideevs.com/news/728229/2025-bmw-ix-range-pricing/
+48339,2025,BMW,iX xDrive50 (21 inch wheels),2025 BMW iX xDrive50 21-in,88200,https://insideevs.com/news/728229/2025-bmw-ix-range-pricing/
+48340,2025,BMW,iX xDrive50 (22 inch wheels),2025 BMW iX xDrive50 22-in,89150,https://insideevs.com/news/728229/2025-bmw-ix-range-pricing/
