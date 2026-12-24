@@ -352,6 +352,38 @@ test_that("Spectre starting prices stay with the model year and badge", {
   expect_true(all(is.na(spectre$msrp_min_usd) & is.na(spectre$msrp_max_usd)))
 })
 
+test_that("BYD fleet pricing and battery evidence stay with their model years", {
+  byd <- arrow::read_parquet("data/vehicles.parquet") |>
+    filter(id %in% c(33383, 34860, 34859, 37800, 38591, 39880, 42088)) |>
+    arrange(year)
+  expect_equal(byd$all_electric_range_mi, c(122, 127, 127, rep(187, 4)))
+  expect_equal(byd$drivetrain, rep("FWD", 7))
+  expect_equal(byd$listed_msrp_usd, c(52500, rep(NA, 6)))
+  expect_equal(byd$listed_msrp_source, c("nyc_tlc", rep(NA, 6)))
+  expect_true(all(is.na(byd$msrp_min_usd) & is.na(byd$msrp_max_usd)))
+  expect_equal(byd$battery_pack, c(rep(NA, 5), "270 Ah", NA))
+})
+
+test_that("manual observations reject unsupported units, scope and conflicting updates", {
+  observations <- read_manual_values() |> filter(epa_id %in% c(33383, 39880))
+  original <- observations |>
+    transmute(id = epa_id, year, make, model, listed_msrp_usd = NA_real_,
+              listed_msrp_source = NA_character_, battery_pack = NA_character_)
+  filled <- add_manual_values(original, observations)
+  expect_identical(add_manual_values(filled, observations), filled)
+  expect_error(add_manual_values(original, mutate(observations, unit = "kWh")))
+  expect_error(add_manual_values(original, mutate(observations, field = "range")))
+  expect_error(add_manual_values(original, mutate(observations, trim = "Base")))
+  expect_error(add_manual_values(original, mutate(observations, value = 0)))
+  expect_error(add_manual_values(original, mutate(observations, source_url = NA_character_)))
+  expect_error(add_manual_values(original, bind_rows(observations, observations)))
+  expect_error(add_manual_values(original, mutate(observations, year = 2020L)))
+  expect_error(add_manual_values(mutate(original, listed_msrp_usd = 60000), observations),
+               "review")
+  expect_error(add_manual_values(mutate(original, battery_pack = "Other"), observations),
+               "review")
+})
+
 test_that("the offline build reproduces the saved data", {
   raw <- read_epa("data-raw/vehicles.csv")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")

@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche and Rolls-Royce are complete. BYD is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche, Rolls-Royce and BYD are complete. Lucid is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -163,9 +163,10 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 - [x] Resolve [Mercedes-Benz variants](README.md#mercedes-benz-variants) and separate EQ bodies and badges.
 - [x] Resolve [Porsche variants](README.md#porsche-variants) and separate Taycan battery options and body styles.
 - [x] Review [Rolls-Royce Spectre variants](README.md#rolls-royce-variants) by badge and wheel size.
-- [ ] Review BYD, then Lucid. Each has seven price gaps.
+- [x] Review [BYD e6 fleet pricing and battery changes](README.md#byd-variants) by model year.
+- [ ] Review Lucid's seven price gaps.
 
-| Make | Missing at baseline | After steps 1–4 | After Rolls-Royce review |
+| Make | Missing at baseline | After steps 1–4 | After BYD review |
 | --- | ---: | ---: | ---: |
 | Tesla | 39 | 30 | 9 |
 | Ford | 27 | 20 | 11 |
@@ -176,6 +177,7 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 | Mercedes-Benz | 26 | 9 | 0 |
 | Porsche | 28 | 9 | 0 |
 | Rolls-Royce | 8 | 8 | 2 |
+| BYD | 7 | 7 | 6 |
 | MINI | 9 | 5 | 5 |
 | Audi | 16 | 3 | 3 |
 
@@ -241,6 +243,10 @@ The Rolls-Royce review added six Cars.com starting prices. Both 2024
 Black Badge wheel sizes remain unpriced. All ranges and MSRP bounds
 stayed unchanged. Plug-in price coverage rose to 1,351 of 1,511 (89.4%),
 leaving 140 BEVs and 20 PHEVs.
+
+The BYD review added a 2012 e6 fleet listing and a 2018 battery label.
+Six BYD prices remain open. Plug-in coverage rose to 1,352 of 1,511 (89.5%),
+leaving 139 BEVs and 20 PHEVs without prices.
 
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions
@@ -331,7 +337,12 @@ with two sources. Publish a migration example before changing the format.
 
 - [ ] Use the quality report to choose missing fields that remain after the repeatable collection and matching steps.
 
-Maintain a growing `data-raw/manual-values.csv`. Where the crosswalk
+The BYD review started [manual-values.csv](data-raw/manual-values.csv)
+with two observations. The build currently accepts a single configuration-wide
+observation per EPA ID and field for listed USD prices and Ah battery labels.
+Extend this to multiple sources and trim-specific values in this step.
+
+Maintain this file as evidence accumulates. Where the crosswalk
 records a match decision, this file records **one observed value per
 vehicle, field and source**. A source covering just one vehicle is useful.
 Prefer a manufacturer price sheet, specification page or official label.
@@ -341,7 +352,7 @@ Prefer a manufacturer price sheet, specification page or official label.
 | `epa_id`, `ovs_id` | Always identify the EPA configuration. Include the project ID when the fact applies to a specific trim. |
 | `year`, `make`, `model`, `trim` | Vehicle identity as a check against the source. Leave trim blank for configuration-wide facts. |
 | `field`, `value`, `unit` | One named measurement, such as MSRP in USD, electric-only range in miles or battery capacity in kWh. |
-| `source_name`, `source_url`, `source_date`, `accessed_date` | Publisher, direct link, publication date if available and date consulted. |
+| `source`, `source_name`, `source_url`, `source_date`, `accessed_date` | Source code, publisher, direct link, publication date if available and date consulted. |
 | `notes` | Page or table, trim applicability, price exclusions, range definition and any conversion or correction. |
 
 Append new evidence and retain prior observations. Validate IDs, field names,

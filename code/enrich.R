@@ -27,6 +27,47 @@ add_listings <- function(epa) {
   add_records(epa, listings)
 }
 
+read_manual_values <- function() {
+  rows <- readr::read_csv(
+    "data-raw/manual-values.csv",
+    col_types = readr::cols(epa_id = "i", year = "i", value = "d", accessed_date = "D",
+                            .default = "c")
+  )
+  readr::stop_for_problems(rows)
+  rows
+}
+
+# Only configuration-wide listed prices and amp-hour labels are reviewed so far.
+add_manual_values <- function(vehicles, rows) {
+  stopifnot(
+    all(is.na(rows$ovs_id) & is.na(rows$trim)),
+    all(is.finite(rows$value) & rows$value > 0),
+    all((rows$field == "listed_msrp_usd" & rows$unit == "USD") |
+          (rows$field == "battery_pack" & rows$unit == "Ah")),
+    !anyNA(rows[c("source", "source_name", "source_url", "accessed_date", "notes")])
+  )
+  prices <- rows |>
+    filter(field == "listed_msrp_usd") |>
+    transmute(id = epa_id, year, make, model, manual_price = value, manual_source = source)
+  packs <- rows |>
+    filter(field == "battery_pack") |>
+    transmute(id = epa_id, year, make, model, manual_pack = paste(value, unit))
+  out <- vehicles |> add_records(prices) |> add_records(packs)
+  if (any(!is.na(out$manual_price) & !is.na(out$listed_msrp_usd) &
+          out$manual_price != out$listed_msrp_usd) ||
+      any(!is.na(out$manual_pack) & !is.na(out$battery_pack) &
+          out$manual_pack != out$battery_pack)) {
+    stop("Conflicting manual values require review")
+  }
+  out |>
+    mutate(
+      listed_msrp_usd = coalesce(listed_msrp_usd, manual_price),
+      listed_msrp_source = coalesce(listed_msrp_source, manual_source),
+      battery_pack = coalesce(battery_pack, manual_pack)
+    ) |>
+    select(-manual_price, -manual_source, -manual_pack)
+}
+
 enrich <- function(vehicles) {
   dc <- read_records("data-raw/driveclean.csv")
   afdc <- read_records("data-raw/afdc.csv")
@@ -98,5 +139,5 @@ enrich <- function(vehicles) {
           (out$epa_listing_electric_mi >= 0 &
              out$epa_listing_electric_mi <= out$charge_depleting_range_mi))
   )
-  out
+  add_manual_values(out, read_manual_values())
 }
