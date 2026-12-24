@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo and Mercedes-Benz are complete. Porsche is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz and Porsche are complete. Rolls-Royce is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -161,9 +161,10 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 - [x] Resolve [Ferrari variants](README.md#ferrari-variants) and separate the SF90 XX prices by body.
 - [x] Resolve [Volvo variants](README.md#volvo-variants) and check US launch years and standard wheels.
 - [x] Resolve [Mercedes-Benz variants](README.md#mercedes-benz-variants) and separate EQ bodies and badges.
-- [ ] Review Porsche, then prioritize the remaining makes by outstanding gaps.
+- [x] Resolve [Porsche variants](README.md#porsche-variants) and separate Taycan battery options and body styles.
+- [ ] Review Rolls-Royce, then prioritize the remaining makes by outstanding gaps.
 
-| Make | Missing at baseline | After steps 1–4 | After Mercedes-Benz review |
+| Make | Missing at baseline | After steps 1–4 | After Porsche review |
 | --- | ---: | ---: | ---: |
 | Tesla | 39 | 30 | 9 |
 | Ford | 27 | 20 | 11 |
@@ -172,7 +173,7 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 | Ferrari | 12 | 12 | 0 |
 | Volvo | 19 | 11 | 4 |
 | Mercedes-Benz | 26 | 9 | 0 |
-| Porsche | 28 | 9 | 9 |
+| Porsche | 28 | 9 | 0 |
 | MINI | 9 | 5 | 5 |
 | Audi | 16 | 3 | 3 |
 
@@ -227,7 +228,12 @@ EQS sedan intervals narrowed to single prices. Three 2023 EQS SUVs now
 have intervals covering Premium, Exclusive and Pinnacle. All 77 Mercedes-Benz
 plug-ins have bounds. No selected ranges changed. Plug-in price coverage
 rose to 1,336 of 1,511 (88.4%), leaving 155 BEVs and 20 PHEVs.
-Porsche has nine gaps.
+The Porsche review filled nine gaps across 133 plug-ins. Porsche supplied
+three MSRPs. InsideEVs supplied three listed prices, CarSheet two and
+Cars.com one. Ten IDs gained bounds, and four Taycan Plus configurations
+moved to listed prices only. Of 46 narrower intervals, 42 became single
+prices. No ranges changed. Plug-in coverage rose to 1,345 of 1,511 (89.0%),
+leaving 146 BEVs and 20 PHEVs. Rolls-Royce has eight gaps.
 
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions
@@ -245,8 +251,8 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 200 plug-ins with both a listed price and selected MSRP bounds.
-In 49 cases the listed price falls outside those bounds. Volvo's XC60 T8
+**Check** the 208 plug-ins with both a listed price and selected MSRP bounds.
+In 52 cases the listed price falls outside those bounds. Volvo's XC60 T8
 Core price on 48679 now agrees with AFDC. The Tesla review
 added one such case on ID 38569 ($78,200 EPA and $87,500 CarSheet).
 Also check the two starting prices on 39831 and the CarSheet and EPA
@@ -259,6 +265,10 @@ Compare the Ferrari listed prices on 45179, 45398, 47493, 47494 and
 48660 separately because those IDs have no MSRP bounds. Check the
 Mercedes-Benz S 560e on 42209 and the EQS SUV on 47851, along with
 the seven [2025 price differences](README.md#mercedes-benz-variants).
+The Porsche review added three cases on 42590, 48733 and 49122. Check
+battery options, delivery and price dates. Also compare the 19-inch
+Taycan 4S Plus listings on 48413 and the [Macan 4 prices](README.md#porsche-variants)
+on 48727.
 Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and

@@ -359,6 +359,24 @@ test_that("the Mercedes 4MATIC drive exception requires a reviewed SUV, trim and
   expect_equal(result$drivetrain, rep("4WD", 3))
 })
 
+test_that("Taycan batteries, badges and bodies stay distinct at equal range", {
+  configs <- epa[rep(5, 5), ] |>
+    mutate(id = c(1:4, 6L), make = "Porsche", baseModel = "Taycan", drive = "All-Wheel Drive",
+           model = c("Taycan 4S Performance Battery", "Taycan 4S Perf Battery Plus",
+                     "Taycan 4 Cross Turismo", "Taycan Turbo S", "Taycan Turbo S Special"))
+  trims <- cars[rep(5, 5), ] |>
+    mutate(carsheet_id = letters[1:5], make = "Porsche", model = "Taycan", drivetrain = "AWD",
+           body_style = c("Sedan", "Wagon", "Wagon", "Sedan", "Wagon"),
+           trim = c("4S", "4 Cross Turismo", "4S Cross Turismo", "Turbo S", "Turbo S"))
+  result <- harmonize(bind_rows(configs, epa[5, ]), trims, evs, none) |>
+    filter(make == "Porsche")
+  expect_equal(result$carsheet_ids, c("a", NA, "b", "d", NA))
+  expect_equal(result$carsheet_variant_id, c(NA, "a", NA, NA, NA))
+  expect_equal(result$battery_pack[1:2], c("Performance Battery", "Performance Battery Plus"))
+  expect_error(match_carsheet(result, trims, mutate(review, epa_id = 2L, source_id = "b")),
+               "incompatible")
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

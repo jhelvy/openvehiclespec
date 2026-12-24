@@ -270,6 +270,44 @@ mercedes_specs <- function(epa) {
     transmute(id, performance_variant = str_starts(mercedes_eq_trim(model), "AMG "))
 }
 
+porsche_specs <- function(epa) {
+  epa |>
+    filter(make == "Porsche", powertrain == "bev", baseModel %in% c("Taycan", "Macan")) |>
+    transmute(
+      id,
+      battery_pack = str_extract(model, "Perf(?:ormance)? Battery(?: Plus)?") |>
+        str_replace("^Perf ", "Performance "),
+      wheel_size_in = as.integer(str_match(model, "\\b(\\d+) ?in(?:ch)?\\b")[, 2]),
+      performance_variant = str_detect(model, "\\b(GTS|Turbo)\\b")
+    )
+}
+
+porsche_trim_matches <- function(label, trim, body_style) {
+  badge <- label |>
+    str_remove("^(Taycan|Panamera|Cayenne|Macan) ?") |>
+    str_replace("e-Hybrid", "E-Hybrid") |>
+    str_replace(" ST$", " Sport Turismo")
+  case_when(
+    str_starts(label, "Taycan ") ~ {
+      taycan <- badge |>
+        str_remove(" ?Perf(?:ormance)? Battery(?: Plus)?(?: 19 inch Wheels)?$") |>
+        str_replace("^$", "Base")
+      trim == taycan & body_style == if_else(str_ends(taycan, " Turismo"), "Wagon", "Sedan")
+    },
+    str_starts(label, "Macan ") ~ trim == badge & body_style == "SUV",
+    str_starts(label, "Panamera ") ~ {
+      # Only the grouped /Exec/ST labels cover all three body variants.
+      panamera <- str_remove(trim, " (10 Years Edition|Platinum Edition)$")
+      if_else(str_ends(badge, "/Exec/ST"),
+              str_remove(panamera, " (Executive|Sport Turismo)$") == str_remove(badge, "/Exec/ST$"),
+              panamera == badge) &
+        body_style == if_else(str_ends(trim, " Sport Turismo"), "Wagon", "Sedan")
+    },
+    str_starts(label, "Cayenne") ~ body_style == "SUV" &
+      str_remove(trim, " Platinum Edition$") == str_trim(str_remove(badge, "/Coupe| Coupe$"))
+  )
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
@@ -287,6 +325,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
         baseModel %in% c("C40", "XC40"),
       eq = make == "Mercedes-Benz" & powertrain == "bev" & baseModel %in% c("EQB", "EQE", "EQS"),
       b250e = make == "Mercedes-Benz" & powertrain == "bev" & model == "B250e",
+      porsche = make == "Porsche" & ((powertrain == "bev" & baseModel %in% c("Macan", "Taycan")) |
+        (powertrain == "phev" & baseModel %in% c("Panamera", "Cayenne"))),
+      taycan_plus = porsche & baseModel == "Taycan" & battery_pack %in% "Performance Battery Plus",
       benz_suv = make == "Mercedes-Benz" & powertrain == "phev" &
         ((model == "GLC350e 4matic" & year %in% 2018:2020) |
            (model == "GLE550e 4matic" & year == 2018)),
@@ -294,6 +335,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       tesla = make == "Tesla" & powertrain == "bev" & baseModel %in% tesla_models &
         year >= 2013,
       variant = case_when(
+        porsche ~ model,
         eq ~ mercedes_eq_trim(model),
         benz_suv ~ if_else(model == "GLC350e 4matic", "GLC 350e 4MATIC", "GLE 550e 4MATIC"),
         bmw ~ bmw_trim(model),
@@ -313,6 +355,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       brand = name_key(make),
       name = name_key(str_remove(model, " (AWD|FWD|RWD|4WD|2WD)$")),
       body = case_when(
+        porsche & baseModel == "Cayenne" ~ "suv",
         eq & (baseModel == "EQB" | str_ends(model, fixed("(SUV)"))) ~ "suv",
         eq ~ "sedan",
         benz_suv ~ "suv",
@@ -328,6 +371,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       gearbox = str_extract(str_to_lower(trany), "^(automatic|manual)"),
       cyl = if_else(powertrain %in% c("bev", "fcev"), 0, cylinders),
       base_name = case_when(
+        porsche & baseModel == "Cayenne" & str_ends(model, " Coupe") ~ "cayennecoupe",
         eq & variant == "EQS 680" ~ "maybacheqssuv",
         eq & body == "suv" & baseModel != "EQB" ~ name_key(str_c(baseModel, " SUV")),
         .default = name_key(baseModel)
@@ -335,6 +379,12 @@ match_carsheet <- function(epa, cars, crosswalk) {
       city08, highway08, comb08, epa_electric_mi,
       epa_listing_electric_mi, displ, tCharger, sCharger
     )
+
+  # EPA groups both 2022 Cayenne bodies under one rating per engine.
+  grouped <- keys |>
+    filter(porsche, year == 2022,
+           variant %in% c("Cayenne/Coupe E-Hybrid", "Cayenne Turbo S/Coupe E-Hybrid"))
+  keys <- bind_rows(keys, mutate(grouped, base_name = "cayennecoupe"))
 
   # Older EPA records often combine AWD and 4WD in one drive category.
   broad <- keys |> filter(drivetrain == "4WD/AWD")
@@ -401,6 +451,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
     filter(
       !r1 | (name == base_name & drivetrain == "AWD" & trim == variant),
       !(tesla | bmw) | (name == base_name & trim == variant),
+      !porsche | (name == base_name & porsche_trim_matches(variant, trim, body_style)),
       is.na(body) | body == str_to_lower(body_style),
       !bmw | base_name == "i3" | wheel_size_in %in% 18:22
     ) |>
@@ -426,7 +477,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
     filter(
       msrp > 0,
       (r1 & (year == 2025 | wheel_size_in != 21)) |
-        bmw_listed |
+        bmw_listed | taycan_plus |
         (wheel_only & trim %in% c("Performance", "Plaid")) |
         (tesla & str_ends(trim, "D") & is.na(electric_range_mi) & mpge_match)
     ) |>
@@ -437,6 +488,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
   candidates <- pairs |>
     filter(
       !wheel_only,
+      !porsche | (!taycan_plus & range_match & comb08 == combined_fuel_economy_mpg),
       !eq | (name == base_name & range_match &
         str_remove(trim, " (Exclusive|Pinnacle)$") == variant),
       !b250e | (trim == "B 250e" & mpge_match),
@@ -541,7 +593,7 @@ harmonize <- function(epa, cars, evs, crosswalk) {
       )
     )
   specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base),
-                     ferrari_specs(base), volvo_specs(base), mercedes_specs(base))
+                     ferrari_specs(base), volvo_specs(base), mercedes_specs(base), porsche_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>

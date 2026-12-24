@@ -40,9 +40,9 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 701 | 251 | 952 | 155 |
+| Battery electric | 1,107 | 707 | 254 | 961 | 146 |
 | Plug-in hybrid | 404 | 366 | 18 | 384 | 20 |
-| Combined | 1,511 | 1,067 | 269 | 1,336 | 175 |
+| Combined | 1,511 | 1,073 | 272 | 1,345 | 166 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -50,12 +50,13 @@ electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
 The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants), ten for
 [BMW](#bmw-variants), 12 for [Ferrari](#ferrari-variants), eight for
-[Volvo](#volvo-variants) and nine for [Mercedes-Benz](#mercedes-benz-variants).
+[Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants)
+and nine for [Porsche](#porsche-variants).
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 88.4% coverage across plug-ins.
+price. Counting any price gives 89.0% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -67,14 +68,14 @@ Every PHEV has at least a price or an electric-only range.
 | Field or match | EPA records |
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,700 |
-| CarSheet candidates under the base model and rating rule | 7,211 |
+| CarSheet candidates under the base model and rating rule | 7,215 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | CarSheet candidates under the reviewed BEV rule | 9 |
-| At least one price or price interval excluding listed prices | 22,321 |
-| Any price including listed prices | 22,590 |
-| One price | 9,734 |
-| Different low and high prices | 12,587 |
+| At least one price or price interval excluding listed prices | 22,327 |
+| Any price including listed prices | 22,599 |
+| One price | 9,782 |
+| Different low and high prices | 12,545 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
@@ -101,12 +102,12 @@ reviewed and which pages were available.
 | Input | Coverage and use |
 | --- | --- |
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 288 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
-| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants) and eight [Mercedes-Benz](#mercedes-benz-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
-| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari and three Mercedes-Benz IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants), eight [Mercedes-Benz](#mercedes-benz-variants) and eight [Porsche](#porsche-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz and one Porsche ID. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
-| [Manufacturer pricing](data-raw/manufacturer.csv) | 97 trim prices for 58 IDs from Ford, Honda, Kia, Mazda, Mercedes-Benz, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 605 EPA IDs with 547 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo and Mercedes-Benz reviews and [collection instructions](#collect-individual-epa-listings). |
+| [Manufacturer pricing](data-raw/manufacturer.csv) | 114 trim prices for 75 IDs from Ford, Honda, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -134,12 +135,12 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo and Mercedes-Benz. Tesla pack numbers are badges. Rivian and Volvo supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz and Porsche. Tesla pack numbers are badges. Rivian and Volvo supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
 | `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim or specification URL. |
 | `cargurus_label`, `cargurus_base_msrp_usd`, `cargurus_url` | CarGurus trim and drive label, base MSRP and model-year URL. |
-| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian, Tesla or BMW variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
+| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian, Tesla, BMW or Porsche variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
 | `driveclean_msrp_usd`, `driveclean_url` | DriveClean price and page. |
 | `afdc_page`, `afdc_base_msrp_usd`, `afdc_battery_kwh`, `afdc_electric_mi`, `afdc_total_mi` | Guide page, starting price, reported capacity and guide distances. Battery capacity may differ from usable energy. The guide's electric distance is for cross-checking and can include blended use. |
 | `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
@@ -183,6 +184,7 @@ estimate the number of distinct retail trims.
    The [Ferrari rule](#ferrari-variants) checks body style and excludes generic SF90 matches.
    The [Volvo rule](#volvo-variants) checks Recharge trims and ratings and excludes generic EX30 and EX90 matches.
    The [Mercedes-Benz rule](#mercedes-benz-variants) checks EQ bodies and badges and specific 4MATIC drive labels.
+   The [Porsche rule](#porsche-variants) checks badges, bodies, battery options and combined ratings.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -207,7 +209,8 @@ estimate the number of distinct retail trims.
    maximum prices separately. A missing price makes that source's bounds
    unavailable. Prefer manufacturer bounds, then
    complete EV Compare bounds because of the direct ID link, then CarSheet
-   and finally EPA individual listings. Never average across trims.
+   and finally EPA individual listings. Exclude the two [2021 Taycan Plus](#porsche-variants)
+   listing prices from bounds. Never average across trims.
 7. **Keep range definitions separate.** Use positive EPA `range` for BEVs
    and positive integer `rangeA` for PHEVs whose second fuel is electricity.
    For PHEVs this is charge-depleting distance. Gasoline may also be used
@@ -656,6 +659,65 @@ On 48384, 48385, 48390 and 48392, EV Compare exceeds MSRP by exactly
 the $1,150 delivery fee. Keep the original observations. The guide also
 prices the AMG EQE SUV (48393) $300 below EPA and the EQB 300 and 350
 (49117 and 49118) $200 below EPA and EV Compare respectively.
+
+### Porsche variants
+
+The December 24, 2026 review found prices for all 133 Porsche plug-ins.
+Of these, 119 have an MSRP or interval and 14 have only a listed price.
+The [EPA review log](data-raw/epa-listings-review.csv) records 15 Taycan
+rechecks by ID, model year, badge, combined MPGe and miles. Eleven supplied
+prices. No range values changed.
+
+**CarSheet matching.** Require the badge, body, drivetrain, electric miles
+and combined MPG or MPGe to agree. For Taycan and Macan, mark GTS and
+Turbo versions as performance variants. Read wheel diameter only where
+EPA gives one. Expand `Perf Battery` to `Performance Battery` and retain
+`Plus` separately in the label. A CarSheet sedan with the same badge can
+supply a starting price for a Plus configuration, but its standard battery
+price and specifications cannot identify the optional pack.
+
+- The 2021 Taycan 4 and 4S Cross Turismo share 215 miles. They cost
+  $90,900 and $110,300 respectively. In 2023 and 2024 the 235-mile
+  4 Cross Turismo also shared a rating with the 4S Plus sedan. Remove
+  the wagon matches on 46020 and 47466.
+- For Panamera, expand ST to Sport Turismo. Separate the wagon, Executive
+  and ordinary sedan except where EPA groups them under `/Exec/ST`.
+  Keep 4 and 4S separate even in those groups. Retain the 10 Years
+  and Platinum editions with the matching sedan. On 43913 CarSheet
+  reports $103,800 and EPA reports $105,000. On 46256 the Platinum
+  Edition extends EPA's $109,000 starting price to $118,800.
+- CarSheet classifies both Cayenne bodies as SUVs. Match Coupe by model
+  name. The two 2022 `/Coupe` ratings include both bodies. Porsche's
+  [Platinum Edition table](https://newsroom.porsche.com/en_US/2022/products/porsche-cayenne-platinum-edition-special-edition-27058.html)
+  confirms $92,700 and $93,800 belong to the E-Hybrid (44442).
+  The Turbo S (44443) spans $165,300–$167,800. For 2023, the Turbo S
+  Coupe (46260) matches $173,800 alone. Keep EPA's wider interval separately.
+
+**Taycan batteries and wheels.** Use observed US prices before delivery.
+Never add an option charge to estimate MSRP.
+
+| Model year | Evidence and decision |
+| --- | --- |
+| 2020 | [Porsche](https://newsroom.porsche.com/en_US/products/porsche-adds-the-taycan-4s-to-the-electric-family-19155.html) prices the 4S Plus at $110,380. CarSheet and EPA give the $103,800 standard price on 42590. |
+| 2021 | [InsideEVs](https://insideevs.com/news/490438/electric-car-price-comparison-us-20210224/) lists the larger battery at $109,370 for the 4S and $85,680 for rear drive. Keep EPA's $103,800 on 43685 and $82,700 on 43803 in the source fields only. Neither establishes a Plus price. |
+| 2022–2023 | Use the 93 kWh rows in the [2022](https://insideevs.com/news/545878/2022-porsche-taycans-epa-ratings/) and [2023](https://insideevs.com/news/667154/2023-porsche-taycan-price-epa-range/) InsideEVs tables as listed prices. The 2023 table shows higher prices than CarSheet for the standard versions. Keep the article's model year. |
+| 2024 | On 47466 and 47470 keep only the CarSheet 4S and base sedan starting prices. The Plus option is unpriced. |
+| 2025 | Use the [Cars.com 4 AWD sedan](https://www.cars.com/research/porsche-taycan-2025/trims/) on 49120 and CarSheet 4S on 48732 as starting prices only. [Porsche](https://newsroom.porsche.com/en_US/2024/products/porsche-expands-second-Taycan-generation-37836.html) confirms the larger pack is optional on the 4. |
+
+For the 19-inch 4S Plus (48413), [InsideEVs](https://insideevs.com/news/713724/2025-porsche-taycan-pricing-specs-overview/)
+lists $124,070. DriveClean lists $120,495, the standard 4S price with
+delivery. Retain both observations under the usual listed-price priority.
+The two 21-inch Aero-Design configurations (48735 and 48740) also keep
+only DriveClean prices. Neither wheel package inherits a trim MSRP.
+
+**2025 manufacturer prices.** Use Porsche's [Taycan sedan and Cross Turismo](https://newsroom.porsche.com/en_US/2024/products/02062024_The_new_2025-_Porsche_Taycan_models.html),
+[GTS](https://newsroom.porsche.com/en_US/2024/products/porsche-expands-second-Taycan-generation-37836.html),
+[Turbo GT](https://newsroom.porsche.com/en_US/2024/products/Taycan-Turbo-GT-Attack-Mode-fastest-electric-series-production-car-Weathertech-Raceway-Laguna-Seca-35474.html)
+and [Macan](https://newsroom.porsche.com/dam/jcr%3A1b43b0cb-da61-47bb-9578-728c6ebb058e/MY_2025_Macan_Electric_Specs.pdf#page=1)
+tables. The Turbo GT costs $230,000 with or without Weissach. The Macan
+4S and Turbo both have 288 miles but cost $84,900 and $105,300.
+EV Compare exceeds Porsche by $1,995 on 48415, 48729 and 48739 and by
+$5,200 on 48727. Keep those original prices for comparison.
 
 ### Conflicting prices
 

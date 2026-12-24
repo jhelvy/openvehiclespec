@@ -262,6 +262,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 42573,2020,"BMW","i3s with Range Extender",51500,51500,126
 42580,2020,"Porsche","Cayenne e-Hybrid",81100,81100,14
 42581,2020,"Porsche","Cayenne e-Hybrid Coupe",86400,86400,14
+42590,2020,"Porsche","Taycan 4S Perf Battery Plus",103800,103800,
 42647,2021,"BMW","745e xDrive",,,16
 42743,2020,"Ford","Escape FWD PHEV",,,37
 42744,2020,"Polestar","1",,,52
@@ -350,7 +351,10 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 44497,2022,"Lincoln","Aviator PHEV AWD",,,21
 44608,2022,"Porsche","Panamera 4 E-Hybrid/Exec/ST",105000,115200,18
 44609,2022,"Porsche","Panamera 4S E-Hybrid/Exec/ST",114700,126000,18
+44721,2021,"Porsche","Taycan 4 Cross Turismo",90900,90900,
+44722,2021,"Porsche","Taycan 4S Cross Turismo",110300,110300,
 44780,2022,"Audi","e-tron S Sportback (21/22 inch wheels)",87400,92400,
+44793,2022,"Porsche","Taycan 4 Cross Turismo",93700,93700,
 44797,2021,"Ford","Mustang Mach-E GT",59900,59900,
 44798,2021,"Ford","Mustang Mach-E GT Performance",59900,59900,
 44830,2022,"Porsche","Panamera Turbo S E-Hybrid/Exec/ST",189800,200200,13
@@ -403,7 +407,11 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 46008,2023,"Kia","Niro Electric",39550,44550,
 46009,2023,"Mercedes-Benz","EQS 450 4matic",104400,147550,
 46021,2023,"Porsche","Taycan 4S Performance Battery",106500,106500,
+46023,2023,"Porsche","Taycan GTS Sport Turismo",136000,136000,
 46025,2023,"Porsche","Taycan Performance Battery",86700,86700,
+46027,2023,"Porsche","Taycan Turbo Cross Turismo",155900,155900,
+46028,2023,"Porsche","Taycan Turbo S",187400,187400,
+46029,2023,"Porsche","Taycan Turbo S Cross Turismo",190000,190000,
 46213,2023,"Tesla","Model Y Performance AWD",52490,52490,
 46245,2023,"Bentley","Flying Spur Hybrid",214800,297400,21
 46246,2023,"BMW","530e Sedan",56400,56400,21
@@ -478,6 +486,9 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 47462,2024,"Mercedes-Benz","EQS 450 4matic",107400,107400,
 47464,2024,"Mercedes-Benz","EQS 580 4matic",127350,127350,
 47465,2024,"Mercedes-Benz","EQS 680 4matic Maybach (SUV)",179900,179900,
+47469,2024,"Porsche","Taycan GTS Sport Turismo",141200,141200,
+47473,2024,"Porsche","Taycan Turbo S",194900,194900,
+47476,2024,"Porsche","Taycan Turbo S Cross Turismo",197500,197500,
 47489,2024,"Bentley","Flying Spur Hybrid",221200,306300,21
 47490,2024,"BMW","330e Sedan",45600,45600,22
 47491,2024,"BMW","330e xDrive Sedan",47600,47600,20

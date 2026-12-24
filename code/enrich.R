@@ -68,13 +68,20 @@ enrich <- function(vehicles) {
         !is.na(cargurus_base_msrp_usd) ~ "cargurus",
         !is.na(carsheet_variant_msrp_usd) ~ "carsheet_variant"
       ),
+      # The two 2021 Taycan Plus listings omit the reviewed large-pack prices.
+      use_listing = !is.na(epa_listing_min_usd) &
+        !(id == 43685 & epa_listing_min_usd == 103800 & epa_listing_max_usd == 103800) &
+        !(id == 43803 & epa_listing_min_usd == 82700 & epa_listing_max_usd == 82700),
       msrp_source = case_when(
         !is.na(manufacturer_min_usd) ~ "manufacturer",
         !is.na(msrp_source) ~ msrp_source,
-        !is.na(epa_listing_min_usd) ~ "epa_listing"
+        use_listing ~ "epa_listing"
       ),
-      msrp_min_usd = coalesce(manufacturer_min_usd, msrp_min_usd, epa_listing_min_usd),
-      msrp_max_usd = coalesce(manufacturer_max_usd, msrp_max_usd, epa_listing_max_usd),
+      msrp_min_usd = coalesce(manufacturer_min_usd, msrp_min_usd,
+                              if_else(use_listing, epa_listing_min_usd, NA_real_)),
+      msrp_max_usd = coalesce(manufacturer_max_usd, msrp_max_usd,
+                              if_else(use_listing, epa_listing_max_usd, NA_real_)),
+      use_listing = NULL,
       msrp_usd = if_else(msrp_min_usd == msrp_max_usd, msrp_min_usd, NA_real_),
       total_range_mi = case_when(powertrain %in% c("bev", "phev") & range > 0 ~ range),
       charge_depleting_range_mi = case_when(powertrain == "phev" ~ epa_electric_mi),
