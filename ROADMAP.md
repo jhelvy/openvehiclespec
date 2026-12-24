@@ -1,14 +1,14 @@
 # Open Vehicle Spec harmonization roadmap
 
-Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
-and make each added value traceable to its source. The [README](README.md)
+Keep FuelEconomy.gov as the backbone, publish one file per EPA vehicle and one
+per retail trim, and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Steps 2–7 are complete. The step 8 prototype is ready for a decision on the public format.** Step 1 still needs live EPA access.
+**Steps 2–8 are complete. Step 9 is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
-decision in the README. Keep the current one-row-per-EPA-ID format through
-step 7. Step 8 tests whether separate retail trim rows improve the file.
+decision in the README. Keep one row per EPA ID in the vehicle file and one
+per retail trim in the trims file.
 Reserve individual web lookups for the gaps left at the end.
 
 ## Baseline for comparing builds
@@ -305,46 +305,26 @@ changes to the EPA population from changes to matching rules.
 identical inputs produce no changes and the first run can establish a
 baseline without a previous release.
 
-### 8. Pilot separate trim rows and stable Open Vehicle Spec IDs
+### 8. Publish trims with stable Open Vehicle Spec IDs
 
-- [x] Prototype a [trim-level file](trim-rows.md) and measure its effects.
-- [ ] Decide whether the public row definition changes, then assign permanent IDs.
+- [x] Pilot separate trim rows and choose the format.
+- [x] Publish [trims.parquet](README.md#trims) with permanent IDs.
 
-The [prototype](code/prototype-trims.R) splits 6,086 configurations into
-17,899 trims, for 60,484 rows. The trim prices reproduce the configuration
-bounds in every case, and one row per EPA ID recovers the current file
-exactly. Tests cover the Kia split, a shared and an unresolved trim, a trim
-with two sources, and ID stability across reordering, renaming, splits,
-merges and removals. The public file is unchanged.
+The pilot repeated every vehicle column on each trim. We chose a second file
+instead. [vehicles.parquet](data/vehicles.parquet) stays one row per EPA ID
+and follows EPA updates. [trims.parquet](data/trims.parquet) holds only what
+differs by trim and joins on `id`. MSRP differs between trims on 98% of the
+6,086 vehicles with several identified trims, and curb weight on 47%.
+Electric range differed on one, so range stays in the vehicle file.
 
-One EPA configuration can describe several retail trims with identical
-fuel economy and different prices or equipment. Keep the original EPA
-`id` unchanged for joins. Introduce a unique, persistent `ovs_id` for
-each Open Vehicle Spec row. The following IDs are illustrative. The
-prices come from the [manufacturer extract](data-raw/manufacturer.csv).
+The file lists 24,762 trims for 12,949 vehicles, including 1,196 trims for 762
+plug-ins. CarSheet defines 24,600 trims. The trim prices reproduce the bounds
+in the vehicle file for every listed vehicle. Tests cover the Kia split, a
+shared trim, a trim with two sources, and ID stability across reordering,
+renaming, splits and removals.
 
-| EPA `id` | Proposed `ovs_id` | Model year and vehicle | Trim | MSRP |
-| ---: | --- | --- | --- | ---: |
-| 48666 | OVS-000001 | 2025 Kia Niro Plug-in Hybrid | EX | $34,490 |
-| 48666 | OVS-000002 | 2025 Kia Niro Plug-in Hybrid | SX Touring | $40,790 |
-
-- Split only when evidence identifies distinct trims and ties each to the
-  EPA configuration. Two prices alone cannot identify two trims. Multiple
-  sources describing the same trim contribute to one row.
-- Retain one configuration row when trims are unresolved. Mark row scope
-  explicitly. Once split, omit the parent summary from trim counts and
-  keep configuration-level price bounds distinct from trim prices.
-- Maintain a persistent ID registry. Row order, revised prices, spelling
-  corrections and new sources must leave existing IDs stable. Retire IDs
-  on splits or merges and record successor links. Never recycle IDs.
-- Repeat shared EPA fields exactly. Assign trim-specific features only
-  where supported. Keep a single public Parquet file and document how
-  to recover the EPA-level view and count vehicles without double counting.
-
-**Check** uniqueness of `ovs_id`, coverage of every original EPA `id`,
-stability after reordering and refreshing, and recovery of the original
-EPA columns by ID. Test the Kia split, an unresolved vehicle and a trim
-with two sources. Publish a migration example before changing the format.
+Vehicles that still lack trims because several EPA IDs share a CarSheet trim,
+a label repeats or a rating is missing are candidates for step 9.
 
 ### 9. Fill remaining gaps with individual web sources
 
@@ -353,7 +333,8 @@ with two sources. Publish a migration example before changing the format.
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide
 observation per EPA ID and field for listed USD prices and Ah battery labels.
-Extend this to multiple sources and trim-specific values in this step.
+Extend this to multiple sources and to trim-specific values, keyed by `ovs_id`,
+in this step.
 
 Maintain this file as evidence accumulates. Where the crosswalk
 records a match decision, this file records **one observed value per
@@ -377,3 +358,23 @@ its CSV entry. Leave unverified values missing.
 entry cannot change another field and a later automated source cannot
 silently overwrite a conflicting observation. Rebuild and update the
 quality report after each batch.
+
+### 10. Convert the project to an R package and website
+
+- [ ] Restructure the repository as the `ovs` package once the data are settled.
+
+The owner's handoff describes a CRAN package without data, GitHub data
+releases, and a Quarto website built with altdoc. It predates the two-file
+format, so adapt it as follows.
+
+- It assumes one `data.parquet`. Release `vehicles.parquet` and `trims.parquet`
+  with the dictionary and manifest, and let `ovs_data()` choose between them.
+  Cover both files in the dictionary and the release checks.
+- The row keys are `id` for vehicles and `ovs_id` for trims.
+- Keep the ID registry with the build inputs. Losing it would change every ID.
+- Check that `nanoparquet` reads both files. `trims.parquet` uses only integer,
+  number and text columns.
+- Data files are already in git history. Decide separately whether to stop
+  committing them.
+- Use the gauge (speedometer) logo in a new color palette.
+- Settle redistribution terms before the first public data release.

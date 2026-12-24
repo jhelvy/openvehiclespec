@@ -2,18 +2,22 @@ library(dplyr)
 library(stringr)
 
 # The published file to compare with is a commit, so rebuilding cannot move it.
-read_previous <- function(path = "data-raw/previous-release.txt") {
+read_previous <- function(name, path = "data-raw/previous-release.txt") {
   if (!file.exists(path)) return(NULL)
   commit <- readLines(path)
   stopifnot(length(commit) == 1L, str_detect(commit, "^[0-9a-f]{40}$"))
-  tmp <- tempfile(fileext = ".parquet")
-  on.exit(unlink(tmp))
-  status <- system2("git", c("show", str_c(commit, ":data/vehicles.parquet")),
-                    stdout = tmp, stderr = FALSE)
-  if (status != 0) {
+  files <- suppressWarnings(
+    system2("git", c("ls-tree", "--name-only", commit, "data/"), stdout = TRUE, stderr = FALSE)
+  )
+  if (!length(files)) {
     stop("Cannot read the previous release ", commit, ". Fetch it with git, or delete ", path,
          " to report a first release.")
   }
+  file <- str_c("data/", name, ".parquet")
+  if (!file %in% files) return(NULL)
+  tmp <- tempfile(fileext = ".parquet")
+  on.exit(unlink(tmp))
+  stopifnot(system2("git", c("show", str_c(commit, ":", file)), stdout = tmp) == 0)
   arrow::read_parquet(tmp, mmap = FALSE)
 }
 
@@ -115,7 +119,30 @@ change_section <- function(changes, vehicles) {
   )
 }
 
-quality_report <- function(vehicles, previous, epa_fields) {
+trim_coverage <- function(vehicles, trims, by) {
+  vehicles |>
+    select(id, all_of(by)) |>
+    left_join(mutate(trims, listed = TRUE), join_by(id)) |>
+    summarise(
+      Vehicles = n_distinct(id), `With trims` = n_distinct(id[!is.na(listed)]),
+      Trims = sum(!is.na(listed)), Horsepower = sum(!is.na(horsepower)),
+      `Curb weight` = sum(!is.na(curb_weight_lbs)), `Battery kWh` = sum(!is.na(battery_kwh)),
+      .by = all_of(by)
+    ) |>
+    arrange(.data[[by]])
+}
+
+trim_changes <- function(trims, previous) {
+  if (is.null(previous)) return("The previous release has no trims file.")
+  shared <- inner_join(previous, trims, join_by(ovs_id), suffix = c(".old", ".new"))
+  c(
+    str_c("- New trims: ", sum(!trims$ovs_id %in% previous$ovs_id)),
+    str_c("- Trims no longer listed: ", sum(!previous$ovs_id %in% trims$ovs_id)),
+    str_c("- Changed MSRPs: ", sum(shared$msrp_usd.old != shared$msrp_usd.new))
+  )
+}
+
+quality_report <- function(vehicles, trims, previous, previous_trims, epa_fields) {
   changes <- if (!is.null(previous)) compare_releases(previous, vehicles, epa_fields)
   plugins <- filter(vehicles, powertrain %in% c("bev", "phev"))
   unpriced <- plugins |> filter(is.na(match_method)) |> arrange(make, year, id)
@@ -140,6 +167,7 @@ quality_report <- function(vehicles, previous, epa_fields) {
           ncol(vehicles), " columns. ", format(nrow(plugins), big.mark = ","), " records are plug-ins and ",
           nrow(unpriced), " of those have no price."), "",
     "## Changes since the previous release", "", change_section(changes, vehicles), "",
+    "### Trims", "", trim_changes(trims, previous_trims), "",
     "## New EPA IDs awaiting matches", "",
     str_c(nrow(waiting), " new records have no price."), "",
     md_table(select(vehicle_label(waiting), -id)), "",
@@ -147,6 +175,12 @@ quality_report <- function(vehicles, previous, epa_fields) {
     "## Coverage by model year", "",
     md_table(coverage(mutate(vehicles, `Model year` = as.character(year)), "Model year")), "",
     "## Coverage by make", "", md_table(rename(coverage(vehicles, "make"), Make = 1)), "",
+    "## Trims by powertrain", "",
+    str_c("[trims.parquet](trims.parquet) has ", format(nrow(trims), big.mark = ","), " trims for ",
+          format(n_distinct(trims$id), big.mark = ","), " vehicles. Every trim has an MSRP."), "",
+    md_table(rename(trim_coverage(vehicles, trims, "powertrain"), Powertrain = 1)), "",
+    "## Trims by model year", "",
+    md_table(trim_coverage(mutate(vehicles, `Model year` = as.character(year)), trims, "Model year")), "",
     "## Match quality by powertrain", "",
     md_table(vehicles |> filter(!is.na(match_method)) |>
                count(Powertrain = powertrain, Method = match_method, Quality = match_quality,

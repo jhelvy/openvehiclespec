@@ -1,14 +1,22 @@
 # Open Vehicle Spec
 
-[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/vehicles.parquet) · [Source files](data-raw/) · [Build scripts](code/) · [Quality report](data/quality-report.md) · [Harmonization roadmap](ROADMAP.md)
+[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/vehicles.parquet) · [Download trims.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/trims.parquet) · [Source files](data-raw/) · [Build scripts](code/) · [Quality report](data/quality-report.md) · [Harmonization roadmap](ROADMAP.md)
 
 Open Vehicle Spec adds prices, driving range and other specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).
-Each row represents **one EPA vehicle ID**. A model can have several IDs for
-different engines, transmissions, wheel sizes or other configurations. Multiple
-retail trims can share an ID. A [proposed format](trim-rows.md) would add rows for identified trims.
+It has two files that join on the EPA `id`.
 
-**Current snapshot** — 48,671 EPA records, 150 columns, model years 1984–2026.
+| File | One row per | Holds |
+| --- | --- | --- |
+| [vehicles.parquet](data/vehicles.parquet) | EPA vehicle ID | Every EPA field, plus prices, range and match evidence for the vehicle |
+| [trims.parquet](data/trims.parquet) | Retail trim | Only what differs by trim, such as name, MSRP, horsepower and curb weight |
+
+In the vehicle file each row represents **one EPA vehicle ID**. A model can have several IDs for
+different engines, transmissions, wheel sizes or other configurations. Multiple
+retail trims can share an ID. See [Trims](#trims) for those.
+
+**Current snapshot** — 48,671 EPA records with 150 columns, model years 1984–2026,
+and 24,762 trims for 12,949 of those vehicles.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -35,6 +43,57 @@ Two EV Compare trims reference the Kia's EPA ID. The file keeps both prices
 as bounds and leaves `msrp_usd` empty. The bounds describe the observed
 candidates. They may miss other trims. Even a single price can come from just
 one observed candidate, so check the source IDs before using it as a trim price.
+
+### Trims
+
+Join the trims to the vehicle file by `id`.
+
+```r
+trims <- arrow::read_parquet("data/trims.parquet")
+
+trims |>
+  dplyr::filter(id == 48666) |>
+  dplyr::left_join(dplyr::select(vehicles, id, year, make, model), by = "id")
+```
+
+| `ovs_id` | `id` | `trim` | `msrp_usd` | Vehicle |
+| --- | ---: | --- | ---: | --- |
+| OVS-024672 | 48666 | EX | 34,490 | 2025 Kia Niro Plug-in Hybrid |
+| OVS-024673 | 48666 | SX Touring | 40,790 | 2025 Kia Niro Plug-in Hybrid |
+
+| Field | Meaning |
+| --- | --- |
+| `ovs_id` | Permanent Open Vehicle Spec ID for the trim. |
+| `id` | EPA vehicle ID. A vehicle has one row per identified trim. |
+| `trim` | Name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label. |
+| `msrp_usd` | MSRP for the trim in nominal dollars as reported. Never missing. |
+| `horsepower`, `curb_weight_lbs` | From CarSheet. |
+| `battery_kwh` | Usable battery energy from EV Compare. |
+| `sources` | Sources for the row, separated by a vertical bar. The first supplies the name and price. |
+
+A vehicle is listed when one source names every trim it links to that EPA ID
+without repeating a label. Manufacturer prices come first, then EV Compare,
+then CarSheet. CarSheet must also match EPA's ratings exactly, and no other
+EPA ID can claim any of its trims. A second source adds values only when its
+trim name matches.
+
+- **The list may be incomplete.** A vehicle with one listed trim can have others.
+- **A vehicle with no trims is unresolved**, not trimless. The 2021 AMG GT
+  Coupe (43518) and Roadster (43521) both match the Base coupe, so neither
+  can claim it. Use the price bounds in the vehicle file.
+- **Range is in the vehicle file.** EPA rates range by ID, so a trim with a
+  different rating normally has its own ID.
+- **Prices keep the vehicle file's source order.** The lowest and highest trim
+  prices equal `msrp_min_usd` and `msrp_max_usd`. Known [price differences](#match-quality-and-conflicts),
+  such as delivery fees in some EV Compare prices, apply here too.
+
+The [registry](data-raw/ovs-registry.csv) assigns each `ovs_id` from the EPA ID
+and trim name. Row order, prices, new sources, capitalization and punctuation
+never change it. IDs are never reused. A trim that drops out keeps its ID in
+case the evidence returns. If a new name appears while another goes missing on
+the same vehicle, the build stops. Correct `trim` in the registry to keep the
+ID after a rename. For a split or merge, fill in `retired` with the date and,
+after the next build, `successors` with the new IDs separated by a vertical bar.
 
 ### Plug-in vehicle coverage
 
@@ -934,7 +993,8 @@ Rscript code/test.R
 
 The build writes a temporary Parquet file, reads it back and checks every EPA
 column before replacing [data/vehicles.parquet](data/vehicles.parquet).
-It then writes the [quality report](data/quality-report.md), which lists
+It adds IDs for new trims to the [registry](data-raw/ovs-registry.csv) and writes
+[data/trims.parquet](data/trims.parquet). It then writes the [quality report](data/quality-report.md), which lists
 coverage by powertrain, model year and make, ambiguous links, unexplained
 conflicts, plug-ins without a price and changes since the previous release.
 
@@ -1036,10 +1096,10 @@ does not modify the public Parquet file.
 
 The [MIT License](code/LICENSE) applies only to the source code in [code/](code/).
 It excludes the source datasets in [data-raw/](data-raw/) and the combined
-[vehicles.parquet](data/vehicles.parquet) file.
+[vehicles.parquet](data/vehicles.parquet) and [trims.parquet](data/trims.parquet) files.
 
 [EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
 credit Edmunds.com for MSRP and tank size. Redistribution terms for those
 prices and the CarSheet, DriveClean, InsideEVs, Cars.com, CarGurus, manufacturer and individual extracts are unverified.
-Check source terms before publishing the extracts or the combined file. No blanket data license is asserted here.
+Check source terms before publishing the extracts or the combined files. CarSheet supplies 24,600 of the 24,762 trims. No blanket data license is asserted here.

@@ -14,6 +14,7 @@ report_table <- function(lines, heading) {
 total <- function(table, column) sum(as.numeric(str_remove_all(table[[column]], ",")))
 
 current <- arrow::read_parquet("data/vehicles.parquet")
+current_trims <- arrow::read_parquet("data/trims.parquet")
 epa_names <- names(read_epa("data-raw/vehicles.csv"))
 
 test_that("coverage tables reconcile to the Parquet file", {
@@ -26,6 +27,12 @@ test_that("coverage tables reconcile to the Parquet file", {
     expect_equal(total(table, "All-electric range"), sum(!is.na(current$all_electric_range_mi)))
     expect_equal(total(table, "Horsepower"), sum(!is.na(current$carsheet_horsepower)))
   }
+  for (heading in str_c("## Trims by ", c("powertrain", "model year"))) {
+    table <- report_table(report, heading)
+    expect_equal(total(table, "Vehicles"), nrow(current))
+    expect_equal(total(table, "With trims"), n_distinct(current_trims$id))
+    expect_equal(total(table, "Trims"), nrow(current_trims))
+  }
   expect_equal(total(report_table(report, "## Match quality by powertrain"), "Records"),
                sum(!is.na(current$match_method)))
   expect_equal(nrow(report_table(report, "## Unexplained price differences")),
@@ -37,21 +44,22 @@ test_that("coverage tables reconcile to the Parquet file", {
 })
 
 test_that("identical inputs reproduce the saved report and report no changes", {
-  expect_identical(quality_report(current, read_previous(), epa_names),
+  expect_identical(quality_report(current, current_trims, read_previous("vehicles"),
+                                  read_previous("trims"), epa_names),
                    readLines("data/quality-report.md"))
   same <- compare_releases(current, current, epa_names)
   expect_equal(vapply(same, NROW, integer(1), USE.NAMES = FALSE), rep(0L, 7))
 })
 
 test_that("the first release needs no baseline and a missing one stops the report", {
-  expect_null(read_previous("data-raw/missing.txt"))
-  first <- quality_report(current, NULL, epa_names)
+  expect_null(read_previous("vehicles", "data-raw/missing.txt"))
+  first <- quality_report(current, current_trims, NULL, NULL, epa_names)
   expect_true("This is the first release, so there is nothing to compare." %in% first)
   path <- tempfile()
   writeLines(strrep("0", 40), path)
-  expect_error(read_previous(path), "Cannot read the previous release")
+  expect_error(read_previous("vehicles", path), "Cannot read the previous release")
   writeLines("main", path)
-  expect_error(read_previous(path))
+  expect_error(read_previous("vehicles", path))
 })
 
 test_that("EPA revisions stay separate from changes to evidence and rules", {
@@ -72,6 +80,13 @@ test_that("EPA revisions stay separate from changes to evidence and rules", {
 
 test_that("new unmatched EPA IDs are listed until they have a price", {
   id <- filter(current, is.na(match_method), powertrain == "bev")$id[1]
-  report <- quality_report(current, filter(current, id != .env$id), epa_names)
+  report <- quality_report(current, current_trims, filter(current, id != .env$id), NULL, epa_names)
   expect_equal(report_table(report, "## New EPA IDs awaiting matches")$ID, as.character(id))
+})
+
+test_that("trim changes follow the stable ID", {
+  now <- tibble(ovs_id = c("a", "b", "d"), msrp_usd = c(1, 3, 4))
+  before <- tibble(ovs_id = c("a", "b", "c"), msrp_usd = c(1, 2, 3))
+  expect_equal(str_extract(trim_changes(now, before), "\\d+$"), c("1", "1", "1"))
+  expect_match(trim_changes(now, NULL), "no trims file")
 })
