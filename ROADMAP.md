@@ -387,7 +387,31 @@ quality report after each batch.
 
 ### 10. Convert the project to an R package and website
 
-- [ ] Restructure the repository as the `ovs` package once the data are settled.
+- [x] Record the baseline. Both files read the same in `nanoparquet` and `arrow`,
+  and `id` and `ovs_id` are unique.
+- [x] Add the package. `ovs_data()` returns the vehicles or the trims.
+- [ ] Choose a palette for the speedometer logo from [logo.R](data-raw/logo.R).
+- [ ] Move the pipeline as mapped below, then rebuild and compare every value.
+- [ ] Write the dictionary for both tables and the release script.
+- [ ] Split the README into a short home page and website pages.
+- [ ] Publish the first data release, after the owner approves it.
+- [ ] Build the website and add the check and deploy workflows.
+
+| Now | Proposed |
+| --- | --- |
+| `code/*.R` build scripts | `data-raw/code/` |
+| `code/test*.R` | `data-raw/tests/` |
+| `code/LICENSE` | `LICENSE.md` |
+| `data/*.parquet` | `data-raw/output/` |
+| `data/quality-report.md` | `data-raw/quality-report.md` |
+| `data-raw/` source files, reviews and ID registry | No change |
+| `alternative-data-sources.md` | `data-raw/alternative-data-sources.md` |
+| `README.md` | Short home page, with the detail in `vignettes/` and `data-raw/README.md` |
+
+| Baseline file | Rows | Columns | MD5 |
+| --- | ---: | ---: | --- |
+| `vehicles.parquet` | 48,671 | 150 | `c18b38d2e6400b07e4d23b550fcb9895` |
+| `trims.parquet` | 26,569 | 8 | `7d2d806b51e953c8e8523f758cf160a3` |
 
 The owner's handoff describes a CRAN package without data, GitHub data
 releases, and a Quarto website built with altdoc. It predates the two-file
