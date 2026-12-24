@@ -110,8 +110,10 @@ enrich <- function(vehicles) {
         !is.na(carsheet_variant_msrp_usd) ~ "carsheet_variant"
       ),
       # The two 2021 Taycan Plus listings omit the reviewed large-pack prices.
+      # The 2022 Lucid Grand Touring listing carries the Touring price.
       use_listing = !is.na(epa_listing_min_usd) &
         !(id == 43685 & epa_listing_min_usd == 103800 & epa_listing_max_usd == 103800) &
+        !(id == 44495 & epa_listing_min_usd == 95000 & epa_listing_max_usd == 95000) &
         !(id == 43803 & epa_listing_min_usd == 82700 & epa_listing_max_usd == 82700),
       msrp_source = case_when(
         !is.na(manufacturer_min_usd) ~ "manufacturer",

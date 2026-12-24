@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche, Rolls-Royce and BYD are complete. Lucid is next.** Step 1 still needs live EPA access.
+**Step 5 is complete. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche, Rolls-Royce, BYD and Lucid are complete. Step 6 is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -164,7 +164,7 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 - [x] Resolve [Porsche variants](README.md#porsche-variants) and separate Taycan battery options and body styles.
 - [x] Review [Rolls-Royce Spectre variants](README.md#rolls-royce-variants) by badge and wheel size.
 - [x] Review [BYD e6 fleet pricing and battery changes](README.md#byd-variants) by model year.
-- [ ] Review Lucid's seven price gaps.
+- [x] Resolve [Lucid variants](README.md#lucid-variants) by trim and wheel size.
 
 | Make | Missing at baseline | After steps 1–4 | After BYD review |
 | --- | ---: | ---: | ---: |
@@ -248,6 +248,12 @@ The BYD review added a 2012 e6 fleet listing and a 2018 battery label.
 Six BYD prices remain open. Plug-in coverage rose to 1,352 of 1,511 (89.5%),
 leaving 139 BEVs and 20 PHEVs without prices.
 
+The Lucid review filled seven gaps with listed prices, five from DriveClean
+and two from InsideEVs. Three CarSheet matches and one EPA listing gave
+the wrong trim or wheel price, so 44495, 46305, 46308 and 46311 moved to
+listed prices only. All ranges stayed unchanged. Plug-in coverage rose to
+1,359 of 1,511 (89.9%), leaving 132 BEVs and 20 PHEVs without prices.
+
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions
 stay separate even when ranges agree. If only a common starting price is
@@ -264,8 +270,8 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 208 plug-ins with both a listed price and selected MSRP bounds.
-In 52 cases the listed price falls outside those bounds. Volvo's XC60 T8
+**Check** the 217 plug-ins with both a listed price and selected MSRP bounds.
+In 57 cases the listed price falls outside those bounds. Volvo's XC60 T8
 Core price on 48679 now agrees with AFDC. The Tesla review
 added one such case on ID 38569 ($78,200 EPA and $87,500 CarSheet).
 Also check the two starting prices on 39831 and the CarSheet and EPA
@@ -282,6 +288,7 @@ The Porsche review added three cases on 42590, 48733 and 49122. Check
 battery options, delivery and price dates. Also compare the 19-inch
 Taycan 4S Plus listings on 48413 and the [Macan 4 prices](README.md#porsche-variants)
 on 48727.
+The Lucid review added 46304, 46307, 46310, 48371 and 48374.
 Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and

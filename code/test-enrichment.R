@@ -364,6 +364,34 @@ test_that("BYD fleet pricing and battery evidence stay with their model years", 
   expect_equal(byd$battery_pack, c(rep(NA, 5), "270 Ah", NA))
 })
 
+test_that("Lucid prices follow the trim and wheels in the EPA label", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  lucid <- filter(out, make == "Lucid")
+  one <- function(key) filter(lucid, id == key)
+  expect_equal(nrow(lucid), 39)
+  expect_true(all(!is.na(lucid$msrp_min_usd) | !is.na(lucid$listed_msrp_usd)))
+  # The Dream Editions cost the same on either wheel. Only the matching range has bounds.
+  dream <- filter(lucid, id %in% 44491:44494) |> arrange(id)
+  expect_equal(dream$listed_msrp_usd, rep(169000, 4))
+  expect_equal(dream$msrp_usd, c(NA, 169000, 169000, NA))
+  # EPA and the shared Touring rating misprice these configurations.
+  expect_equal(one(44495)$epa_listing_min_usd, 95000)
+  expect_true(is.na(one(44495)$msrp_min_usd))
+  expect_equal(one(44495)$listed_msrp_usd, 139000)
+  expect_true(is.na(one(46308)$msrp_min_usd))
+  expect_equal(one(46308)$listed_msrp_usd, 94900)
+  expect_equal(one(46310)$msrp_usd, 95000)
+  wheels <- filter(lucid, id %in% c(46305, 46311)) |> arrange(id)
+  expect_true(all(is.na(wheels$msrp_min_usd)))
+  expect_equal(wheels$listed_msrp_usd, c(140000, 109400))
+  expect_equal(one(46306)$msrp_usd, 179000)
+  filled <- filter(lucid, id %in% c(47837, 47841, 48372, 49110, 49112)) |> arrange(id)
+  expect_equal(filled$listed_msrp_usd, c(109900, 81400, 110900, 94900, 96650))
+  # EV Compare's price includes the $1,500 destination charge.
+  expect_equal(one(48371)$msrp_usd - one(48371)$listed_msrp_usd, 1500)
+  expect_true(all(is.na(filter(lucid, baseModel == "Gravity")$wheel_size_in)))
+})
+
 test_that("manual observations reject unsupported units, scope and conflicting updates", {
   observations <- read_manual_values() |> filter(epa_id %in% c(33383, 39880))
   original <- observations |>

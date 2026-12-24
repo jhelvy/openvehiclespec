@@ -293,6 +293,28 @@ spectre_specs <- function(epa) {
     )
 }
 
+lucid_trim <- function(model) {
+  label <- model |>
+    str_remove("^Air ") |>
+    str_remove(" (?:AWD|RWD)(?: (?:w/|with ?)\\d+ ?inch wheels)?$")
+  case_when(
+    label == "Dream P" ~ "Dream Edition Performance",
+    label == "Dream R" ~ "Dream Edition Range",
+    label == "GT P" ~ "Grand Touring Performance",
+    label %in% c("G Touring", "G Touring XR") ~ "Grand Touring",
+    label %in% c("Pure", "Touring", "Sapphire") ~ label
+  )
+}
+
+lucid_specs <- function(epa) {
+  epa |>
+    filter(make == "Lucid", powertrain == "bev", baseModel == "Air") |>
+    transmute(
+      id, wheel_size_in = as.integer(str_match(model, "(\\d+) ?inch wheels$")[, 2]),
+      performance_variant = str_detect(lucid_trim(model), "Performance$|^Sapphire$")
+    )
+}
+
 porsche_trim_matches <- function(label, trim, body_style) {
   badge <- label |>
     str_remove("^(Taycan|Panamera|Cayenne|Macan) ?") |>
@@ -345,7 +367,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
       motor_count,
       tesla = make == "Tesla" & powertrain == "bev" & baseModel %in% tesla_models &
         year >= 2013,
+      lucid = make == "Lucid" & powertrain == "bev" & baseModel == "Air",
       variant = case_when(
+        lucid ~ lucid_trim(model),
         porsche ~ model,
         eq ~ mercedes_eq_trim(model),
         benz_suv ~ if_else(model == "GLC350e 4matic", "GLC 350e 4MATIC", "GLE 550e 4MATIC"),
@@ -462,7 +486,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
     bind_rows(reviewed) |>
     filter(
       !r1 | (name == base_name & drivetrain == "AWD" & trim == variant),
-      !(tesla | bmw) | (name == base_name & trim == variant),
+      !(tesla | bmw | lucid) | (name == base_name & trim == variant),
       !porsche | (name == base_name & porsche_trim_matches(variant, trim, body_style)),
       is.na(body) | body == str_to_lower(body_style),
       !bmw | base_name == "i3" | wheel_size_in %in% 18:22
@@ -477,6 +501,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
       bmw_listed = bmw & base_name != "i3" &
         !(year <= 2024 & wheel_size_in == bmw_wheel(base_name, trim) &
             coalesce(range_match, FALSE)),
+      # The 21-inch wheels cost extra on these 2023 trims, even at equal range.
+      lucid_listed = lucid & !(coalesce(range_match & mpge_match, FALSE) &
+        !(year == 2023 & wheel_size_in %in% 21L & trim %in% c("Touring", "Grand Touring"))),
       wheel_only = tesla & !is.na(wheel_size_in) &
         !(coalesce(range_match, FALSE) &
             ((base_name == "models" & wheel_size_in == 19) |
@@ -489,7 +516,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
     filter(
       msrp > 0,
       (r1 & (year == 2025 | wheel_size_in != 21)) |
-        bmw_listed | taycan_plus |
+        bmw_listed | lucid_listed | taycan_plus |
         (wheel_only & trim %in% c("Performance", "Plaid")) |
         (tesla & str_ends(trim, "D") & is.na(electric_range_mi) & mpge_match)
     ) |>
@@ -499,7 +526,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
 
   candidates <- pairs |>
     filter(
-      !wheel_only,
+      !wheel_only, !lucid_listed,
       !porsche | (!taycan_plus & range_match & comb08 == combined_fuel_economy_mpg),
       !eq | (name == base_name & range_match &
         str_remove(trim, " (Exclusive|Pinnacle)$") == variant),
@@ -606,7 +633,7 @@ harmonize <- function(epa, cars, evs, crosswalk) {
     )
   specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base),
                      ferrari_specs(base), volvo_specs(base), mercedes_specs(base), porsche_specs(base),
-                     spectre_specs(base))
+                     spectre_specs(base), lucid_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>

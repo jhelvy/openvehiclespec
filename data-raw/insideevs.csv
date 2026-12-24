@@ -106,3 +106,36 @@ id,year,make,model,insideevs_label,insideevs_base_msrp_usd,insideevs_url
 46024,2023,Porsche,Taycan Perf Battery Plus,2023 Porsche Taycan (93 kWh) 19-inch,96680,https://insideevs.com/news/667154/2023-porsche-taycan-price-epa-range/
 48413,2025,Porsche,Taycan 4S Perf Battery Plus 19 inch Wheels,2025 Porsche Taycan 4S 19-in,124070,https://insideevs.com/news/713724/2025-porsche-taycan-pricing-specs-overview/
 48414,2025,Porsche,Taycan Perf Battery Plus,2025 Porsche Taycan 19-in,105180,https://insideevs.com/news/713724/2025-porsche-taycan-pricing-specs-overview/
+44491,2022,Lucid,Air Dream P AWD w/19 inch wheels,"2022 Lucid Air Dream Edition Performance (19"")",169000,https://insideevs.com/news/533606/lucid-air-epa-range-efficiency/
+44492,2022,Lucid,Air Dream P AWD w/21 inch wheels,"2022 Lucid Air Dream Edition Performance (21"")",169000,https://insideevs.com/news/533606/lucid-air-epa-range-efficiency/
+44493,2022,Lucid,Air Dream R AWD w/19 inch wheels,"2022 Lucid Air Dream Edition Range (19"")",169000,https://insideevs.com/news/533606/lucid-air-epa-range-efficiency/
+44494,2022,Lucid,Air Dream R AWD w/21 inch wheels,"2022 Lucid Air Dream Edition Range (21"")",169000,https://insideevs.com/news/533606/lucid-air-epa-range-efficiency/
+44495,2022,Lucid,Air G Touring AWD w/19 inch wheels,"2022 Lucid Air Grand Touring (19"")",139000,https://insideevs.com/news/533606/lucid-air-epa-range-efficiency/
+44496,2022,Lucid,Air G Touring AWD w/21 inch wheels,"2022 Lucid Air Grand Touring (21"")",139000,https://insideevs.com/news/533606/lucid-air-epa-range-efficiency/
+46303,2023,Lucid,Air G Touring XR AWD with 19 inch wheels,2023 Lucid Air Grand Touring AWD 19-inch,138000,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46304,2023,Lucid,Air G Touring XR AWD with 20 inch wheels,2023 Lucid Air Grand Touring AWD 20-inch,138000,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46305,2023,Lucid,Air G Touring XR AWD with 21 inch wheels,2023 Lucid Air Grand Touring AWD 21-inch,140000,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46306,2023,Lucid,Air GT P AWD with 21 inch wheels,2023 Lucid Air Grand Touring Performance 21-inch,179000,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46307,2023,Lucid,Air Pure AWD with 19 inch wheels,2023 Lucid Air Pure AWD 19-inch,92900,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46308,2023,Lucid,Air Pure AWD with 20 inch wheels,2023 Lucid Air Pure AWD 20-inch,94900,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46309,2023,Lucid,Air Touring AWD with 19 inch wheels,2023 Lucid Air Touring AWD 19-inch,107400,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46310,2023,Lucid,Air Touring AWD with 20 inch wheels,2023 Lucid Air Touring AWD 20-inch,107400,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+46311,2023,Lucid,Air Touring AWD with 21 inch wheels,2023 Lucid Air Touring AWD 21-inch,109400,https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/
+47454,2024,Lucid,Air Pure RWD with 19 inch wheels,2024 Lucid Air Pure RWD 19-in,69900,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47455,2024,Lucid,Air Pure RWD with 20 inch wheels,2024 Lucid Air Pure RWD 20-in,71650,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47456,2024,Lucid,Air Sapphire AWD,2024 Lucid Air Sapphire 20-in (F) 21-in (R),249000,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47836,2024,Lucid,Air G Touring XR AWD with19 inch wheels,2024 Lucid Air Grand Touring AWD 19-in,109900,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47837,2024,Lucid,Air G Touring XR AWD with 20 inch wheels,2024 Lucid Air Grand Touring AWD 20-in,109900,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47838,2024,Lucid,Air G Touring XR AWD with 21 inch wheels,2024 Lucid Air Grand Touring AWD 21-in,111650,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47839,2024,Lucid,Air Touring AWD with 19 inch wheels,2024 Lucid Air Touring AWD 19-in,77900,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47840,2024,Lucid,Air Touring AWD with 20 inch wheels,2024 Lucid Air Touring AWD 20-in,79650,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+47841,2024,Lucid,Air Touring AWD with 21inch wheels,2024 Lucid Air Touring AWD 21-in,81400,https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/
+48371,2025,Lucid,Air G Touring XR AWD with 19 inch wheels,2025 Lucid Air Grand Touring AWD 19-in,110900,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48372,2025,Lucid,Air G Touring XR AWD with 20 inch wheels,2025 Lucid Air Grand Touring AWD 20-in,110900,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48373,2025,Lucid,Air G Touring XR AWD with 21 inch wheels,2025 Lucid Air Grand Touring AWD 21-in,112650,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48374,2025,Lucid,Air Pure RWD with 19 inch wheels,2025 Lucid Air Pure RWD 19-in,69900,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48375,2025,Lucid,Air Pure RWD with 20 inch wheels,2025 Lucid Air Pure RWD 20-in,71650,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48376,2025,Lucid,Air Sapphire AWD,2025 Lucid Air Sapphire 20-in (F) 21-in (R),249000,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48377,2025,Lucid,Air Touring AWD with 19 inch wheels,2025 Lucid Air Touring AWD 19-in,78900,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48378,2025,Lucid,Air Touring AWD with 20 inch wheels,2025 Lucid Air Touring AWD 20-in,80650,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/
+48379,2025,Lucid,Air Touring AWD with 21 inch wheels,2025 Lucid Air Touring AWD 21-in,82400,https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/

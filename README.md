@@ -40,9 +40,9 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 707 | 261 | 968 | 139 |
+| Battery electric | 1,107 | 703 | 272 | 975 | 132 |
 | Plug-in hybrid | 404 | 366 | 18 | 384 | 20 |
-| Combined | 1,511 | 1,073 | 279 | 1,352 | 159 |
+| Combined | 1,511 | 1,069 | 290 | 1,359 | 152 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -51,13 +51,13 @@ The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants), ten for
 [BMW](#bmw-variants), 12 for [Ferrari](#ferrari-variants), eight for
 [Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants),
-nine for [Porsche](#porsche-variants), six for [Rolls-Royce](#rolls-royce-variants)
-and one for [BYD](#byd-variants).
+nine for [Porsche](#porsche-variants), six for [Rolls-Royce](#rolls-royce-variants),
+one for [BYD](#byd-variants) and seven for [Lucid](#lucid-variants).
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 89.5% coverage across plug-ins.
+price. Counting any price gives 89.9% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -69,13 +69,13 @@ Every PHEV has at least a price or an electric-only range.
 | Field or match | EPA records |
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,700 |
-| CarSheet candidates under the base model and rating rule | 7,215 |
+| CarSheet candidates under the base model and rating rule | 7,212 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | CarSheet candidates under the reviewed BEV rule | 9 |
-| At least one price or price interval excluding listed prices | 22,327 |
-| Any price including listed prices | 22,606 |
-| One price | 9,782 |
+| At least one price or price interval excluding listed prices | 22,323 |
+| Any price including listed prices | 22,613 |
+| One price | 9,778 |
 | Different low and high prices | 12,545 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
@@ -102,8 +102,8 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 288 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
-| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants), eight [Mercedes-Benz](#mercedes-benz-variants) and eight [Porsche](#porsche-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 297 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants), eight [Mercedes-Benz](#mercedes-benz-variants), eight [Porsche](#porsche-variants) and 33 [Lucid](#lucid-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, one Porsche and six [Rolls-Royce](#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
@@ -137,12 +137,12 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche, Rolls-Royce and BYD. Tesla pack numbers are badges. Rivian, Volvo and Rolls-Royce supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche, Rolls-Royce, BYD and Lucid. Tesla pack numbers are badges. Rivian, Volvo and Rolls-Royce supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
 | `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. The 2012 BYD fleet price uses `nyc_tlc` when these are missing. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim or specification URL. |
 | `cargurus_label`, `cargurus_base_msrp_usd`, `cargurus_url` | CarGurus trim and drive label, base MSRP and model-year URL. |
-| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian, Tesla, BMW or Porsche variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
+| `carsheet_variant_id`, `carsheet_variant_trim`, `carsheet_variant_msrp_usd` | CarSheet ID, original trim and common starting price when only the underlying Rivian, Tesla, BMW, Porsche or Lucid variant matches. These links do not count toward `carsheet_n` or supply configuration bounds, range or specifications. |
 | `driveclean_msrp_usd`, `driveclean_url` | DriveClean price and page. |
 | `afdc_page`, `afdc_base_msrp_usd`, `afdc_battery_kwh`, `afdc_electric_mi`, `afdc_total_mi` | Guide page, starting price, reported capacity and guide distances. Battery capacity may differ from usable energy. The guide's electric distance is for cross-checking and can include blended use. |
 | `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
@@ -188,6 +188,7 @@ estimate the number of distinct retail trims.
    The [Mercedes-Benz rule](#mercedes-benz-variants) checks EQ bodies and badges and specific 4MATIC drive labels.
    The [Porsche rule](#porsche-variants) checks badges, bodies, battery options and combined ratings.
    The [Rolls-Royce rule](#rolls-royce-variants) excludes generic Spectre matches.
+   The [Lucid rule](#lucid-variants) checks the full trim, ratings and wheel size.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -213,7 +214,7 @@ estimate the number of distinct retail trims.
    unavailable. Prefer manufacturer bounds, then
    complete EV Compare bounds because of the direct ID link, then CarSheet
    and finally EPA individual listings. Exclude the two [2021 Taycan Plus](#porsche-variants)
-   listing prices from bounds. Never average across trims.
+   listing prices and the [2022 Air Grand Touring](#lucid-variants) listing price from bounds. Never average across trims.
 7. **Keep range definitions separate.** Use positive EPA `range` for BEVs
    and positive integer `rangeA` for PHEVs whose second fuel is electricity.
    For PHEVs this is charge-depleting distance. Gasoline may also be used
@@ -776,6 +777,47 @@ for 39880. Equal range alone cannot establish the pack for other years.
 The [NYC report, section 3.4d](https://www.nyc.gov/assets/tlc/downloads/pdf/electric_taxi_task_force_report_20131231.pdf#page=34)
 describes fleet sales and charging during shifts. Keep EPA single-charge
 range for every year.
+
+### Lucid variants
+
+The December 24, 2026 review found prices for all 39 Lucids. It filled
+seven gaps with listed prices and withdrew MSRP bounds from four IDs that
+had another trim's or wheel's price. Those four now have a listed price only.
+No ranges changed.
+
+For the Air, translate EPA's `Dream P`, `Dream R`, `GT P` and `G Touring`
+to the full trim name. Require the same trim, exact range and all three
+MPGe ratings before using a CarSheet MSRP. Otherwise keep the trim's
+starting price in `carsheet_variant_msrp_usd` only. Set `performance_variant`
+to true for the Dream Edition Performance, Grand Touring Performance and
+Sapphire. The Gravity's staggered wheels have no single diameter.
+
+| EPA ID | Evidence and decision |
+| --- | --- |
+| 44491, 44494 | [InsideEVs](https://insideevs.com/news/533606/lucid-air-epa-range-efficiency/) lists $169,000 for either 2022 Dream Edition on 19 or 21 inches. Keep it as a listed price for all four IDs. |
+| 44495 | EPA lists $95,000 for the 2022 Grand Touring on 19 inches. That is CarSheet's price for the 2022 Touring. InsideEVs lists the Grand Touring at $139,000. Keep EPA's price in the source fields only. |
+| 46308 | The 2023 Pure on 20 inches shares its ratings with the Touring and previously received the Touring's $95,000. Use the [InsideEVs price of $94,900](https://insideevs.com/news/667325/2023-lucid-air-epa-range-efficiency-price/) as a listed price. |
+| 46305, 46311 | On the 2023 Grand Touring and Touring, 20 and 21 inches share ratings but InsideEVs lists 21 inches for $2,000 more. Keep CarSheet's bounds on 20 inches and list $140,000 and $109,400 for 21. |
+| 47837, 47841, 48372, 49110, 49112 | DriveClean supplies the exact EPA ID and wheels. InsideEVs agrees on the three Airs for [2024](https://insideevs.com/news/720922/2024-lucid-air-epa-range-energy-consumption/) and [2025](https://insideevs.com/news/729195/2025-lucid-air-range-pricing-overview/). |
+
+The 2023 prices changed during the year. The May 2023 InsideEVs table and
+DriveClean list $107,400 for the Touring and $138,000 for the Grand Touring.
+CarSheet's $95,000 and $125,000 are lower. [InsideEVs reported the August
+cut](https://insideevs.com/news/680476/lucid-air-lineup-sees-big-price-cuts-pure-awd-now-starts-83900-usd/)
+of the Pure from $92,900 to CarSheet's $82,400. Keep both observations.
+
+Exclude DriveClean's 2023 figures for [46306](https://driveclean.ca.gov/taxonomy/term/42436),
+[46307](https://driveclean.ca.gov/taxonomy/term/42437) and
+[46308](https://driveclean.ca.gov/taxonomy/term/42438). They repeat the
+Grand Touring price on the Performance and the rear-drive Pure price on
+the AWD Pure. Also exclude its [46305](https://driveclean.ca.gov/taxonomy/term/42435)
+and [46311](https://driveclean.ca.gov/taxonomy/term/42441) prices, which
+omit the 21-inch wheels.
+
+For 2025, EV Compare's $112,400 on 48371 is $1,500 above both DriveClean
+and InsideEVs, matching Lucid's destination fee. Its $70,900 on 48374 is
+$1,000 above both for an unknown reason. EV Compare still supplies the
+selected MSRP under the usual source order.
 
 ### Conflicting prices
 

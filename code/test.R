@@ -393,6 +393,25 @@ test_that("a generic Spectre cannot identify the badge or wheel size at equal ra
 
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
+test_that("Lucid trims need the full badge, and optional wheels keep only a starting price", {
+  configs <- epa[rep(5, 5), ] |>
+    mutate(id = c(1:4, 6L), year = 2023L, make = "Lucid", baseModel = "Air",
+           drive = "All-Wheel Drive",
+           model = c("Air Touring AWD with 20 inch wheels", "Air Touring AWD with 21 inch wheels",
+                     "Air Pure AWD with 20 inch wheels", "Air GT P AWD with 21 inch wheels",
+                     "Air Special AWD with 20 inch wheels"))
+  trims <- cars[rep(5, 3), ] |>
+    mutate(carsheet_id = letters[1:3], year = 2023L, make = "Lucid", model = "Air",
+           body_style = "Sedan", drivetrain = "AWD",
+           trim = c("Touring", "Pure", "Grand Touring Performance"),
+           electric_range_mi = c(250, 260, 250))
+  result <- harmonize(bind_rows(configs, epa[5, ]), trims, evs, none) |> filter(make == "Lucid")
+  expect_equal(result$carsheet_ids, c("a", NA, NA, "c", NA))
+  expect_equal(result$carsheet_variant_id, c(NA, "a", "b", NA, NA))
+  expect_equal(result$wheel_size_in, c(20L, 21L, 20L, 21L, 20L))
+  expect_equal(result$performance_variant, c(FALSE, FALSE, FALSE, TRUE, NA))
+})
+
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {
   durango <- out |> filter(id %in% 47425:47427) |> arrange(id)
   expect_equal(durango$carsheet_n, c(3, 3, 3))
