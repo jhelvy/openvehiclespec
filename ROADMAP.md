@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari and Volvo are complete. Mercedes-Benz is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo and Mercedes-Benz are complete. Porsche is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -160,9 +160,10 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 - [x] Resolve [BMW variants](README.md#bmw-variants) and review US availability.
 - [x] Resolve [Ferrari variants](README.md#ferrari-variants) and separate the SF90 XX prices by body.
 - [x] Resolve [Volvo variants](README.md#volvo-variants) and check US launch years and standard wheels.
-- [ ] Review Mercedes-Benz, then prioritize the remaining makes by outstanding gaps.
+- [x] Resolve [Mercedes-Benz variants](README.md#mercedes-benz-variants) and separate EQ bodies and badges.
+- [ ] Review Porsche, then prioritize the remaining makes by outstanding gaps.
 
-| Make | Missing at baseline | After steps 1–4 | After Volvo review |
+| Make | Missing at baseline | After steps 1–4 | After Mercedes-Benz review |
 | --- | ---: | ---: | ---: |
 | Tesla | 39 | 30 | 9 |
 | Ford | 27 | 20 | 11 |
@@ -170,7 +171,7 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 | BMW | 42 | 15 | 9 |
 | Ferrari | 12 | 12 | 0 |
 | Volvo | 19 | 11 | 4 |
-| Mercedes-Benz | 26 | 9 | 9 |
+| Mercedes-Benz | 26 | 9 | 0 |
 | Porsche | 28 | 9 | 9 |
 | MINI | 9 | 5 | 5 |
 | Audi | 16 | 3 | 3 |
@@ -218,7 +219,15 @@ for the EX30 on 20-inch wheels. Manufacturer prices expanded the
 19-inch EX30 and XC60 T8 intervals. Both EC40s and both single-motor
 EX30s remain unpriced for 2025. All ranges stayed unchanged. Plug-in
 price coverage rose to 1,327 of 1,511 (87.8%), leaving 161 BEVs and 23
-PHEVs. Mercedes-Benz and Porsche each have nine gaps.
+PHEVs.
+
+The Mercedes-Benz review filled all nine gaps and added MSRP bounds
+for six configurations that previously had only a listed price. Three
+EQS sedan intervals narrowed to single prices. Three 2023 EQS SUVs now
+have intervals covering Premium, Exclusive and Pinnacle. All 77 Mercedes-Benz
+plug-ins have bounds. No selected ranges changed. Plug-in price coverage
+rose to 1,336 of 1,511 (88.4%), leaving 155 BEVs and 20 PHEVs.
+Porsche has nine gaps.
 
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions
@@ -236,8 +245,8 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 | `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
 | `manually_reviewed` | Whether a recorded review covers the match. |
 
-**Check** the 187 plug-ins with both a listed price and selected MSRP bounds.
-In 48 cases the listed price falls outside those bounds. Volvo's XC60 T8
+**Check** the 200 plug-ins with both a listed price and selected MSRP bounds.
+In 49 cases the listed price falls outside those bounds. Volvo's XC60 T8
 Core price on 48679 now agrees with AFDC. The Tesla review
 added one such case on ID 38569 ($78,200 EPA and $87,500 CarSheet).
 Also check the two starting prices on 39831 and the CarSheet and EPA
@@ -247,7 +256,10 @@ price revision on 46327 and delivery fees on 47823, 47826 and 47827.
 The BMW review added two cases. Compare the 22-inch iX M60 (45327)
 with EPA's price and the i4 eDrive40 (46921) with DriveClean's price.
 Compare the Ferrari listed prices on 45179, 45398, 47493, 47494 and
-48660 separately because those IDs have no MSRP bounds. Review trim coverage,
+48660 separately because those IDs have no MSRP bounds. Check the
+Mercedes-Benz S 560e on 42209 and the EQS SUV on 47851, along with
+the seven [2025 price differences](README.md#mercedes-benz-variants).
+Review trim coverage,
 price dates, destination fees and options before calling a difference a conflict.
 Treat missing evidence separately from agreement. Retain source values and
 document why one was selected.

@@ -401,6 +401,7 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 45993,2023,"BMW","i7 xDrive60 Sedan (19 inch wheels)",119300,119300,
 45995,2023,"BMW","i7 xDrive60 Sedan (21 inch wheels)",119300,119300,
 46008,2023,"Kia","Niro Electric",39550,44550,
+46009,2023,"Mercedes-Benz","EQS 450 4matic",104400,147550,
 46021,2023,"Porsche","Taycan 4S Performance Battery",106500,106500,
 46025,2023,"Porsche","Taycan Performance Battery",86700,86700,
 46213,2023,"Tesla","Model Y Performance AWD",52490,52490,
@@ -474,6 +475,8 @@ id,year,make,model,epa_listing_min_usd,epa_listing_max_usd,epa_listing_electric_
 47280,2023,"Mitsubishi","Outlander PHEV",39845,49995,38
 47440,2024,"Audi","Q8 Sportback e-tron quattro",77800,88200,
 47446,2024,"Chevrolet","Silverado EV",94500,94500,
+47462,2024,"Mercedes-Benz","EQS 450 4matic",107400,107400,
+47464,2024,"Mercedes-Benz","EQS 580 4matic",127350,127350,
 47465,2024,"Mercedes-Benz","EQS 680 4matic Maybach (SUV)",179900,179900,
 47489,2024,"Bentley","Flying Spur Hybrid",221200,306300,21
 47490,2024,"BMW","330e Sedan",45600,45600,22

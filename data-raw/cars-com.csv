@@ -22,3 +22,6 @@ id,year,make,model,cars_com_label,cars_com_base_msrp_usd,cars_com_url
 48660,2025,Ferrari,SF90 Spider,SF90 Spider Convertible,590000,https://www.cars.com/research/ferrari-sf90_spider-2025/specs/
 48768,2025,Tesla,Model X Plaid (20in wheels),Plaid AWD,99990,https://www.cars.com/research/tesla-model_x-2025/trims/
 48769,2025,Tesla,Model X Plaid (22in wheels),Plaid AWD,99990,https://www.cars.com/research/tesla-model_x-2025/trims/
+39881,2018,Mercedes-Benz,GLC350e 4matic,GLC 350e 4MATIC SUV,49990,https://www.cars.com/research/mercedes_benz-glc_350e-2018/specs/
+42209,2019,Mercedes-Benz,S560e,S 560e Sedan,106400,https://www.cars.com/research/mercedes_benz-s_class-2019/specs/408530/
+42756,2020,Mercedes-Benz,GLC350e 4matic,GLC 350e 4MATIC SUV,51900,https://www.cars.com/research/mercedes_benz-glc_350e-2020/specs/

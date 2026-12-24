@@ -40,21 +40,22 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 689 | 257 | 946 | 161 |
-| Plug-in hybrid | 404 | 363 | 18 | 381 | 23 |
-| Combined | 1,511 | 1,052 | 275 | 1,327 | 184 |
+| Battery electric | 1,107 | 701 | 251 | 952 | 155 |
+| Plug-in hybrid | 404 | 366 | 18 | 384 | 20 |
+| Combined | 1,511 | 1,067 | 269 | 1,336 | 175 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
 The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants), ten for
-[BMW](#bmw-variants), 12 for [Ferrari](#ferrari-variants) and eight for
-[Volvo](#volvo-variants). We also withdrew four disputed BMW prices and
+[BMW](#bmw-variants), 12 for [Ferrari](#ferrari-variants), eight for
+[Volvo](#volvo-variants) and nine for [Mercedes-Benz](#mercedes-benz-variants).
+We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 87.8% coverage across plug-ins.
+price. Counting any price gives 88.4% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -66,13 +67,13 @@ Every PHEV has at least a price or an electric-only range.
 | Field or match | EPA records |
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,700 |
-| CarSheet candidates under the base model and rating rule | 7,196 |
+| CarSheet candidates under the base model and rating rule | 7,211 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| CarSheet candidates under the reviewed BEV rule | 7 |
-| At least one price or price interval excluding listed prices | 22,306 |
-| Any price including listed prices | 22,581 |
-| One price | 9,719 |
+| CarSheet candidates under the reviewed BEV rule | 9 |
+| At least one price or price interval excluding listed prices | 22,321 |
+| Any price including listed prices | 22,590 |
+| One price | 9,734 |
 | Different low and high prices | 12,587 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
@@ -100,12 +101,12 @@ reviewed and which pages were available.
 | Input | Coverage and use |
 | --- | --- |
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 288 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
-| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants) and 37 [BMW](#bmw-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
-| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla and 11 Ferrari IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants) and eight [Mercedes-Benz](#mercedes-benz-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari and three Mercedes-Benz IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
-| [Manufacturer pricing](data-raw/manufacturer.csv) | 67 trim prices for 34 IDs from Ford, Honda, Kia, Mazda, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 602 EPA IDs with 544 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW and Volvo reviews and [collection instructions](#collect-individual-epa-listings). |
+| [Manufacturer pricing](data-raw/manufacturer.csv) | 97 trim prices for 58 IDs from Ford, Honda, Kia, Mazda, Mercedes-Benz, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 605 EPA IDs with 547 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo and Mercedes-Benz reviews and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -133,7 +134,7 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari and Volvo. Tesla pack numbers are badges. Rivian and Volvo supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo and Mercedes-Benz. Tesla pack numbers are badges. Rivian and Volvo supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
 | `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim or specification URL. |
@@ -181,6 +182,7 @@ estimate the number of distinct retail trims.
    The [BMW rule](#bmw-variants) checks body labels, drive, trim and wheel size.
    The [Ferrari rule](#ferrari-variants) checks body style and excludes generic SF90 matches.
    The [Volvo rule](#volvo-variants) checks Recharge trims and ratings and excludes generic EX30 and EX90 matches.
+   The [Mercedes-Benz rule](#mercedes-benz-variants) checks EQ bodies and badges and specific 4MATIC drive labels.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -279,7 +281,8 @@ Plug-in, Prius Prime, Accord Plug-In Hybrid, Clarity and Sonata Plug-in
 Hybrid. All 61 lack a CarSheet powertrain label. Their combined ratings
 agree with EPA gasoline MPG in 55 cases and electric MPGe in six.
 The [Volvo review](#volvo-variants) adds 17 BEV links across seven IDs to
-resolve differences in model names.
+resolve differences in model names. The [Mercedes-Benz review](#mercedes-benz-variants)
+adds two B250e links with matching MPGe ratings.
 
 Four exclusions keep the 2016 ELR Base off the Sport record and separate
 the 2024 Prius Prime SE from the XSE and XSE Premium. For example, the SE
@@ -606,6 +609,53 @@ priced the Single Motor Core at $34,950 plus $1,295 destination.
 Retain EV Compare's $34,950 on 48450 in the source fields only.
 Exclude [DriveClean's $36,245 on both 48449 and 48450](https://driveclean.ca.gov/taxonomy/term/44313).
 Keep the grouped 19/20-inch label on 48450 in `model`.
+
+### Mercedes-Benz variants
+
+The December 24, 2026 review filled six BEV and three PHEV gaps. All
+77 Mercedes-Benz plug-ins now have an MSRP or interval.
+
+**Early plug-ins.** Two [crosswalk entries](data-raw/crosswalk.csv) link
+the 2016 and 2017 B250e to CarSheet's B-Class Electric Drive, trim B 250e.
+CarSheet omits range, so require the same FWD configuration and all three
+MPGe ratings (85/82/84). The [2017 US guide](https://media.mbusa.com/news/2017-b-class-electric-drive-quick-reference-guide)
+confirms $39,900. For the [2018–2020 GLC 350e](https://media.mbusa.com/news/2019-mercedes-benz-glc-350e-4matic-plug-in-hybrid-suv)
+and [2018 GLE 550e](https://media.mbusa.com/news/2018-mercedes-benz-gle550e-4matic-suv-specifications),
+accept CarSheet AWD for EPA 4WD only when matching the corresponding
+4MATIC SUV trim, electric distance and combined gasoline MPG. Preserve
+EPA's drive fields. For the 2019 S 560e (42209), use the
+[US guide's $109,750](https://media.mbusa.com/news/2019-s-class-sedan-quick-reference-guide)
+and retain [Cars.com's $106,400](https://www.cars.com/research/mercedes_benz-s_class-2019/specs/408530/)
+as a listed price. The reason for the difference is unknown.
+
+**EQ sedans and SUVs.** Match EQB as an SUV. For EQE and EQS use EPA's
+`(SUV)` suffix to choose the SUV model and check CarSheet body style.
+Keep Maybach separate. Require exact range and the named variant, allowing
+Exclusive and Pinnacle equipment levels. Read Plus as `+` on numbered
+models. CarSheet omits 4MATIC on EQB and 4MATIC Plus on AMG. Check drive
+separately. Set `performance_variant` for recognized EQ badges according
+to whether EPA names AMG.
+
+| EQS 4MATIC sedan | Evidence and decision |
+| --- | --- |
+| 2023 · 46009 | Both 450 and 580 have [340 miles](https://insideevs.com/news/701124/2024-mercedes-eqs-epa-range/). Select the 450 at $107,400 and retain EPA's $104,400–$147,550 interval separately. |
+| 2024 · [47462](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47462) and [47464](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47464) | Both have 345 miles. EPA reports 95 and 96 MPGe for the 450 and 580 respectively. CarSheet reverses those ratings. Match by badge, body, drive and range. EPA confirms the respective prices of $107,400 and $127,350. |
+
+Use all three equipment levels in the [2023 EQS SUV price table](https://media.mbusa.com/news/mercedes-benz-usa-announces-pricing-and-packaging-structures-for-all-new-eqs-suv).
+For 2024 retain InsideEVs' wheel labels and base prices for the
+[EQE SUV](https://insideevs.com/news/723459/2024-mercedes-eqe-suv-epa-range/)
+and [EQS SUV](https://insideevs.com/news/723446/2024-mercedes-eqs-suv-epa-range/).
+The 321-mile Maybach (47852) gets the InsideEVs listing. Only the
+280-mile Maybach (47465) matches CarSheet. Neither EPA label identifies
+a wheel diameter. On 47851, CarSheet, EPA and InsideEVs agree on
+$127,350 while DriveClean lists $125,950.
+
+**2025 prices.** Use the 19 EQB, EQE and EQS entries on pages 11–12 of
+the [US pricing guide](https://media.mbusa.com/storage/media/api/1/releases/9ce9755cd9dcbb00611364b99f0a737a-2025-mercedes-benz-model-line-quick-reference-guide-rev-41525.pdf#page=11).
+On 48384, 48385, 48390 and 48392, EV Compare exceeds MSRP by exactly
+the $1,150 delivery fee. Keep the original observations. The guide also
+prices the AMG EQE SUV (48393) $300 below EPA and the EQB 300 and 350
+(49117 and 49118) $200 below EPA and EV Compare respectively.
 
 ### Conflicting prices
 

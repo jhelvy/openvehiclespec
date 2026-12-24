@@ -326,6 +326,39 @@ test_that("generic EX90 trims cannot select a motor or wheel configuration", {
   expect_equal(result$performance_variant, c(FALSE, TRUE))
 })
 
+test_that("equal ranges cannot mix Mercedes EQ bodies, badges or AMG trims", {
+  configs <- epa[rep(5, 4), ] |>
+    mutate(id = 1:4, make = "Mercedes-Benz", baseModel = "EQS", drive = "All-Wheel Drive",
+           model = c("EQS 450 4matic", "EQS 580 4matic (SUV)", "AMG EQS 4matic Plus",
+                     "EQS 450 4matic Special"))
+  trims <- cars[rep(5, 7), ] |>
+    mutate(carsheet_id = letters[1:7], make = "Mercedes-Benz", drivetrain = "AWD",
+           model = c("EQS", "EQS", "EQS SUV", "EQS SUV", "EQS", "EQS", "EQS"),
+           body_style = c("Sedan", "Sedan", "SUV", "Sedan", "Sedan", "Sedan", "Sedan"),
+           trim = c("EQS 450 4MATIC", "EQS 580 4MATIC", "EQS 580 4MATIC", "EQS 580 4MATIC",
+                    "AMG EQS", "AMG EQS Pinnacle", "EQS 450 4MATIC Special"))
+  result <- harmonize(bind_rows(configs, epa[5, ]), trims, evs, none) |>
+    filter(make == "Mercedes-Benz")
+  expect_equal(result$carsheet_ids, c("a", "c", "e|f", NA))
+  expect_equal(result$performance_variant, c(FALSE, FALSE, TRUE, NA))
+})
+
+test_that("the Mercedes 4MATIC drive exception requires a reviewed SUV, trim and rating", {
+  configs <- epa[rep(3, 3), ] |>
+    mutate(id = 1:3, year = c(2020L, 2020L, 2021L), make = "Mercedes-Benz",
+           model = c("GLC350e 4matic", "GLC300e 4matic", "GLC350e 4matic"),
+           baseModel = "GLC-Class", drive = "4-Wheel Drive", rangeA = "32")
+  trims <- cars[rep(4, 4), ] |>
+    mutate(carsheet_id = letters[1:4], year = c(2020L, 2020L, 2020L, 2021L),
+           make = "Mercedes-Benz", model = "GLC-Class", drivetrain = "AWD",
+           trim = c("GLC 350e 4MATIC", "GLC 300e 4MATIC", "GLC 350e 4MATIC", "GLC 350e 4MATIC"),
+           combined_fuel_economy_mpg = c(35, 35, 34, 35))
+  result <- harmonize(bind_rows(configs, epa[5, ]), trims, evs, none) |>
+    filter(make == "Mercedes-Benz")
+  expect_equal(result$carsheet_ids, c("a", NA, NA))
+  expect_equal(result$drivetrain, rep("4WD", 3))
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

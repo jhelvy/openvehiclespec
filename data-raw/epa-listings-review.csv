@@ -886,3 +886,6 @@ bmw,46943,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46943,2026-12-23
 bmw,46944,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46944,2026-12-23,No MSRP. Use the InsideEVs wheel price only as a listed price.
 volvo,48450,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=48450,2026-12-24,No MSRP. Volvo introduced the US Single Motor for model year 2026.
 volvo,48775,https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=48775,2026-12-24,No MSRP. The 253-mile rating agrees with the standard 19-inch wheels.
+mercedes-benz,46009,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=46009,2026-12-24,The EPA interval spans multiple EQS versions. CarSheet identifies the 450 4MATIC sedan at 103 MPGe.
+mercedes-benz,47462,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47462,2026-12-24,EPA confirms the 450 sedan price and 95 MPGe. CarSheet reports 96 MPGe for this trim.
+mercedes-benz,47464,https://www.fueleconomy.gov/m/m.do?action=vehicles&id=47464,2026-12-24,EPA confirms the 580 sedan price and 96 MPGe. CarSheet reports 95 MPGe for this trim.

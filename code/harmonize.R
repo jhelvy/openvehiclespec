@@ -250,6 +250,26 @@ volvo_specs <- function(epa) {
     )
 }
 
+mercedes_eq_trim <- function(model) {
+  label <- str_remove(model, " \\(SUV\\)$")
+  case_when(
+    label %in% c("AMG EQE 4matic Plus", "AMG EQS 4matic Plus") ~
+      str_remove(label, " 4matic Plus$"),
+    label %in% c("EQB 250 Plus", "EQE 350 Plus", "EQS 450 Plus") ~
+      str_replace(label, " Plus$", "+"),
+    label %in% c("EQB 300 4matic", "EQB 350 4matic") ~ str_remove(label, " 4matic$"),
+    label %in% c("EQE 350 4matic", "EQE 500 4matic", "EQS 450 4matic", "EQS 580 4matic") ~
+      str_to_upper(label),
+    model == "EQS 680 4matic Maybach (SUV)" ~ "EQS 680"
+  )
+}
+
+mercedes_specs <- function(epa) {
+  epa |>
+    filter(make == "Mercedes-Benz", powertrain == "bev", baseModel %in% c("EQB", "EQE", "EQS")) |>
+    transmute(id, performance_variant = str_starts(mercedes_eq_trim(model), "AMG "))
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
@@ -265,15 +285,23 @@ match_carsheet <- function(epa, cars, crosswalk) {
         baseModel %in% c("i3", "i4", "i5", "i7", "iX"),
       recharge = make == "Volvo" & powertrain == "bev" & year %in% 2021:2024 &
         baseModel %in% c("C40", "XC40"),
+      eq = make == "Mercedes-Benz" & powertrain == "bev" & baseModel %in% c("EQB", "EQE", "EQS"),
+      b250e = make == "Mercedes-Benz" & powertrain == "bev" & model == "B250e",
+      benz_suv = make == "Mercedes-Benz" & powertrain == "phev" &
+        ((model == "GLC350e 4matic" & year %in% 2018:2020) |
+           (model == "GLE550e 4matic" & year == 2018)),
       motor_count,
       tesla = make == "Tesla" & powertrain == "bev" & baseModel %in% tesla_models &
         year >= 2013,
       variant = case_when(
+        eq ~ mercedes_eq_trim(model),
+        benz_suv ~ if_else(model == "GLC350e 4matic", "GLC 350e 4MATIC", "GLE 550e 4MATIC"),
         bmw ~ bmw_trim(model),
         tesla ~ tesla_trim(model),
         r1 ~ rivian_trim(year, motor_count, battery_pack, performance_variant)
       ),
       drivetrain = case_when(
+        benz_suv & drivetrain == "4WD" ~ "AWD",
         r1 & drivetrain == "4WD" ~ "AWD",
         lightning & year <= 2024 & drivetrain == "AWD" ~ "4WD",
         bmw & year == 2024 & drivetrain == "4WD" &
@@ -285,6 +313,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
       brand = name_key(make),
       name = name_key(str_remove(model, " (AWD|FWD|RWD|4WD|2WD)$")),
       body = case_when(
+        eq & (baseModel == "EQB" | str_ends(model, fixed("(SUV)"))) ~ "suv",
+        eq ~ "sedan",
+        benz_suv ~ "suv",
         bmw & baseModel == "i4" ~ "sedan",
         make == "BMW" & baseModel == "i8" & model == "I8 Roadster" ~ "convertible",
         make == "Ferrari" & powertrain == "phev" &
@@ -296,7 +327,12 @@ match_carsheet <- function(epa, cars, crosswalk) {
       doors = str_match(str_to_lower(model), "\\b([2-5])[- ]?dr\\b")[, 2],
       gearbox = str_extract(str_to_lower(trany), "^(automatic|manual)"),
       cyl = if_else(powertrain %in% c("bev", "fcev"), 0, cylinders),
-      base_name = name_key(baseModel), city08, highway08, comb08, epa_electric_mi,
+      base_name = case_when(
+        eq & variant == "EQS 680" ~ "maybacheqssuv",
+        eq & body == "suv" & baseModel != "EQB" ~ name_key(str_c(baseModel, " SUV")),
+        .default = name_key(baseModel)
+      ),
+      city08, highway08, comb08, epa_electric_mi,
       epa_listing_electric_mi, displ, tCharger, sCharger
     )
 
@@ -401,6 +437,10 @@ match_carsheet <- function(epa, cars, crosswalk) {
   candidates <- pairs |>
     filter(
       !wheel_only,
+      !eq | (name == base_name & range_match &
+        str_remove(trim, " (Exclusive|Pinnacle)$") == variant),
+      !b250e | (trim == "B 250e" & mpge_match),
+      !benz_suv | (trim == variant & range_match & comb08 == combined_fuel_economy_mpg),
       !bmw | (range_match & !bmw_listed),
       !recharge | (range_match & mpge_match & case_when(
         year == 2021 ~ trim == "Pure Electric P8",
@@ -501,7 +541,7 @@ harmonize <- function(epa, cars, evs, crosswalk) {
       )
     )
   specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base),
-                     ferrari_specs(base), volvo_specs(base))
+                     ferrari_specs(base), volvo_specs(base), mercedes_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>
