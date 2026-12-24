@@ -19,36 +19,32 @@ Values added to EPA records that did not change. New fields: none. Dropped field
 
 | Field | Gained | Lost | Changed |
 | --- | ---: | ---: | ---: |
-| msrp_usd | 633 | 22 | 31 |
-| msrp_min_usd | 1,021 | 29 | 103 |
-| msrp_max_usd | 1,021 | 29 | 166 |
-| msrp_source | 1,021 | 29 | 15 |
-| carsheet_n | 0 | 0 | 1,201 |
-| carsheet_match | 1,038 | 28 | 0 |
-| carsheet_ids | 1,038 | 28 | 194 |
-| carsheet_trim | 624 | 28 | 9 |
-| carsheet_msrp_min_usd | 1,038 | 28 | 100 |
-| carsheet_msrp_max_usd | 1,038 | 28 | 162 |
-| carsheet_horsepower | 1,004 | 28 | 36 |
-| carsheet_curb_weight_lbs | 803 | 25 | 50 |
-| carsheet_electric_mi | 26 | 0 | 0 |
-| carsheet_range_mi | 1,090 | 30 | 43 |
-| evcompare_msrp_min_usd | 0 | 1 | 0 |
-| evcompare_msrp_max_usd | 0 | 1 | 0 |
-| driveclean_msrp_usd | 7 | 2 | 0 |
-| driveclean_url | 7 | 2 | 0 |
-| insideevs_label | 10 | 0 | 0 |
-| insideevs_base_msrp_usd | 10 | 0 | 0 |
-| insideevs_url | 10 | 0 | 0 |
-| listed_msrp_usd | 24 | 1 | 1 |
-| listed_msrp_source | 24 | 1 | 1 |
-| match_method | 1,037 | 28 | 19 |
-| match_quality | 1,037 | 28 | 125 |
-| msrp_type | 1,037 | 28 | 74 |
-| msrp_n_sources | 1,037 | 28 | 18 |
-| msrp_conflict | 17 | 1 | 19 |
-| range_conflict | 17 | 0 | 0 |
-| manually_reviewed | 1,037 | 28 | 27 |
+| msrp_usd | 325 | 0 | 3 |
+| msrp_min_usd | 628 | 0 | 3 |
+| msrp_max_usd | 628 | 0 | 3 |
+| msrp_source | 628 | 0 | 11 |
+| carsheet_n | 0 | 0 | 639 |
+| carsheet_match | 639 | 0 | 0 |
+| carsheet_ids | 639 | 0 | 0 |
+| carsheet_trim | 331 | 0 | 0 |
+| carsheet_msrp_min_usd | 639 | 0 | 0 |
+| carsheet_msrp_max_usd | 639 | 0 | 0 |
+| carsheet_horsepower | 611 | 0 | 0 |
+| carsheet_curb_weight_lbs | 450 | 0 | 0 |
+| carsheet_electric_mi | 16 | 0 | 0 |
+| carsheet_range_mi | 611 | 0 | 0 |
+| insideevs_label | 9 | 0 | 0 |
+| insideevs_base_msrp_usd | 9 | 0 | 0 |
+| insideevs_url | 9 | 0 | 0 |
+| listed_msrp_usd | 17 | 0 | 0 |
+| listed_msrp_source | 17 | 0 | 0 |
+| match_method | 641 | 0 | 13 |
+| match_quality | 641 | 0 | 0 |
+| msrp_type | 641 | 0 | 7 |
+| msrp_n_sources | 641 | 0 | 11 |
+| msrp_conflict | 9 | 0 | 18 |
+| range_conflict | 8 | 0 | 0 |
+| manually_reviewed | 641 | 0 | 21 |
 
 ### Values on revised EPA records
 
@@ -58,340 +54,17 @@ None.
 
 | ID | Vehicle | Field | Before | After |
 | --- | --- | --- | --- | --- |
-| 6408 | 1990 Honda Civic CRX | msrp_max_usd | 9145 | 6635 |
-| 6409 | 1990 Honda Civic CRX | msrp_min_usd | 9145 | 11130 |
-| 7472 | 1991 Honda Civic CRX | msrp_min_usd | 9145 | 9410 |
-| 7473 | 1991 Honda Civic CRX | msrp_min_usd | 9145 | 11130 |
-| 14018 | 1998 BMW M3 Convertible | msrp_max_usd | 42200 | 45900 |
-| 14018 | 1998 BMW M3 Convertible | msrp_min_usd | 42200 | 45900 |
-| 14819 | 1999 BMW M3 Convertible | msrp_max_usd | 41800 | 45900 |
-| 14819 | 1999 BMW M3 Convertible | msrp_min_usd | 41800 | 45900 |
-| 15841 | 2000 Toyota Camry Solara | msrp_max_usd | 30488 | 25838 |
-| 16498 | 2001 BMW M3 | msrp_max_usd | 53400 | 45400 |
-| 16696 | 2001 Toyota Camry Solara | msrp_max_usd | 25095 | 19765 |
-| 16698 | 2001 Toyota Camry Solara | msrp_max_usd | 30515 | 25165 |
-| 17012 | 2001 Ford Explorer Sport Trac 4WD | msrp_max_usd | 34245 | missing |
-| 17012 | 2001 Ford Explorer Sport Trac 4WD | msrp_min_usd | 27090 | missing |
-| 17127 | 2001 Ford Explorer Sport 2WD | msrp_max_usd | 32280 | missing |
-| 17127 | 2001 Ford Explorer Sport 2WD | msrp_min_usd | 25210 | missing |
-| 17220 | 2001 Ford Explorer Sport 4WD | msrp_max_usd | 34245 | missing |
-| 17220 | 2001 Ford Explorer Sport 4WD | msrp_min_usd | 27090 | missing |
-| 17229 | 2001 GMC Yukon XL 1500 4WD | msrp_max_usd | 46150 | 47650 |
-| 17229 | 2001 GMC Yukon XL 1500 4WD | msrp_min_usd | 46150 | 47650 |
-| 17625 | 2002 Toyota Camry Solara | msrp_max_usd | 25495 | 20165 |
-| 17627 | 2002 Toyota Camry Solara | msrp_max_usd | 30525 | 24675 |
-| 18194 | 2002 Isuzu Rodeo Sport 4WD | msrp_max_usd | 23695 | missing |
-| 18194 | 2002 Isuzu Rodeo Sport 4WD | msrp_min_usd | 23695 | missing |
-| 18401 | 2003 BMW M3 | msrp_max_usd | 54500 | 46500 |
-| 18454 | 2003 Volkswagen New Beetle | msrp_max_usd | 21850 | 17815 |
-| 18601 | 2003 Toyota Camry Solara | msrp_max_usd | 24495 | 20165 |
-| 18603 | 2003 Toyota Camry Solara | msrp_max_usd | 30525 | 24675 |
-| 19050 | 2003 GMC Yukon XL 1500 2WD | msrp_max_usd | 34910 | missing |
-| 19050 | 2003 GMC Yukon XL 1500 2WD | msrp_min_usd | 34910 | missing |
-| 19133 | 2003 Chevrolet Suburban 1500 4WD | msrp_max_usd | 41550 | missing |
-| 19133 | 2003 Chevrolet Suburban 1500 4WD | msrp_min_usd | 41550 | missing |
-| 19134 | 2003 Chevrolet Suburban 1500 AWD | msrp_max_usd | 41550 | missing |
-| 19134 | 2003 Chevrolet Suburban 1500 AWD | msrp_min_usd | 41550 | missing |
-| 19168 | 2003 GMC Yukon XL 1500 4WD | msrp_max_usd | 49310 | 50960 |
-| 19168 | 2003 GMC Yukon XL 1500 4WD | msrp_min_usd | 49310 | 50960 |
-| 19169 | 2003 GMC Yukon XL 1500 AWD | msrp_max_usd | 49310 | 50960 |
-| 19169 | 2003 GMC Yukon XL 1500 AWD | msrp_min_usd | 49310 | 50960 |
-| 19170 | 2003 GMC Yukon XL 1500 AWD | msrp_max_usd | 49310 | 50960 |
-| 19170 | 2003 GMC Yukon XL 1500 AWD | msrp_min_usd | 49310 | 50960 |
-| 19308 | 2003 Volkswagen New Beetle | msrp_min_usd | 20450 | 23540 |
-| 19465 | 2004 BMW M3 | msrp_max_usd | 55600 | 47100 |
-| 19516 | 2004 Volkswagen New Beetle | msrp_max_usd | 25995 | 21355 |
-| 19521 | 2004 Volkswagen New Beetle | msrp_max_usd | 25995 | 19395 |
-| 20178 | 2004 GMC Yukon XL 1500 2WD | msrp_max_usd | 35460 | missing |
-| 20178 | 2004 GMC Yukon XL 1500 2WD | msrp_min_usd | 35460 | missing |
-| 20294 | 2004 GMC Yukon XL 1500 AWD | msrp_max_usd | 49860 | 51510 |
-| 20294 | 2004 GMC Yukon XL 1500 AWD | msrp_min_usd | 49860 | 51510 |
-| 20414 | 2004 Ford Explorer Sport Trac 2WD FFV | msrp_max_usd | 34530 | 28150 |
-| 20414 | 2004 Ford Explorer Sport Trac 2WD FFV | msrp_min_usd | 26600 | 23710 |
-| 20415 | 2004 Ford Explorer Sport Trac 4WD FFV | msrp_max_usd | 36755 | 30980 |
-| 20415 | 2004 Ford Explorer Sport Trac 4WD FFV | msrp_min_usd | 29065 | 26480 |
-| 20603 | 2005 BMW M3 | msrp_max_usd | 55800 | 47300 |
-| 20656 | 2005 Volkswagen New Beetle | msrp_max_usd | 25790 | 22365 |
-| 20794 | 2005 Toyota Camry Solara | msrp_max_usd | 29750 | 26195 |
-| 21297 | 2005 GMC Envoy XUV 2WD | msrp_max_usd | 36880 | missing |
-| 21297 | 2005 GMC Envoy XUV 2WD | msrp_min_usd | 36880 | missing |
-| 21399 | 2005 GMC Envoy XUV 4WD | msrp_max_usd | 38955 | missing |
-| 21399 | 2005 GMC Envoy XUV 4WD | msrp_min_usd | 38955 | missing |
-| 21404 | 2005 GMC Yukon XL 1500 AWD | msrp_max_usd | 50285 | 51935 |
-| 21404 | 2005 GMC Yukon XL 1500 AWD | msrp_min_usd | 50285 | 51935 |
-| 21675 | 2006 BMW M3 Convertible | msrp_max_usd | 51300 | 56600 |
-| 21675 | 2006 BMW M3 Convertible | msrp_min_usd | 51300 | 56600 |
-| 21723 | 2006 BMW M3 | msrp_max_usd | 56600 | 48900 |
-| 21781 | 2006 Volkswagen New Beetle | msrp_max_usd | 22120 | 17180 |
-| 21782 | 2006 Volkswagen New Beetle | msrp_max_usd | 23195 | 18255 |
-| 21879 | 2006 Toyota Camry Solara | msrp_max_usd | 30210 | 26405 |
-| 22479 | 2006 Chevrolet Suburban 1500 4WD | msrp_max_usd | 42740 | missing |
-| 22479 | 2006 Chevrolet Suburban 1500 4WD | msrp_min_usd | 42740 | missing |
-| 22507 | 2006 GMC Yukon XL 1500 AWD | msrp_max_usd | 50185 | 51835 |
-| 22507 | 2006 GMC Yukon XL 1500 AWD | msrp_min_usd | 50185 | 51835 |
-| 22935 | 2007 GMC Yukon XL 1500 2WD | msrp_max_usd | 34675 | 38590 |
-| 22935 | 2007 GMC Yukon XL 1500 2WD | msrp_min_usd | 34675 | 37805 |
-| 23050 | 2007 GMC Yukon XL 1500 4WD | msrp_max_usd | 39260 | 41380 |
-| 23050 | 2007 GMC Yukon XL 1500 4WD | msrp_min_usd | 38475 | 40605 |
-| 23158 | 2007 Volkswagen New Beetle | msrp_max_usd | 22240 | 17180 |
-| 23159 | 2007 Volkswagen New Beetle | msrp_max_usd | 25990 | 18255 |
-| 23215 | 2007 Toyota Camry Solara | msrp_max_usd | 30460 | 26905 |
-| 23583 | 2007 Lexus LS 460 | msrp_max_usd | 71000 | 61000 |
-| 23707 | 2007 Chevrolet Suburban 1500 2WD | msrp_max_usd | 38945 | missing |
-| 23707 | 2007 Chevrolet Suburban 1500 2WD | msrp_min_usd | 38185 | missing |
-| 23780 | 2007 Chevrolet Suburban 1500 4WD | msrp_max_usd | 41745 | missing |
-| 23780 | 2007 Chevrolet Suburban 1500 4WD | msrp_min_usd | 40985 | missing |
-| 23790 | 2007 GMC Yukon XL 1500 4WD | msrp_max_usd | 47780 | missing |
-| 23790 | 2007 GMC Yukon XL 1500 4WD | msrp_min_usd | 47780 | missing |
-| 24271 | 2008 Volkswagen New Beetle | msrp_max_usd | 25740 | 20990 |
-| 24318 | 2008 Toyota Camry Solara | msrp_max_usd | 30710 | 27155 |
-| 24570 | 2008 Chevrolet Suburban 1500 2WD | msrp_max_usd | 40415 | missing |
-| 24570 | 2008 Chevrolet Suburban 1500 2WD | msrp_min_usd | 39495 | missing |
-| 24603 | 2008 GMC Yukon XL 1500 2WD | msrp_max_usd | 37340 | 39760 |
-| 24603 | 2008 GMC Yukon XL 1500 2WD | msrp_min_usd | 37340 | 38915 |
-| 24604 | 2008 GMC Yukon XL 1500 2WD | msrp_max_usd | 46485 | 49090 |
-| 24604 | 2008 GMC Yukon XL 1500 2WD | msrp_min_usd | 46485 | 49090 |
-| 24637 | 2008 Chevrolet Suburban 1500 4WD | msrp_max_usd | 43260 | missing |
-| 24637 | 2008 Chevrolet Suburban 1500 4WD | msrp_min_usd | 42335 | missing |
-| 24653 | 2008 GMC Yukon XL 1500 4WD | msrp_max_usd | 49480 | 52175 |
-| 24653 | 2008 GMC Yukon XL 1500 4WD | msrp_min_usd | 49480 | 52175 |
-| 24715 | 2008 GMC Yukon XL 1500 4WD | msrp_max_usd | 40195 | 42595 |
-| 24715 | 2008 GMC Yukon XL 1500 4WD | msrp_min_usd | 39205 | 41755 |
-| 25128 | 2008 GMC Yukon XL 1500 2WD | msrp_max_usd | 46485 | 49090 |
-| 25128 | 2008 GMC Yukon XL 1500 2WD | msrp_min_usd | 46485 | 49090 |
-| 25163 | 2008 BMW M3 | msrp_max_usd | 64950 | 56500 |
-| 25234 | 2009 Volkswagen New Beetle | msrp_max_usd | 26990 | 19390 |
-| 25605 | 2009 Chevrolet Suburban 1500 2WD | msrp_max_usd | 45495 | 50615 |
-| 25605 | 2009 Chevrolet Suburban 1500 2WD | msrp_min_usd | 41980 | 40370 |
-| 25626 | 2009 GMC Yukon XL 1500 2WD | msrp_max_usd | 43930 | 46100 |
-| 25626 | 2009 GMC Yukon XL 1500 2WD | msrp_min_usd | 39970 | 41225 |
-| 25627 | 2009 GMC Yukon XL 1500 2WD | msrp_max_usd | 37705 | 46100 |
-| 25627 | 2009 GMC Yukon XL 1500 2WD | msrp_min_usd | 37705 | 41225 |
-| 25746 | 2009 GMC Yukon XL 1500 2WD | msrp_max_usd | 50135 | 52850 |
-| 25746 | 2009 GMC Yukon XL 1500 2WD | msrp_min_usd | 50135 | 52850 |
-| 25906 | 2009 BMW M3 | msrp_max_usd | 66500 | 57850 |
-| 29289 | 2010 Volkswagen New Beetle | msrp_max_usd | 27390 | 20390 |
-| 29427 | 2010 Chevrolet Express 1500 2WD Cargo | msrp_max_usd | 25775 | missing |
-| 29427 | 2010 Chevrolet Express 1500 2WD Cargo | msrp_min_usd | 25775 | missing |
-| 29709 | 2010 BMW M3 | msrp_max_usd | 67050 | 58400 |
-| 29792 | 2010 GMC Yukon XL 1500 2WD | msrp_max_usd | 43810 | 46030 |
-| 29792 | 2010 GMC Yukon XL 1500 2WD | msrp_min_usd | 38020 | 41490 |
-| 29793 | 2010 GMC Yukon XL 1500 2WD | msrp_max_usd | 53000 | 55665 |
-| 29793 | 2010 GMC Yukon XL 1500 2WD | msrp_min_usd | 53000 | 55665 |
-| 30096 | 2011 BMW Alpina B7 LWB xDrive | msrp_max_usd | 89400 | 128900 |
-| 30096 | 2011 BMW Alpina B7 LWB xDrive | msrp_min_usd | 85500 | 125000 |
-| 30097 | 2011 BMW Alpina B7 SWB xDrive | msrp_max_usd | 89400 | 128900 |
-| 30097 | 2011 BMW Alpina B7 SWB xDrive | msrp_min_usd | 85500 | 125000 |
-| 30183 | 2011 GMC Yukon XL 1500 2WD | msrp_max_usd | 44460 | 46680 |
-| 30183 | 2011 GMC Yukon XL 1500 2WD | msrp_min_usd | 38945 | 42415 |
-| 30207 | 2011 GMC Yukon XL 1500 4WD | msrp_max_usd | 47315 | 49415 |
-| 30207 | 2011 GMC Yukon XL 1500 4WD | msrp_min_usd | 43005 | 45255 |
-| 30476 | 2011 Chevrolet Express 2500 2WD Conversion Cargo | msrp_max_usd | 30310 | missing |
-| 30476 | 2011 Chevrolet Express 2500 2WD Conversion Cargo | msrp_min_usd | 29425 | missing |
-| 30477 | 2011 Chevrolet Express 2500 2WD Cargo | msrp_max_usd | 30310 | missing |
-| 30477 | 2011 Chevrolet Express 2500 2WD Cargo | msrp_min_usd | 29425 | missing |
-| 30518 | 2011 GMC Yukon XL 1500 2WD | msrp_max_usd | 53650 | 56315 |
-| 30518 | 2011 GMC Yukon XL 1500 2WD | msrp_min_usd | 53650 | 56315 |
-| 30680 | 2011 BMW Alpina B7 SWB | msrp_max_usd | 86400 | 125900 |
-| 30680 | 2011 BMW Alpina B7 SWB | msrp_min_usd | 82500 | 122000 |
-| 30681 | 2011 BMW Alpina B7 LWB | msrp_max_usd | 86400 | 125900 |
-| 30681 | 2011 BMW Alpina B7 LWB | msrp_min_usd | 82500 | 122000 |
-| 30923 | 2011 Aston Martin V8 Vantage | msrp_max_usd | 149700 | 147700 |
-| 31234 | 2012 BMW Alpina B7 LWB | msrp_max_usd | 88200 | 126500 |
-| 31234 | 2012 BMW Alpina B7 LWB | msrp_min_usd | 88200 | 122600 |
-| 31235 | 2012 BMW Alpina B7 LWB xDrive | msrp_max_usd | 91200 | 129500 |
-| 31235 | 2012 BMW Alpina B7 LWB xDrive | msrp_min_usd | 87300 | 125600 |
-| 31236 | 2012 BMW Alpina B7 SWB | msrp_max_usd | 88200 | 126500 |
-| 31236 | 2012 BMW Alpina B7 SWB | msrp_min_usd | 88200 | 122600 |
-| 31237 | 2012 BMW Alpina B7 SWB xDrive | msrp_max_usd | 91200 | 129500 |
-| 31237 | 2012 BMW Alpina B7 SWB xDrive | msrp_min_usd | 87300 | 125600 |
-| 31488 | 2012 GMC Yukon XL 1500 2WD | msrp_max_usd | 45570 | 47790 |
-| 31488 | 2012 GMC Yukon XL 1500 2WD | msrp_min_usd | 40085 | 43555 |
-| 31489 | 2012 GMC Yukon XL 1500 2WD | msrp_max_usd | 55010 | 57675 |
-| 31489 | 2012 GMC Yukon XL 1500 2WD | msrp_min_usd | 55010 | 57675 |
-| 31515 | 2012 GMC Yukon XL 1500 4WD | msrp_max_usd | 48425 | 50525 |
-| 31515 | 2012 GMC Yukon XL 1500 4WD | msrp_min_usd | 44095 | 46345 |
-| 31869 | 2012 Chevrolet Express 2500 2WD Conversion Cargo | msrp_max_usd | 30800 | missing |
-| 31869 | 2012 Chevrolet Express 2500 2WD Conversion Cargo | msrp_min_usd | 29915 | missing |
-| 31870 | 2012 Chevrolet Express 2500 2WD Cargo | msrp_max_usd | 30800 | missing |
-| 31870 | 2012 Chevrolet Express 2500 2WD Cargo | msrp_min_usd | 29915 | missing |
-| 32473 | 2013 GMC Yukon XL 1500 2WD | msrp_max_usd | 47245 | 49465 |
-| 32473 | 2013 GMC Yukon XL 1500 2WD | msrp_min_usd | 41760 | 45230 |
-| 32475 | 2013 GMC Yukon XL 1500 2WD | msrp_max_usd | 56685 | 59350 |
-| 32475 | 2013 GMC Yukon XL 1500 2WD | msrp_min_usd | 56685 | 59350 |
-| 32481 | 2013 GMC Yukon XL 1500 4WD | msrp_max_usd | 50100 | 52200 |
-| 32481 | 2013 GMC Yukon XL 1500 4WD | msrp_min_usd | 45770 | 48020 |
-| 32500 | 2013 Chevrolet Express 2500 2WD Conversion Cargo | msrp_max_usd | 31460 | missing |
-| 32500 | 2013 Chevrolet Express 2500 2WD Conversion Cargo | msrp_min_usd | 30575 | missing |
-| 33101 | 2013 BMW Alpina B7 SWB | msrp_max_usd | 90500 | 132000 |
-| 33101 | 2013 BMW Alpina B7 SWB | msrp_min_usd | 86800 | 128100 |
-| 33102 | 2013 BMW Alpina B7 LWB | msrp_max_usd | 90500 | 132000 |
-| 33102 | 2013 BMW Alpina B7 LWB | msrp_min_usd | 86800 | 128100 |
-| 33103 | 2013 BMW Alpina B7 SWB xDrive | msrp_max_usd | 93500 | 135000 |
-| 33103 | 2013 BMW Alpina B7 SWB xDrive | msrp_min_usd | 89800 | 131100 |
-| 33104 | 2013 BMW Alpina B7 LWB xDrive | msrp_max_usd | 93500 | 135000 |
-| 33104 | 2013 BMW Alpina B7 LWB xDrive | msrp_min_usd | 89800 | 131100 |
-| 33693 | 2014 Chevrolet Express 1500 2WD Conversion Cargo | msrp_max_usd | 31075 | missing |
-| 33693 | 2014 Chevrolet Express 1500 2WD Conversion Cargo | msrp_min_usd | 29215 | missing |
-| 33696 | 2014 Chevrolet Express 2500 2WD Conversion Cargo | msrp_max_usd | 33420 | missing |
-| 33696 | 2014 Chevrolet Express 2500 2WD Conversion Cargo | msrp_min_usd | 32535 | missing |
-| 33742 | 2014 GMC Yukon XL C10 2WD | msrp_max_usd | 48880 | 51100 |
-| 33742 | 2014 GMC Yukon XL C10 2WD | msrp_min_usd | 44455 | 47925 |
-| 33889 | 2014 GMC Yukon XL C10 2WD | msrp_max_usd | 58320 | 60985 |
-| 33889 | 2014 GMC Yukon XL C10 2WD | msrp_min_usd | 58320 | 60985 |
-| 33896 | 2014 GMC Yukon XL K10 4WD | msrp_max_usd | 51735 | 53835 |
-| 33896 | 2014 GMC Yukon XL K10 4WD | msrp_min_usd | 48465 | 50715 |
-| 34200 | 2014 BMW Alpina B7 SWB | msrp_max_usd | 91000 | 132200 |
-| 34200 | 2014 BMW Alpina B7 SWB | msrp_min_usd | 91000 | 128300 |
-| 34201 | 2014 BMW Alpina B7 LWB | msrp_max_usd | 91000 | 132200 |
-| 34201 | 2014 BMW Alpina B7 LWB | msrp_min_usd | 91000 | 128300 |
-| 34202 | 2014 BMW Alpina B7 SWB xDrive | msrp_max_usd | 94000 | 135200 |
-| 34202 | 2014 BMW Alpina B7 SWB xDrive | msrp_min_usd | 90300 | 131300 |
-| 34203 | 2014 BMW Alpina B7 LWB xDrive | msrp_max_usd | 94000 | 135200 |
-| 34203 | 2014 BMW Alpina B7 LWB xDrive | msrp_min_usd | 90300 | 131300 |
-| 34883 | 2015 BMW Alpina B6 Gran Coupe xDrive | msrp_max_usd | 90400 | missing |
-| 34883 | 2015 BMW Alpina B6 Gran Coupe xDrive | msrp_min_usd | 90400 | missing |
-| 35372 | 2015 Chevrolet Express 2500 2WD Conversion Cargo | msrp_max_usd | 33760 | missing |
-| 35372 | 2015 Chevrolet Express 2500 2WD Conversion Cargo | msrp_min_usd | 32875 | missing |
-| 35449 | 2015 BMW Alpina B7 SWB xDrive | msrp_max_usd | 94000 | 135200 |
-| 35449 | 2015 BMW Alpina B7 SWB xDrive | msrp_min_usd | 90300 | 131300 |
-| 35450 | 2015 BMW Alpina B7 LWB xDrive | msrp_max_usd | 94000 | 135200 |
-| 35450 | 2015 BMW Alpina B7 LWB xDrive | msrp_min_usd | 90300 | 131300 |
-| 35506 | 2015 BMW Alpina B7 SWB | msrp_max_usd | 91000 | 132200 |
-| 35506 | 2015 BMW Alpina B7 SWB | msrp_min_usd | 91000 | 128300 |
-| 35507 | 2015 BMW Alpina B7 LWB | msrp_max_usd | 91000 | 132200 |
-| 35507 | 2015 BMW Alpina B7 LWB | msrp_min_usd | 91000 | 128300 |
-| 36462 | 2016 Chevrolet Cruze Limited  Eco | msrp_max_usd | 19820 | 20195 |
-| 36462 | 2016 Chevrolet Cruze Limited  Eco | msrp_min_usd | 16620 | 20195 |
-| 37062 | 2016 Lexus NX 200t AWD | msrp_max_usd | 38465 | 36365 |
-| 37217 | 2017 Hyundai Santa Fe Sport FWD | msrp_max_usd | 36500 | 31700 |
-| 37219 | 2017 Hyundai Santa Fe Sport AWD | msrp_max_usd | 38250 | 33450 |
-| 37243 | 2017 Hyundai Santa Fe Sport FWD | msrp_max_usd | 36500 | 25350 |
-| 37244 | 2017 Hyundai Santa Fe Sport AWD | msrp_max_usd | 38250 | 27100 |
-| 37532 | 2017 Hyundai Sonata Hybrid | msrp_min_usd | 26000 | 30100 |
-| 38201 | 2017 Lexus GS 350 | msrp_max_usd | 54810 | 50695 |
-| 38204 | 2017 Lexus GS 200t | msrp_max_usd | 53980 | 46310 |
-| 38285 | 2017 Lexus NX 200t AWD | msrp_max_usd | 38785 | 36685 |
-| 38425 | 2017 Toyota Highlander Hybrid AWD | msrp_min_usd | 36270 | 41330 |
-| 38636 | 2018 BMW Alpina B7 xDrive | msrp_max_usd | 99400 | 138800 |
-| 38636 | 2018 BMW Alpina B7 xDrive | msrp_min_usd | 99400 | 138800 |
-| 38665 | 2018 Hyundai Santa Fe Sport FWD | msrp_max_usd | 35650 | 31350 |
-| 38666 | 2018 Hyundai Santa Fe Sport AWD | msrp_max_usd | 37200 | 32900 |
-| 38687 | 2018 Hyundai Santa Fe Sport FWD | msrp_max_usd | 35650 | 24950 |
-| 38692 | 2018 Hyundai Santa Fe Sport AWD | msrp_max_usd | 37200 | 26500 |
-| 39572 | 2018 Lexus GS 300 | msrp_max_usd | 51100 | 46510 |
-| 39574 | 2018 Lexus GS 350 | msrp_max_usd | 52260 | 50895 |
-| 39587 | 2018 Lexus NX 300 AWD | msrp_max_usd | 39775 | 37385 |
-| 39746 | 2018 Mercedes-Benz Maybach S650 | msrp_max_usd | 238900 | 198700 |
-| 39746 | 2018 Mercedes-Benz Maybach S650 | msrp_min_usd | 238900 | 198700 |
-| 39849 | 2018 Land Rover Range Rover Evoque | msrp_max_usd | 65600 | 62600 |
-| 39850 | 2018 Land Rover Discovery Sport | msrp_max_usd | 52895 | 46795 |
-| 39878 | 2018 Toyota Highlander Hybrid AWD | msrp_min_usd | 36870 | 41930 |
-| 39907 | 2018 Land Rover Range Rover Sport | msrp_max_usd | 113600 | 96650 |
-| 39908 | 2018 Land Rover Range Rover Sport SVR | msrp_max_usd | 177200 | 113600 |
-| 39908 | 2018 Land Rover Range Rover Sport SVR | msrp_min_usd | 177200 | 113600 |
-| 40030 | 2019 BMW Alpina B7 xDrive | msrp_max_usd | 99950 | 139350 |
-| 40030 | 2019 BMW Alpina B7 xDrive | msrp_min_usd | 99950 | 139350 |
-| 40089 | 2019 Toyota Avalon Hybrid | msrp_min_usd | 36650 | 39150 |
-| 40147 | 2019 Hyundai Santa Fe XL FWD | msrp_max_usd | 39650 | 30950 |
-| 40149 | 2019 Hyundai Santa Fe XL AWD | msrp_max_usd | 41400 | 32700 |
-| 40288 | 2019 Lexus NX 300 AWD | msrp_max_usd | 40125 | 37885 |
-| 40334 | 2019 Toyota Corolla Hatchback | msrp_max_usd | 24240 | 21240 |
-| 40679 | 2019 Land Rover Range Rover Sport | msrp_max_usd | 113900 | 96950 |
-| 40711 | 2019 Lexus ES 350 | msrp_max_usd | 44285 | 43400 |
-| 40759 | 2019 Land Rover Range Rover Sport SVR | msrp_max_usd | 177500 | 113900 |
-| 40759 | 2019 Land Rover Range Rover Sport SVR | msrp_min_usd | 177500 | 113900 |
-| 40766 | 2019 Toyota Highlander Hybrid AWD | msrp_min_usd | 37520 | 42580 |
-| 40875 | 2019 Lexus GS 350 | msrp_max_usd | 52610 | 51245 |
-| 40883 | 2019 Lexus GS 300 | msrp_max_usd | 51450 | 46860 |
-| 41049 | 2019 Hyundai Sonata Hybrid | msrp_min_usd | 25750 | 31300 |
-| 41098 | 2019 Mercedes-Benz Maybach S650 | msrp_max_usd | 241450 | 199900 |
-| 41098 | 2019 Mercedes-Benz Maybach S650 | msrp_min_usd | 241450 | 199900 |
-| 41640 | 2020 Land Rover Range Rover Sport | msrp_max_usd | 114500 | 97500 |
-| 41641 | 2020 Land Rover Range Rover Sport SVR | msrp_max_usd | 178500 | 114500 |
-| 41641 | 2020 Land Rover Range Rover Sport SVR | msrp_min_usd | 178500 | 114500 |
-| 41813 | 2020 Toyota Avalon Hybrid | msrp_min_usd | 37000 | 39500 |
-| 41911 | 2020 Lexus ES 350 | msrp_max_usd | 44635 | 43750 |
-| 42093 | 2020 Toyota Corolla Hatchback | msrp_max_usd | 24340 | 22290 |
-| 42128 | 2020 Lexus GS 350 | msrp_max_usd | 53410 | 51395 |
-| 42376 | 2020 Land Rover Range Rover Sport PHEV | msrp_max_usd | 130300 | 88990 |
-| 42376 | 2020 Land Rover Range Rover Sport PHEV | msrp_min_usd | 95950 | 79000 |
-| 42392 | 2020 Mercedes-Benz Maybach S650 | msrp_max_usd | 235600 | 202550 |
-| 42392 | 2020 Mercedes-Benz Maybach S650 | msrp_min_usd | 235600 | 202550 |
-| 42457 | 2020 Volkswagen Atlas Cross Sport 4motion | msrp_max_usd | 49195 | 49795 |
-| 42457 | 2020 Volkswagen Atlas Cross Sport 4motion | msrp_min_usd | 34745 | 39245 |
-| 42475 | 2020 Hyundai Sonata Hybrid | msrp_min_usd | 27750 | 29900 |
-| 42478 | 2020 Toyota Highlander Hybrid AWD | msrp_max_usd | 50200 | 42600 |
-| 42478 | 2020 Toyota Highlander Hybrid AWD | msrp_min_usd | 39800 | 42600 |
-| 42608 | 2021 Volkswagen Atlas Cross Sport 4motion | msrp_max_usd | 47225 | 46525 |
-| 42608 | 2021 Volkswagen Atlas Cross Sport 4motion | msrp_min_usd | 33445 | 32755 |
-| 42645 | 2021 Land Rover Range Rover Sport | msrp_max_usd | 130000 | 98500 |
-| 42646 | 2021 Land Rover Range Rover Sport SVR | msrp_max_usd | 183000 | 130000 |
-| 42646 | 2021 Land Rover Range Rover Sport SVR | msrp_min_usd | 179500 | 115500 |
-| 42746 | 2021 Toyota Corolla Hatchback | msrp_max_usd | 24515 | 22465 |
-| 42772 | 2021 Audi RS 5 | msrp_max_usd | 75400 | 75100 |
-| 42788 | 2021 Hyundai Sonata Hybrid | msrp_min_usd | 27750 | 29900 |
-| 42944 | 2021 Toyota Avalon Hybrid | msrp_min_usd | 37100 | 39600 |
-| 43141 | 2021 Toyota Highlander Hybrid AWD | msrp_max_usd | 50640 | 43135 |
-| 43216 | 2021 Porsche 718 Boxster | msrp_max_usd | 74000 | 71000 |
-| 43218 | 2021 Porsche 718 Cayman | msrp_max_usd | 71900 | 68900 |
-| 43322 | 2021 Land Rover Range Rover Sport PHEV | msrp_max_usd | 131000 | 90000 |
-| 43322 | 2021 Land Rover Range Rover Sport PHEV | msrp_min_usd | 97000 | 83000 |
-| 43652 | 2021 Hyundai Santa Fe Hybrid | msrp_min_usd | 33650 | 37600 |
-| 43809 | 2022 BMW Alpina B7 xDrive | msrp_max_usd | 103000 | 143200 |
-| 43809 | 2022 BMW Alpina B7 xDrive | msrp_min_usd | 103000 | 143200 |
-| 43903 | 2022 Land Rover Range Rover Sport | msrp_max_usd | 130000 | 98500 |
-| 43904 | 2022 Land Rover Range Rover Sport SVR | msrp_max_usd | 186700 | 130000 |
-| 43904 | 2022 Land Rover Range Rover Sport SVR | msrp_min_usd | 183100 | 115500 |
-| 43956 | 2022 Hyundai Sonata Hybrid | msrp_min_usd | 27350 | 30100 |
-| 43993 | 2022 Hyundai Santa Fe Hybrid | msrp_min_usd | 34300 | 38360 |
-| 44201 | 2022 Volkswagen Atlas Cross Sport 4motion | msrp_max_usd | 44105 | 45355 |
-| 44201 | 2022 Volkswagen Atlas Cross Sport 4motion | msrp_min_usd | 36235 | 35535 |
-| 44238 | 2022 Toyota Corolla Hatchback | msrp_max_usd | 25215 | 23165 |
-| 44381 | 2022 Toyota Avalon Hybrid | msrp_min_usd | 37850 | 41200 |
-| 44503 | 2022 Porsche 718 Boxster | msrp_max_usd | 74600 | 71700 |
-| 44505 | 2022 Porsche 718 Cayman | msrp_max_usd | 72500 | 69600 |
-| 44568 | 2022 Honda Accord Hybrid | msrp_max_usd | 37590 | 34040 |
-| 44685 | 2022 Toyota Highlander Hybrid AWD | msrp_max_usd | 51460 | 46180 |
-| 45313 | 2023 Hyundai Santa Fe Hybrid | msrp_min_usd | 36210 | 40070 |
-| 45531 | 2023 Hyundai Sonata Hybrid | msrp_min_usd | 28100 | 31450 |
-| 45701 | 2023 Volkswagen Atlas Cross Sport 4motion | msrp_max_usd | 52340 | 51625 |
-| 45701 | 2023 Volkswagen Atlas Cross Sport 4motion | msrp_min_usd | 42970 | 42280 |
-| 45702 | 2023 Volkswagen Atlas Cross Sport 4motion | msrp_max_usd | 44940 | 46180 |
-| 45702 | 2023 Volkswagen Atlas Cross Sport 4motion | msrp_min_usd | 37050 | 36360 |
-| 45899 | 2023 Toyota Corolla Hatchback | msrp_max_usd | 26580 | 23155 |
-| 46025 | 2023 Porsche Taycan Performance Battery | listed_msrp_usd | 97700 | 90900 |
-| 46087 | 2023 Porsche 718 Cayman | msrp_max_usd | 75400 | 63400 |
-| 46144 | 2023 Mitsubishi Outlander Sport 2WD | msrp_max_usd | 35895 | missing |
-| 46144 | 2023 Mitsubishi Outlander Sport 2WD | msrp_min_usd | 27895 | missing |
-| 46158 | 2023 Toyota Highlander Hybrid AWD | msrp_max_usd | 53025 | 47980 |
-| 46603 | 2024 Volkswagen Atlas Cross Sport 4motion | msrp_max_usd | 44000 | 51880 |
-| 46603 | 2024 Volkswagen Atlas Cross Sport 4motion | msrp_min_usd | 39895 | 38885 |
 | 46946 | 2024 Chevrolet Silverado EV | msrp_max_usd | 94500 | 77905 |
 | 46946 | 2024 Chevrolet Silverado EV | msrp_min_usd | 94500 | 77905 |
-| 46987 | 2023 Lexus RZ 450e AWD (20 inch Wheels) | msrp_max_usd | 59740 | 64000 |
-| 47019 | 2024 Porsche 718 Boxster | msrp_max_usd | 82400 | 76700 |
-| 47021 | 2024 Porsche 718 Cayman | msrp_max_usd | 80300 | 74600 |
-| 47138 | 2024 Mitsubishi Outlander Sport 2WD | msrp_max_usd | 37445 | missing |
-| 47138 | 2024 Mitsubishi Outlander Sport 2WD | msrp_min_usd | 28395 | missing |
-| 47345 | 2024 Toyota Corolla Hatchback | msrp_max_usd | 26805 | 24505 |
-| 47349 | 2024 Hyundai Elantra Hybrid | msrp_min_usd | 26250 | 29450 |
-| 47443 | 2024 Audi SQ8 Sportback e-tron (20 inch wheels) | msrp_max_usd | 95800 | 98600 |
-| 47443 | 2024 Audi SQ8 Sportback e-tron (20 inch wheels) | msrp_min_usd | 89800 | 92600 |
 | 47446 | 2024 Chevrolet Silverado EV | msrp_max_usd | 94500 | 72905 |
 | 47446 | 2024 Chevrolet Silverado EV | msrp_min_usd | 94500 | 72905 |
-| 47691 | 2024 Toyota Highlander Hybrid AWD | msrp_max_usd | 53375 | 46720 |
-| 47996 | 2025 Toyota Corolla Hatchback | msrp_max_usd | 26930 | 24630 |
-| 48342 | 2025 Chevrolet Blazer EV AWD | listed_msrp_usd | 44600 | missing |
-| 48409 | 2025 Polestar 3 Long Range Dual Motor (21 Inch Wheels) | msrp_max_usd | 67500 | missing |
-| 48409 | 2025 Polestar 3 Long Range Dual Motor (21 Inch Wheels) | msrp_min_usd | 67500 | missing |
 | 48671 | 2025 Lincoln Corsair AWD PHEV | msrp_max_usd | 54365 | 54265 |
 | 48671 | 2025 Lincoln Corsair AWD PHEV | msrp_min_usd | 54365 | 54265 |
 
 ### Trims
 
-- New trims: 1954
-- Trims no longer listed: 150
+- New trims: 1221
+- Trims no longer listed: 0
 - Changed MSRPs: 0
 
 ## New EPA IDs awaiting matches
