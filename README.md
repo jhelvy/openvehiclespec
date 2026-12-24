@@ -40,9 +40,9 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 707 | 254 | 961 | 146 |
+| Battery electric | 1,107 | 707 | 260 | 967 | 140 |
 | Plug-in hybrid | 404 | 366 | 18 | 384 | 20 |
-| Combined | 1,511 | 1,073 | 272 | 1,345 | 166 |
+| Combined | 1,511 | 1,073 | 278 | 1,351 | 160 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -50,13 +50,13 @@ electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
 The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants), ten for
 [BMW](#bmw-variants), 12 for [Ferrari](#ferrari-variants), eight for
-[Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants)
-and nine for [Porsche](#porsche-variants).
+[Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants),
+nine for [Porsche](#porsche-variants) and six for [Rolls-Royce](#rolls-royce-variants).
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 89.0% coverage across plug-ins.
+price. Counting any price gives 89.4% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -73,7 +73,7 @@ Every PHEV has at least a price or an electric-only range.
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | CarSheet candidates under the reviewed BEV rule | 9 |
 | At least one price or price interval excluding listed prices | 22,327 |
-| Any price including listed prices | 22,599 |
+| Any price including listed prices | 22,605 |
 | One price | 9,782 |
 | Different low and high prices | 12,545 |
 | EPA battery electric range | 1,107 |
@@ -103,7 +103,7 @@ reviewed and which pages were available.
 | --- | --- |
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 288 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
 | InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants), eight [Mercedes-Benz](#mercedes-benz-variants) and eight [Porsche](#porsche-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
-| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz and one Porsche ID. Match model, year, drive, body and trim. Keep the published style label and URL. |
+| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, one Porsche and six [Rolls-Royce](#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 114 trim prices for 75 IDs from Ford, Honda, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
@@ -135,7 +135,7 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz and Porsche. Tesla pack numbers are badges. Rivian and Volvo supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche and Rolls-Royce. Tesla pack numbers are badges. Rivian, Volvo and Rolls-Royce supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
 | `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim or specification URL. |
@@ -185,6 +185,7 @@ estimate the number of distinct retail trims.
    The [Volvo rule](#volvo-variants) checks Recharge trims and ratings and excludes generic EX30 and EX90 matches.
    The [Mercedes-Benz rule](#mercedes-benz-variants) checks EQ bodies and badges and specific 4MATIC drive labels.
    The [Porsche rule](#porsche-variants) checks badges, bodies, battery options and combined ratings.
+   The [Rolls-Royce rule](#rolls-royce-variants) excludes generic Spectre matches.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -718,6 +719,39 @@ tables. The Turbo GT costs $230,000 with or without Weissach. The Macan
 4S and Turbo both have 288 miles but cost $84,900 and $105,300.
 EV Compare exceeds Porsche by $1,995 on 48415, 48729 and 48739 and by
 $5,200 on 48727. Keep those original prices for comparison.
+
+### Rolls-Royce variants
+
+The December 24, 2026 review covered eight Spectres. Keep the EPA wheel
+diameter and flag Black Badge as the performance version. Both versions
+have [two motors and AWD](https://www.caranddriver.com/news/a63830456/2025-rolls-royce-spectre-black-badge-revealed/).
+A generic CarSheet Spectre would lose the badge and wheel size even if
+range matched. The current scrape has no Spectres.
+
+| Model year and badge | EPA ID, 22 in | EPA ID, 23 in | Cars.com starting price |
+| --- | ---: | ---: | ---: |
+| 2024 Coupe | 47480 | 47481 | [$420,000](https://www.cars.com/research/rolls_royce-spectre-2024/specs/) |
+| 2024 Black Badge Coupe | 47478 | 47479 | Unknown |
+| 2025 Coupe | 48442 | 48443 | [$395,000](https://www.cars.com/research/rolls_royce-spectre-2025/specs/) |
+| 2025 Black Badge Coupe | 48440 | 48441 | [$465,000](https://www.cars.com/research/rolls_royce-spectre-2025/specs/471763/) |
+
+Use the model-year trim prices for both wheel sizes as listed prices only.
+[2024](https://www.rolls-roycemotorcarsoc.com/wp-content/uploads/2025/11/R1641-MSRP.pdf#page=1)
+and [2025](https://www.rolls-roycemotorcarsoc.com/wp-content/uploads/2025/04/SCATK2C08SU230225-MSRP.pdf#page=1)
+US window stickers show $420,000 before options and $10,675 for specific
+23-inch wheel designs. The 2025 sticker and the [Black Badge launch price
+of $490,000](https://insideevs.com/news/751063/rolls-royce-spectre-black-badge/)
+each exceed the corresponding Cars.com price by $25,000. Use Cars.com for
+its consistent model-year comparison. The reason for the difference is unknown.
+
+DriveClean gives both the [22-inch](https://driveclean.ca.gov/taxonomy/term/42597)
+and [23-inch](https://driveclean.ca.gov/taxonomy/term/44290) coupe prices
+to the [22-inch](https://driveclean.ca.gov/taxonomy/term/42595) and
+[23-inch](https://driveclean.ca.gov/taxonomy/term/42596) Black Badge.
+Exclude those common figures of $422,750 for 2024 and $423,000 for 2025.
+The 2024 figure matches the [standard car with destination](https://insideevs.com/news/701477/2024-rolls-royce-spectre-epa-range/).
+[Rolls-Royce confirms private deliveries before the 2025 reveal](https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0455916EN/rolls-royce-celebrates-tenth-anniversary-of-black-badge%3A-the-transformative-alter-ego).
+No separate US price was verified for the 2024 Black Badge.
 
 ### Conflicting prices
 

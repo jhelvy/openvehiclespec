@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz and Porsche are complete. Rolls-Royce is next.** Step 1 still needs live EPA access.
+**Step 5 is underway. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche and Rolls-Royce are complete. BYD is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -162,9 +162,10 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 - [x] Resolve [Volvo variants](README.md#volvo-variants) and check US launch years and standard wheels.
 - [x] Resolve [Mercedes-Benz variants](README.md#mercedes-benz-variants) and separate EQ bodies and badges.
 - [x] Resolve [Porsche variants](README.md#porsche-variants) and separate Taycan battery options and body styles.
-- [ ] Review Rolls-Royce, then prioritize the remaining makes by outstanding gaps.
+- [x] Review [Rolls-Royce Spectre variants](README.md#rolls-royce-variants) by badge and wheel size.
+- [ ] Review BYD, then Lucid. Each has seven price gaps.
 
-| Make | Missing at baseline | After steps 1–4 | After Porsche review |
+| Make | Missing at baseline | After steps 1–4 | After Rolls-Royce review |
 | --- | ---: | ---: | ---: |
 | Tesla | 39 | 30 | 9 |
 | Ford | 27 | 20 | 11 |
@@ -174,6 +175,7 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 | Volvo | 19 | 11 | 4 |
 | Mercedes-Benz | 26 | 9 | 0 |
 | Porsche | 28 | 9 | 0 |
+| Rolls-Royce | 8 | 8 | 2 |
 | MINI | 9 | 5 | 5 |
 | Audi | 16 | 3 | 3 |
 
@@ -233,7 +235,12 @@ three MSRPs. InsideEVs supplied three listed prices, CarSheet two and
 Cars.com one. Ten IDs gained bounds, and four Taycan Plus configurations
 moved to listed prices only. Of 46 narrower intervals, 42 became single
 prices. No ranges changed. Plug-in coverage rose to 1,345 of 1,511 (89.0%),
-leaving 146 BEVs and 20 PHEVs. Rolls-Royce has eight gaps.
+leaving 146 BEVs and 20 PHEVs.
+
+The Rolls-Royce review added six Cars.com starting prices. Both 2024
+Black Badge wheel sizes remain unpriced. All ranges and MSRP bounds
+stayed unchanged. Plug-in price coverage rose to 1,351 of 1,511 (89.4%),
+leaving 140 BEVs and 20 PHEVs.
 
 For each make, keep the original labels, check drive terminology and
 verify wheel costs. **Check** that different packs and performance versions

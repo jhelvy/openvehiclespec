@@ -26,3 +26,9 @@ id,year,make,model,cars_com_label,cars_com_base_msrp_usd,cars_com_url
 42209,2019,Mercedes-Benz,S560e,S 560e Sedan,106400,https://www.cars.com/research/mercedes_benz-s_class-2019/specs/408530/
 42756,2020,Mercedes-Benz,GLC350e 4matic,GLC 350e 4MATIC SUV,51900,https://www.cars.com/research/mercedes_benz-glc_350e-2020/specs/
 49120,2025,Porsche,Taycan 4 Perf Battery Plus,4 AWD,103300,https://www.cars.com/research/porsche-taycan-2025/trims/
+47480,2024,Rolls-Royce,Spectre (22 inch wheels),Coupe,420000,https://www.cars.com/research/rolls_royce-spectre-2024/specs/
+47481,2024,Rolls-Royce,Spectre (23 inch wheels),Coupe,420000,https://www.cars.com/research/rolls_royce-spectre-2024/specs/
+48440,2025,Rolls-Royce,Spectre Black Badge (22 inch wheels),Black Badge Coupe,465000,https://www.cars.com/research/rolls_royce-spectre-2025/specs/471763/
+48441,2025,Rolls-Royce,Spectre Black Badge (23 inch wheels),Black Badge Coupe,465000,https://www.cars.com/research/rolls_royce-spectre-2025/specs/471763/
+48442,2025,Rolls-Royce,Spectre (22 inch wheels),Coupe,395000,https://www.cars.com/research/rolls_royce-spectre-2025/specs/
+48443,2025,Rolls-Royce,Spectre (23 inch Wheels),Coupe,395000,https://www.cars.com/research/rolls_royce-spectre-2025/specs/

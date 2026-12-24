@@ -377,6 +377,20 @@ test_that("Taycan batteries, badges and bodies stay distinct at equal range", {
                "incompatible")
 })
 
+test_that("a generic Spectre cannot identify the badge or wheel size at equal range", {
+  configs <- epa[rep(5, 2), ] |>
+    mutate(id = 1:2, make = "Rolls-Royce", baseModel = "Spectre", drive = "All-Wheel Drive",
+           model = c("Spectre (23 inch Wheels)", "Spectre Black Badge (22 inch wheels)"))
+  trim <- cars[5, ] |>
+    mutate(make = "Rolls-Royce", model = "Spectre", trim = "Coupe", drivetrain = "AWD",
+           body_style = "Coupe", num_doors = 2L)
+  result <- harmonize(bind_rows(configs, epa[5, ]), trim, evs, none) |>
+    filter(make == "Rolls-Royce")
+  expect_equal(result$carsheet_n, c(0L, 0L))
+  expect_equal(result$performance_variant, c(FALSE, TRUE))
+  expect_equal(result$wheel_size_in, c(23L, 22L))
+})
+
 raw <- read_epa("data-raw/vehicles.csv")
 out <- arrow::read_parquet("data/vehicles.parquet")
 test_that("Durango R/T, Hellcat and 392 trims stay with their own engines", {

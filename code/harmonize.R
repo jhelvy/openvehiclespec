@@ -282,6 +282,17 @@ porsche_specs <- function(epa) {
     )
 }
 
+spectre_specs <- function(epa) {
+  epa |>
+    filter(make == "Rolls-Royce", powertrain == "bev", year %in% 2024:2025,
+           str_detect(model, "^Spectre( Black Badge)? \\(2[23] inch [Ww]heels\\)$")) |>
+    transmute(
+      id, motor_count = 2L,
+      wheel_size_in = as.integer(str_extract(model, "2[23]")),
+      performance_variant = str_starts(model, "Spectre Black Badge")
+    )
+}
+
 porsche_trim_matches <- function(label, trim, body_style) {
   badge <- label |>
     str_remove("^(Taycan|Panamera|Cayenne|Macan) ?") |>
@@ -398,6 +409,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
     keys |>
       # Base names lose performance and wheel designations even at equal range.
       filter(base_name != name, !(brand == "ferrari" & base_name == "sf90"),
+             !(brand == "rollsroyce" & base_name == "spectre"),
              !(brand == "volvo" & base_name %in% c("ex30", "ex90"))) |>
       mutate(name = base_name, rule = "base_rating")
   )
@@ -593,7 +605,8 @@ harmonize <- function(epa, cars, evs, crosswalk) {
       )
     )
   specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base),
-                     ferrari_specs(base), volvo_specs(base), mercedes_specs(base), porsche_specs(base))
+                     ferrari_specs(base), volvo_specs(base), mercedes_specs(base), porsche_specs(base),
+                     spectre_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>

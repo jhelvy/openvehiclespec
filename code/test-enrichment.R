@@ -341,6 +341,17 @@ test_that("Porsche prices follow the battery, badge and body in the EPA label", 
   expect_equal(one(46260)$msrp_usd, 173800)
 })
 
+test_that("Spectre starting prices stay with the model year and badge", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  spectre <- out |> filter(id %in% c(47478:47481, 48440:48443)) |> arrange(id)
+  expect_equal(spectre$wheel_size_in, rep(22:23, 4))
+  expect_equal(spectre$performance_variant, rep(c(TRUE, TRUE, FALSE, FALSE), 2))
+  expect_equal(spectre$motor_count, rep(2L, 8))
+  expect_equal(spectre$listed_msrp_usd, rep(c(NA, 420000, 465000, 395000), each = 2))
+  expect_equal(spectre$listed_msrp_source, c(NA, NA, rep("cars_com", 6)))
+  expect_true(all(is.na(spectre$msrp_min_usd) & is.na(spectre$msrp_max_usd)))
+})
+
 test_that("the offline build reproduces the saved data", {
   raw <- read_epa("data-raw/vehicles.csv")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")
