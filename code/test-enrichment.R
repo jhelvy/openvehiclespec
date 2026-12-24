@@ -100,7 +100,8 @@ test_that("Rivian wheel prices and common starting prices retain separate eviden
   expect_equal(one(47869)$carsheet_variant_id, one(47868)$carsheet_ids)
   expect_equal(one(47869)$carsheet_variant_msrp_usd, 79000)
   expect_equal(one(47869)$listed_msrp_usd, 81500)
-  expect_equal(one(47869)$listed_msrp_source, "insideevs")
+  expect_equal(one(47869)$insideevs_base_msrp_usd, 81500)
+  expect_equal(one(47869)$listed_msrp_source, "driveclean")
   expect_equal(one(47869)$carsheet_n, 0)
   expect_true(is.na(one(47869)$msrp_min_usd))
   expect_equal(one(47869)$all_electric_range_mi, 341)
@@ -414,6 +415,19 @@ test_that("DriveClean prices every 2025 dual-motor Rivian by wheel size", {
   one <- function(key) r1$listed_msrp_usd[r1$id == key]
   expect_equal(c(one(48745), one(48746)), c(82900, 83900))
   expect_equal(c(one(48423), one(48424)), c(69900, 71900))
+})
+
+test_that("saved DriveClean pages fill gaps without prices from other vehicles", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  listed <- function(ids) out$listed_msrp_usd[match(ids, out$id)]
+  expect_equal(listed(c(48718, 48719, 48720, 48723)), c(43770, 45370, 44370, 54370))
+  expect_equal(listed(c(49127, 49128, 49129)), c(39150, 39150, 43880))
+  # The page repeats the 2024 gasoline prices on these 2023 plug-ins.
+  expect_equal(listed(c(47224, 47225)), c(104900, 104200))
+  expect_equal(out$listed_msrp_source[match(47224, out$id)], "carsheet_review")
+  # Coupe and retail prices do not apply to a Black Badge or a robotaxi.
+  expect_true(all(is.na(listed(c(45017, 45196, 47478, 47479, 48446, 48448, 49092)))))
+  expect_equal(listed(47480), 420000)
 })
 
 test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bounds", {

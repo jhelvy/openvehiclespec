@@ -60,6 +60,9 @@ test_that("the first release needs no baseline and a missing one stops the repor
   expect_error(read_previous("vehicles", path), "Cannot read the previous release")
   writeLines("main", path)
   expect_error(read_previous("vehicles", path))
+  # This release came before the trims file.
+  writeLines("d3c602120cb059e4f5318d902dada99b26588975", path)
+  expect_null(read_previous("trims", path))
 })
 
 test_that("EPA revisions stay separate from changes to evidence and rules", {
