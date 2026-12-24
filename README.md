@@ -16,7 +16,7 @@ different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID. See [Trims](#trims) for those.
 
 **Current snapshot** — 48,671 EPA records with 150 columns, model years 1984–2026,
-and 25,348 trims for 13,322 of those vehicles.
+and 26,569 trims for 13,894 of those vehicles.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -99,9 +99,9 @@ after the next build, `successors` with the new IDs separated by a vertical bar.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 708 | 322 | 1,030 | 77 |
-| Plug-in hybrid | 404 | 366 | 26 | 392 | 12 |
-| Combined | 1,511 | 1,074 | 348 | 1,422 | 89 |
+| Battery electric | 1,107 | 709 | 334 | 1,043 | 64 |
+| Plug-in hybrid | 404 | 370 | 27 | 397 | 7 |
+| Combined | 1,511 | 1,079 | 361 | 1,440 | 71 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -112,14 +112,15 @@ The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 [Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants),
 nine for [Porsche](#porsche-variants), six for [Rolls-Royce](#rolls-royce-variants),
 one for [BYD](#byd-variants) and seven for [Lucid](#lucid-variants).
-[Individual sources](#individual-price-sources) filled 18 more, and
+[Individual sources](#individual-price-sources) filled 33 more, and
 [saved DriveClean pages](#add-driveclean-prices) another 43.
-Preferring CarSheet's [longer model names](#matching-decisions) filled two.
+Preferring CarSheet's [longer model names](#matching-decisions) filled two, and
+allowing for different AWD and 4WD labels filled three.
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 94.1% coverage across plug-ins.
+price. Counting any price gives 95.3% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -132,17 +133,18 @@ Every PHEV has at least a price or an electric-only range.
 | --- | ---: |
 | CarSheet candidates under the model rule | 14,700 |
 | CarSheet candidates under the base model and rating rule | 7,583 |
+| CarSheet candidates under the drive label rule | 639 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | CarSheet candidates under the reviewed BEV rule | 9 |
-| At least one price or price interval excluding listed prices | 22,689 |
-| Any price including listed prices | 23,037 |
-| One price | 10,065 |
-| Different low and high prices | 12,624 |
+| At least one price or price interval excluding listed prices | 23,317 |
+| Any price including listed prices | 23,678 |
+| One price | 10,390 |
+| Different low and high prices | 12,927 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
-The four CarSheet categories are mutually exclusive. EV Compare can overlap any of them.
+The five CarSheet categories are mutually exclusive. EV Compare can overlap any of them.
 Coverage measures how often a rule found candidates. It does not measure
 match accuracy. Counts give each configuration equal weight, regardless of sales.
 
@@ -210,7 +212,7 @@ in the original fields. The following fields are added.
 | `manufacturer_min_usd`, `manufacturer_max_usd`, `epa_listing_min_usd`, `epa_listing_max_usd` | Prices by source before selection. A single price gives equal bounds. |
 | `total_range_mi`, `charge_depleting_range_mi` | Positive EPA `range` for BEVs and PHEVs, and EPA `rangeA` in electric operation for PHEVs, respectively. Total already includes travel with a charged battery. |
 | `epa_listing_electric_mi`, `all_electric_range_mi` | Upper end of the individual listing's electric-only range and the selected electric-only distance. BEVs use EPA `range`. PHEVs use the listing, then `rangeA` only if `phevBlended` is false. |
-| `carsheet_match` | `model`, `base_rating` or missing for automatic matches. A row with an explicitly included trim gets `reviewed_phev` for plug-in hybrids or `reviewed` otherwise. See the [crosswalk](#reviewed-carsheet-links) for individual decisions. |
+| `carsheet_match` | `model`, `base_rating`, `drive_label` or missing for automatic matches. A row with an explicitly included trim gets `reviewed_phev` for plug-in hybrids or `reviewed` otherwise. See the [crosswalk](#reviewed-carsheet-links) for individual decisions. |
 | `carsheet_n`, `evcompare_n` | Number of candidate source rows. Zero means no accepted match. |
 | `carsheet_ids`, `evcompare_ids` | Sorted source IDs separated by a vertical bar. Look them up in `carsheet_id` or EV Compare's `id`. |
 | `carsheet_trim`, `evcompare_trim` | Source trim label when candidates agree. |
@@ -228,7 +230,7 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 
 | Field | Values |
 | --- | --- |
-| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model` and `base_rating` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
+| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model`, `base_rating` and `drive_label` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
 | `match_quality` | `exact` if the source names the EPA ID, or every candidate agrees on EPA's electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. `reviewed` for other curated rows. `partial` if only some candidates or only the combined rating agree, or for a `trim` link. `unconfirmed` if no rating agrees, usually because CarSheet omits it. |
 | `msrp_type` | `trim` for one identified trim. `common` for one price shared by several trims or published without naming a trim. `interval` for different low and high prices. `starting` if only `listed_msrp_usd` is available. |
 | `msrp_n_sources` | Number of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations. |
@@ -238,22 +240,22 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 
 | Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
 | --- | ---: | ---: | ---: |
-| `msrp_conflict` | 57 | 504 | 950 |
-| `range_conflict` | 16 | 871 | 624 |
-| `manually_reviewed` | 637 | 785 | 89 |
+| `msrp_conflict` | 41 | 529 | 941 |
+| `range_conflict` | 16 | 879 | 616 |
+| `manually_reviewed` | 655 | 785 | 71 |
 
-Across all powertrains, 19,329 of 23,037 prices have an `exact` match, 157
+Across all powertrains, 19,955 of 23,678 prices have an `exact` match, 172
 are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there.
 
-**Price differences.** Prices disagree on 101 plug-ins. The [price review](data-raw/price-review.csv)
-explains 44 of them, 15 as `destination` fees, six as `price_date`, 14 as
-`options` and nine as `trim` coverage. Each entry records the lowest and
+**Price differences.** Prices disagree on 106 plug-ins. The [price review](data-raw/price-review.csv)
+explains 65 of them, 19 as `destination` fees, 18 as `price_date`, 16 as
+`options` and 12 as `trim` coverage. Each entry records the lowest and
 highest observed price. The build stops if those prices change, so an old
-explanation cannot hide a new difference. The other 57 stay flagged. They
-range from $50 on the 2023 V60 T8 (46262) to $20,000 on the 2021 Model X
-Long Range Plus (43403). A flag does not identify which source is wrong.
+explanation cannot hide a new difference. The other 41 stay flagged. They
+range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X
+(47915). A flag does not identify which source is wrong.
 The CarSheet common starting price is excluded because it ignores wheels
 and options by design.
 
@@ -300,6 +302,12 @@ estimate the number of distinct retail trims.
    requires a known, matching distance for plug-ins or equal positive combined
    fuel economy for other vehicles. Never borrow a different model year.
    Engine displacement, wheel packages and options can still differ.
+   As a last resort, let 4WD match AWD, since EPA and CarSheet often label the
+   same car differently. This `drive_label` match needs all three fuel economy
+   ratings to agree, the electric distance too for plug-ins, and any number in
+   the name, such as E 350. It never reuses a trim that has a match under its
+   own label. Porsche and Rivian are left out because their variants can share
+   every rating.
 4. **Separate shared CarSheet trims.** For gasoline, diesel and non-plug-in
    hybrids, compare positive city, highway and combined MPG with EPA's
    `city08`, `highway08` and `comb08`. Remove a mismatch only if the trim
@@ -742,7 +750,7 @@ CarSheet omits range, so require the same FWD configuration and all three
 MPGe ratings (85/82/84). The [2017 US guide](https://media.mbusa.com/news/2017-b-class-electric-drive-quick-reference-guide)
 confirms $39,900. For the [2018–2020 GLC 350e](https://media.mbusa.com/news/2019-mercedes-benz-glc-350e-4matic-plug-in-hybrid-suv)
 and [2018 GLE 550e](https://media.mbusa.com/news/2018-mercedes-benz-gle550e-4matic-suv-specifications),
-accept CarSheet AWD for EPA 4WD only when matching the corresponding
+accept CarSheet AWD for EPA 4WD when matching the corresponding
 4MATIC SUV trim, electric distance and combined gasoline MPG. Preserve
 EPA's drive fields. For the 2019 S 560e (42209), use the
 [US guide's $109,750](https://media.mbusa.com/news/2019-s-class-sedan-quick-reference-guide)
@@ -834,6 +842,9 @@ only DriveClean prices. Neither wheel package inherits a trim MSRP.
 and [Macan](https://newsroom.porsche.com/dam/jcr%3A1b43b0cb-da61-47bb-9578-728c6ebb058e/MY_2025_Macan_Electric_Specs.pdf#page=1)
 tables. The Turbo GT costs $230,000 with or without Weissach. The Macan
 4S and Turbo both have 288 miles but cost $84,900 and $105,300.
+For the 2025 Cayenne hybrids (49023–49026 and 49028),
+[Motor Authority](https://www.motorauthority.com/news/1143195_2025-porsche-cayenne-price)
+confirms EPA's prices. DriveClean is $1,700 or $1,800 higher for an unknown reason.
 EV Compare exceeds Porsche by $1,995 on 48415, 48729 and 48739 and by
 $5,200 on 48727. Keep those original prices for comparison.
 
@@ -1008,13 +1019,38 @@ price only after reading it on the source page.
 | 2022 MINI Countryman SE ALL4 | 43965 | [Cars.com](https://www.cars.com/research/mini-se_countryman-2022/specs) lists one trim at $41,500 without mentioning destination. |
 | 2018 Kia Soul EV | 39322 | [Cars.com](https://www.cars.com/research/kia-soul_ev-2018/specs) lists the EV-e at $32,250, EV at $33,950 and EV+ at $35,950. Use the EV-e as the starting price. |
 | 2018, 2019 Karma Revero | 39409, 41978 | The same article implies about $130,000 but states no price or model year. Leave both open. |
-| 2020 Lincoln Aviator PHEV | 42377 | [Kelley Blue Book](https://www.kbb.com/car-news/2020-lincoln-aviator/2100006162) lists $69,895 without saying whether it includes destination. Leave it open. |
+| 2020 Lincoln Aviator PHEV | 42377 | CarSheet lists the two plug-in trims at $68,800 and $87,800. [Kelley Blue Book](https://www.kbb.com/car-news/2020-lincoln-aviator/2100006162) gives $69,895 without mentioning destination. |
+| 2012 CODA | 32277 | [Green Car Reports](https://www.greencarreports.com/news/1079102_2012-coda-sedan-first-drive) lists $37,250 before an $895 delivery fee. |
+| 2013 Tesla Model S 40 kWh | 33612 | [Green Car Reports](https://www.greencarreports.com/news/1080684_new-tesla-model-s-pricing-announced-for-jan-1-battery-pack-costs-too) lists $59,900 from January 2013. |
+| 2002 Toyota RAV4 EV | 18290 | [Motor1](https://www.motor1.com/features/738827/trendsetting-yet-forgotten-japanese-evs/) gives a $42,000 MSRP. Public sales ended in 2002, so leave the 2003 (19296) open. |
+| 2014, 2015 McLaren P1 | 35600, 35652 | [Motor Authority](https://www.motorauthority.com/news/1088425_mclaren-p1-is-sold-out-report) gives one US price of $1.15 million for the whole run. |
+| 2016 smart fortwo electric coupe | 36861 | CarSheet lists $25,000 with matching MPGe. It has no 2016 convertible, so leave 36860 open. |
+| 2021, 2024 Jaguar I-Pace | 43889, 46964 | [InsideEVs](https://insideevs.com/news/512499/2022-jaguar-ipace-better-equipped/) lists the 2021 at $69,850. The $72,000 R-Dynamic HSE is CarSheet's only 2024 trim, so use it as a starting price for the 22-inch wheels. |
+| 2023 Lordstown Endurance | 46519 | [Motor Authority](https://www.motorauthority.com/news/1138025_lordstown-ships-first-batch-of-endurance-electric-trucks) lists $65,000. |
+| 2023 Polestar 2 BST | 45752 | [InsideEVs](https://insideevs.com/news/667136/2023-polestar2-epa-range-price/) lists the BST 270 at $75,500. The later BST 230 cost $80,900. |
+| 2024 Cadillac Lyriq AWD | 47812 | [InsideEVs](https://insideevs.com/news/653575/2024-cadillac-lyriq-range-pricing/) lists the Tech at $60,695. CarSheet has only rear-drive trims. |
+| 2024 Maserati GranTurismo Folgore | 47843 | [InsideEVs](https://insideevs.com/news/724923/maserati-granturismo-folgore-epa-range/) lists $192,000. For 2025 (48716), [Motor1](https://www.motor1.com/reviews/751619/maserati-granturismo-folgore-first-drive-review/) reports $194,000 without mentioning delivery. Leave it open. |
+| 2025 Cadillac Celestiq | 49067 | [Motor1](https://www.motor1.com/news/777643/2026-cadillac-celestiq-price-increase/) gives about $340,000. Every car is custom ordered. |
+| 2025 Fiat 500e, all-season tires | 48704 | [Green Car Reports](https://www.greencarreports.com/news/1145927_2025-fiat-500e-price) lists $30,500. [Kelley Blue Book](https://www.kbb.com/fiat/500e/2025/) says these tires are standard. |
+| 2025 Hyundai Kona Electric, 19-inch wheels | 48358 | Only the [N Line](https://insideevs.com/news/728705/2025-hyundai-kona-electric-n-line-trim/) has them. Use CarSheet's $38,275. InsideEVs lists $38,875. |
+
+**Still without a price.** Green Car Reports says there was no
+[2015 ELR](https://www.greencarreports.com/news/1097823_2016-cadillac-elr-more-performance-more-range-lower-price)
+(35317). InsideEVs reports that no
+[2013 i-MiEV](https://insideevs.com/news/317592/the-2013-mitsubishi-i-miev-that-you-cant-buy-in-the-us/) (33358)
+reached the US. Honda [never sold the EV Plus](https://www.motor1.com/features/738827/trendsetting-yet-forgotten-japanese-evs/)
+(30970, 30975). Sources conflict on the Kandi K27 (43640), at
+[$20,499, or $17,499 for the first 1,000](https://www.carscoops.com/2020/08/kandi-makes-its-u-s-bound-k23-and-k27-even-cheaper-start-at-9999/).
+For the Rimac Nevera (48469) only an
+[approximate $2.4 million](https://www.motorauthority.com/news/1136444_rimac-nevera-passes-final-us-sales-hurdle-epa-rated-at-287-miles-of-range)
+from 2022 is available. The [$57,400 Transit Connect Electric](https://www.greencarreports.com/news/1084879_build-your-own-ford-transit-connect-electric-gliders-on-ebay)
+is not tied to the 2012 model (31893).
 
 ### Largest price conflicts
 
-A second search that day covered the 11 conflicts above 5%. Four are resolved.
-In the last three rows the selected MSRP has outside support, but the
-conflicting price has no explanation, so the flag stays.
+A second search that day covered the 11 conflicts above 5%. Six are resolved.
+For the last two rows the selected MSRP has outside support, but DriveClean's
+price has no explanation, so the flag stays.
 
 | Vehicle | EPA ID | Finding |
 | --- | --- | --- |
@@ -1022,12 +1058,12 @@ conflicting price has no explanation, so the flag stays.
 | 2023 Porsche Taycan | 46025 | Resolved. DriveClean's $97,700 is the price of the Taycan 4 Cross Turismo, so exclude it. InsideEVs reports [$90,900 in May 2023](https://insideevs.com/news/667154/2023-porsche-taycan-price-epa-range/), which still differs from EPA's $86,700. |
 | 2025 Chevrolet Blazer EV AWD | 48342 | Resolved. DriveClean's $44,600 belongs to the FWD LT. The AWD LT is [$48,995 with the $1,395 delivery fee](https://insideevs.com/news/722868/2025-chevrolet-blazer-ev-price/), or $47,600, as EPA says. EPA's upper price of $60,600 is the SS, which has its own ID (49068). |
 | 2025 Chevrolet Blazer EV FWD | 49069 | Resolved. The LT is [$45,995 with delivery](https://www.greencarreports.com/news/1143466_2025-chevy-blazer-ev-gets-lower-base-price-omits-some-features), or $44,600, as DriveClean says. EPA lists only $49,900, so the starting price is in `listed_msrp_usd`. |
-| 2021 Tesla Model X Long Range Plus | 43403 | Open. No page read gives a price. |
+| 2021 Tesla Model X Long Range Plus | 43403 | Resolved. [Kelley Blue Book](https://www.kbb.com/tesla/model-x/2021/long-range-plus/) lists $81,190, which is CarSheet's $79,990 plus a $1,200 delivery fee. EPA's $99,990 is the Performance price. |
+| 2024 Kia Sorento PHEV | 47496 | Resolved. [Green Car Reports](https://www.greencarreports.com/news/1143832_kia-sorento-phev-price) says the SX Prestige was the only trim, at $51,655, probably with delivery. That fits CarSheet and EPA's $49,990. AFDC's $45,190 is the 2022 price. |
 | 2023 Rivian R1T Dual Large | 47000, 47001 | Open. A [second InsideEVs table](https://insideevs.com/news/668956/2023-rivian-r1t-prices-range/) repeats $79,000 and $84,000. Nothing found supports DriveClean's $83,500 and $92,000. |
 | 2025 Porsche Macan 4 | 48727 | Open. Porsche's $78,800 stands. Nothing found supports EV Compare's $84,000. |
 | 2024 Tesla Model X | 47915 | InsideEVs reports $79,990 in [September 2023](https://insideevs.com/news/684663/tesla-model-s-model-x-price-cuts-standard-range-removal/) and [July 2024](https://insideevs.com/news/727287/tesla-models-modelx-2000usd-price-hike/). DriveClean lists $63,990. |
 | 2022 BMW i4 eDrive40 | 45133 | [BMWBlog](https://www.bmwblog.com/2021/12/23/bmw-i4-epa-miles/) reports $55,400 before destination. DriveClean lists $64,820. |
-| 2024 Kia Sorento PHEV | 47496 | [Green Car Reports](https://www.greencarreports.com/news/1143832_kia-sorento-phev-price) says the SX Prestige was the only trim, at $51,655, probably with delivery. That fits CarSheet and EPA's $49,990. AFDC lists $45,190. |
 
 ## Rebuild and test
 
@@ -1186,7 +1222,7 @@ instead. The December 24, 2026 review covered 31 pages and accepted 101 new pric
 - **Polestar 3.** EV Compare gives the dual-motor 48409 $67,500, which is the
   [single motor's starting price](https://www.carscoops.com/2024/12/entry-level-polestar-3-combines-rwd-with-67500-price-tag/).
   The build drops that price and uses DriveClean's $76,000. The Performance Pack
-  (48411) differs by $1,400 and stays flagged.
+  (48411) differs by [Polestar's $1,400 delivery fee](https://insideevs.com/news/712141/polestar3-new-pricing-more-range/).
 - **Robotaxi.** Exclude the $42,600 on the Ioniq 5 Robo taxi (49092). It was never a
   retail trim.
 - **No price.** The page is blank for the 2025 Celestiq (49067), VF 7 Plus (49085)
@@ -1202,4 +1238,4 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
 credit Edmunds.com for MSRP and tank size. Redistribution terms for those
 prices and the CarSheet, DriveClean, InsideEVs, Cars.com, CarGurus, manufacturer and individual extracts are unverified.
-Check source terms before publishing the extracts or the combined files. CarSheet supplies 25,191 of the 25,348 trims. No blanket data license is asserted here.
+Check source terms before publishing the extracts or the combined files. CarSheet supplies 26,412 of the 26,569 trims. No blanket data license is asserted here.

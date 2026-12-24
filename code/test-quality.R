@@ -53,7 +53,7 @@ test_that("the quality fields describe every selected price", {
     expect_equal(!is.na(out[[field]]), priced, label = field)
   }
   expect_setequal(unique(out$match_method), c("epa_id", "curated", "crosswalk", "model",
-                                              "base_rating", "trim", NA))
+                                              "base_rating", "drive_label", "trim", NA))
   expect_setequal(unique(out$match_quality), c("exact", "reviewed", "partial", "unconfirmed", NA))
   expect_equal(out$msrp_type == "starting", if_else(priced, is.na(out$msrp_min_usd), NA))
   expect_equal(out$msrp_type == "interval",

@@ -356,6 +356,9 @@ longer_models <- function(epa, cars) {
     transmute(id, longer_name = name_key(start))
 }
 
+# The number in names such as E350 4matic, GLC 300e or Defender 110.
+badge_number <- "(?<![0-9.])[0-9]{2,3}(?![0-9.])"
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
@@ -418,6 +421,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
         .default = str_extract(str_to_lower(model), "\\b(sedan|coupe|convertible|wagon|hatchback)\\b")
       ),
       doors = str_match(str_to_lower(model), "\\b([2-5])[- ]?dr\\b")[, 2],
+      badge = str_extract(model, badge_number),
       gm_series = if_else(make %in% c("Chevrolet", "GMC"),
                           str_extract(model, "(?<![/0-9])[1-3]500(?= )"), NA_character_),
       gearbox = str_extract(str_to_lower(trany), "^(automatic|manual)"),
@@ -456,6 +460,16 @@ match_carsheet <- function(epa, cars, crosswalk) {
       left_join(longer_models(epa, cars), join_by(id)) |>
       mutate(name = coalesce(longer_name, base_name), rule = "base_rating") |>
       select(-longer_name)
+  ) |>
+    mutate(tier = if_else(rule == "model", 1L, 2L))
+  # The sources often disagree on whether a drivetrain is 4WD or AWD. Porsche and
+  # Rivian variants can share every rating, so they need their own rules.
+  keys <- bind_rows(
+    keys,
+    keys |>
+      filter(drivetrain %in% c("4WD", "AWD"), !brand %in% c("porsche", "rivian")) |>
+      mutate(drivetrain = if_else(drivetrain == "4WD", "AWD", "4WD"),
+             rule = "drive_label", tier = tier + 2L)
   )
 
   trims <- cars |>
@@ -509,6 +523,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       !(tesla | bmw | lucid) | (name == base_name & trim == variant),
       !porsche | (name == base_name & porsche_trim_matches(variant, trim, body_style)),
       is.na(body) | body == str_to_lower(body_style),
+      rule != "drive_label" | coalesce(badge == str_extract(trim, badge_number), TRUE),
       coalesce(gm_series == str_extract(trim, "\\b[1-3]500\\b"), TRUE),
       !bmw | base_name == "i3" | wheel_size_in %in% 18:22
     ) |>
@@ -535,7 +550,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
   # evidence separate from the configuration match and its specifications.
   variants <- pairs |>
     filter(
-      msrp > 0,
+      msrp > 0, rule != "drive_label",
       (r1 & (year == 2025 | wheel_size_in != 21)) |
         bmw_listed | lucid_listed | taycan_plus |
         (wheel_only & trim %in% c("Performance", "Plaid")) |
@@ -571,9 +586,11 @@ match_carsheet <- function(epa, cars, crosswalk) {
         powertrain %in% c("bev", "phev"),
         range_match,
         comb08 > 0 & combined_fuel_economy_mpg == comb08
-      )
+      ),
+      rule != "drive_label" | (mpge_match & (!powertrain %in% c("bev", "phev") | range_match))
     ) |>
-    filter(rule == "model" | !any(rule == "model"), .by = id) |>
+    filter(tier == min(tier), .by = id) |>
+    filter(rule != "drive_label" | !any(rule != "drive_label"), .by = carsheet_id) |>
     separate_engines()
   missing <- anti_join(included, candidates, join_by(id, carsheet_id))
   if (nrow(missing) > 0) {

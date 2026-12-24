@@ -81,6 +81,21 @@ test_that("a longer CarSheet model takes the place of the base model", {
   expect_equal(match_carsheet(configs, trims, none)$carsheet_ids, "base")
 })
 
+test_that("a 4WD and AWD label difference needs the same ratings", {
+  configs <- x[c(1, 1), ] |> mutate(id = 8:9, drivetrain = c("4WD", "AWD"), city08 = 30, highway08 = 41)
+  trims <- cars[1, ] |> mutate(drivetrain = "AWD")
+  matched <- match_carsheet(configs[1, ], trims, none)
+  expect_equal(matched$carsheet_match, "drive_label")
+  expect_equal(nrow(match_carsheet(configs[1, ], mutate(trims, city_fuel_economy_mpg = 29), none)), 0)
+  badge <- mutate(configs[1, ], model = "One 350")
+  expect_equal(nrow(match_carsheet(badge, mutate(trims, trim = "400"), none)), 0)
+  expect_equal(nrow(match_carsheet(badge, mutate(trims, trim = "350"), none)), 1)
+  porsche <- mutate(configs[1, ], make = "Porsche")
+  expect_equal(nrow(match_carsheet(porsche, mutate(trims, make = "Porsche"), none)), 0)
+  # A trim with the right label elsewhere is not used twice.
+  expect_equal(match_carsheet(configs, trims, none)$id, 9)
+})
+
 test_that("a GM trim that names another truck series is not a match", {
   configs <- x[3, ] |> mutate(make = "GMC", model = "Two 1500 AWD")
   trims <- cars[rep(4, 3), ] |>
@@ -362,7 +377,7 @@ test_that("equal ranges cannot mix Mercedes EQ bodies, badges or AMG trims", {
   expect_equal(result$performance_variant, c(FALSE, FALSE, TRUE, NA))
 })
 
-test_that("the Mercedes 4MATIC drive exception requires a reviewed SUV, trim and rating", {
+test_that("the Mercedes 4MATIC drive exception checks the trim, and others need every rating", {
   configs <- epa[rep(3, 3), ] |>
     mutate(id = 1:3, year = c(2020L, 2020L, 2021L), make = "Mercedes-Benz",
            model = c("GLC350e 4matic", "GLC300e 4matic", "GLC350e 4matic"),
@@ -374,7 +389,8 @@ test_that("the Mercedes 4MATIC drive exception requires a reviewed SUV, trim and
            combined_fuel_economy_mpg = c(35, 35, 34, 35))
   result <- harmonize(bind_rows(configs, epa[5, ]), trims, evs, none) |>
     filter(make == "Mercedes-Benz")
-  expect_equal(result$carsheet_ids, c("a", NA, NA))
+  expect_equal(result$carsheet_ids, c("a", "b", "d"))
+  expect_equal(result$carsheet_match, c("base_rating", "drive_label", "drive_label"))
   expect_equal(result$drivetrain, rep("4WD", 3))
 })
 

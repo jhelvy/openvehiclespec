@@ -455,6 +455,21 @@ test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bou
   expect_true(all(is.na(c(cars$msrp_min_usd, charger$msrp_min_usd))))
 })
 
+test_that("the second conflict review fills gaps with starting prices only", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  filled <- filter(out, id %in% c(18290, 32277, 33612, 35600, 43889, 45752, 46519, 46964,
+                                  47812, 47843, 48358, 48704, 49067)) |> arrange(id)
+  expect_equal(filled$listed_msrp_usd, c(42000, 37250, 59900, 1150000, 69850, 75500, 65000, 72000,
+                                         60695, 192000, 38275, 30500, 340000))
+  expect_true(all(is.na(filled$msrp_min_usd)))
+  # Lincoln's trims link once the 4WD and AWD labels stop blocking them.
+  lincoln <- filter(out, id %in% c(42377, 43774, 47226)) |> arrange(id)
+  expect_equal(lincoln$msrp_min_usd, c(68800, 50390, 53385))
+  expect_equal(unique(lincoln$carsheet_match), "drive_label")
+  # Never sold new under these model years.
+  expect_true(all(is.na(filter(out, id %in% c(35317, 33358))$listed_msrp_usd)))
+})
+
 test_that("manual observations reject unsupported units, scope and conflicting updates", {
   observations <- read_manual_values() |> filter(epa_id %in% c(33383, 39880))
   original <- observations |>
