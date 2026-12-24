@@ -335,12 +335,11 @@ which leaves 128 BEVs and 17 PHEVs without one. Coverage is 1,366 of 1,511
 plug-ins (90.4%). Two of the vehicles also gained trims, for a total of 24,765
 trims on 12,951 vehicles.
 
-Some sites refuse automated access. The owner can download these:
+DriveClean turns away AI crawlers, so the owner runs a [collector](README.md#collect-driveclean-prices)
+for it. Its parser reproduces the 28 accepted Lucid prices on saved pages.
+The live run is pending.
 
-- [DriveClean](https://driveclean.ca.gov/search-vehicles) vehicle pages, all model years
-- [Kia's 2018 Soul EV prices](https://kiamedia.com/us/en/models/soul-ev/2018/pricing) for ID 39322
-- [MINI's 2022 prices](https://www.press.bmwgroup.com/usa/article/attachment/T0335389EN_US/483785) for IDs 43953 and 43965
-- [Dodge's 2024 Charger Daytona prices](https://www.media.stellantisnorthamerica.com/text.do?id=26052) for IDs 48782–48786
+- [ ] Run `Rscript code/collect-driveclean.R plugins`, then review `.cache/driveclean/plugins.csv` and add the accepted prices.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide

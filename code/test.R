@@ -429,6 +429,7 @@ stopifnot(
   all(out$evcompare_n == 0 | out$powertrain == "bev")
 )
 message("Passed matching and Parquet checks.")
+source("code/test-driveclean.R")
 source("code/test-enrichment.R")
 source("code/test-listings.R")
 source("code/test-quality.R")

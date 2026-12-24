@@ -1046,7 +1046,7 @@ To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
 Update DriveClean, AFDC, InsideEVs, Cars.com, CarGurus and manufacturer prices manually using the references above.
-DriveClean disallows AI crawlers in its [robots.txt](https://driveclean.ca.gov/robots.txt), so save its pages from a browser.
+Start a DriveClean update with its [collector](#collect-driveclean-prices).
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
 any revised EPA values and resolve mismatches in the extracts before rebuilding.
@@ -1108,6 +1108,34 @@ The first live run also checks IDs collected from indexed pages.
 
 Check the extract before running the offline build and tests. The collector
 does not modify the public Parquet file.
+
+### Collect DriveClean prices
+
+DriveClean lists vehicles by fuel type, newest first, with the EPA ID and
+one MSRP for each. The [collector](code/collect-driveclean.R) reads those lists.
+Run it yourself from a terminal. The site's [robots.txt](https://driveclean.ca.gov/robots.txt)
+turns away AI crawlers, so an AI assistant should not run it.
+
+```sh
+Rscript code/collect-driveclean.R plugins 2
+Rscript code/collect-driveclean.R plugins
+```
+
+The first command is a trial of two pages. The optional number limits new
+pages. `plugins` covers BEVs and PHEVs. `bev`, `phev`, `hybrid` and
+`gasoline` select one type. The collector requests one page every five
+seconds and stops if robots.txt disallows a page or the site refuses a
+request. An interrupted run continues from the pages saved in
+`.cache/driveclean/`. Delete that folder to start over with current prices.
+
+It writes `.cache/driveclean/plugins.csv` (named for the selected type) and
+leaves [driveclean.csv](data-raw/driveclean.csv) alone, because reviews have
+[excluded some of its prices](#bmw-variants). The `status` column guides the review.
+
+- `new` has a price but no row in the extract. `changed` has a different price there.
+- `same` agrees with the extract. `no_price` has no MSRP.
+- `name_differs` disagrees with EPA on year, make or model. `not_in_epa` is
+  missing from the saved EPA file, usually because it is newer.
 
 ## License and data reuse
 
