@@ -1,7 +1,7 @@
 library(dplyr)
 library(stringr)
 
-# Prices rejected in the README reviews. Never add these back from a page.
+# Prices rejected in the matching.md reviews. Never add these back from a page.
 driveclean_excluded <- c(
   46305:46308, 46311, # Lucid
   46939:46941, 48308, 48309, 48335:48337, # BMW
@@ -11,7 +11,7 @@ driveclean_excluded <- c(
   46025, 48342 # Porsche, Chevrolet
 )
 
-# Prices accepted in the README reviews although the published ranges differ.
+# Prices accepted in the matching.md reviews although the published ranges differ.
 driveclean_reviewed <- c(46951, 46954, 47503, 48724:48726, 49004, 49129)
 
 # Read a "Specs & Trims" page saved from a browser. The page has no EPA ID.

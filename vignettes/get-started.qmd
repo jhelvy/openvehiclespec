@@ -1,0 +1,98 @@
+---
+title: "Get started in R"
+---
+
+Install the package and load the latest data.
+
+```r
+# install.packages("pak")
+pak::pak("jhelvy/openvehiclespec")
+
+library(ovs)
+vehicles <- ovs_data()
+trims <- ovs_data("trims")
+```
+
+The first call downloads each table and later calls use a cached copy.
+
+## Vehicles
+
+Each row is one EPA vehicle ID. A model can have several IDs for different
+engines, transmissions, wheel sizes or other configurations.
+
+```r
+vehicles |>
+  subset(id %in% c(47809, 48370),
+         c(id, year, make, model, electric_range_mi, msrp_usd, msrp_min_usd, msrp_max_usd))
+```
+
+| EPA ID | Model | Electric miles | MSRP in US dollars |
+| --- | --- | ---: | ---: |
+| 47809 | 2024 Acura ZDX RWD | 313 | 64,500 |
+| 48370 | 2025 Kia Niro Electric | 253 | 39,600–44,600 |
+
+Two EV Compare trims reference the Kia's EPA ID. The file keeps both prices
+as bounds and leaves `msrp_usd` empty. The bounds describe the observed
+candidates. They may miss other trims. Even a single price can come from just
+one observed candidate, so check the source IDs before using it as a trim price.
+
+If the bounds are missing, `listed_msrp_usd` may have a starting price.
+
+## Trims
+
+Each row is one retail trim. Join the trims to the vehicles by `id`.
+
+```r
+trims |>
+  subset(id == 48666) |>
+  merge(vehicles[c("id", "year", "make", "model")], by = "id")
+```
+
+| `ovs_id` | `id` | `trim` | `msrp_usd` | Vehicle |
+| --- | ---: | --- | ---: | --- |
+| OVS-024672 | 48666 | EX | 34,490 | 2025 Kia Niro Plug-in Hybrid |
+| OVS-024673 | 48666 | SX Touring | 40,790 | 2025 Kia Niro Plug-in Hybrid |
+
+A vehicle is listed when one source names every trim it links to that EPA ID
+without repeating a label. Manufacturer prices come first, then EV Compare,
+then CarSheet. CarSheet must also match EPA's ratings exactly, and no other
+EPA ID can claim any of its trims. A second source adds values only when its
+trim name matches.
+
+- **The list may be incomplete.** A vehicle with one listed trim can have others.
+- **A vehicle with no trims is unresolved**, not trimless. The 2021 AMG GT
+  Coupe (43518) and Roadster (43521) both match the Base coupe, so neither
+  can claim it. Use the price bounds in the vehicle file.
+- **Range is in the vehicle file.** EPA rates range by ID, so a trim with a
+  different rating normally has its own ID.
+- **Prices keep the vehicle file's source order.** The lowest and highest trim
+  prices equal `msrp_min_usd` and `msrp_max_usd`. Known [price differences](sources.qmd#match-quality-and-conflicts),
+  such as delivery fees in some EV Compare prices, apply here too.
+
+Each `ovs_id` is permanent and is never reused.
+
+## Look up a variable
+
+```r
+ovs_dictionary()
+```
+
+The dictionary is released with the data, so it always matches the version you
+loaded.
+
+## Pin a data version
+
+The data change over time. For a paper or report, name the version so the
+results stay the same.
+
+```r
+ovs_versions()
+vehicles <- ovs_data(version = "2026.12.24")
+```
+
+To see which version you have, use `attr(vehicles, "ovs_version")`.
+
+## Manage the cache
+
+Downloaded files are kept in your user cache folder. Get a fresh copy with
+`ovs_data(refresh = TRUE)`, or delete everything with `ovs_cache_clear()`.

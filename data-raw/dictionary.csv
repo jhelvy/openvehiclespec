@@ -4,10 +4,10 @@ vehicles,year,integer,,Model year.,EPA
 vehicles,make,character,,Manufacturer or division.,EPA
 vehicles,model,character,,"Model name, as EPA lists it.",EPA
 vehicles,powertrain,character,,"gasoline, diesel, flex (flex fuel), cng (compressed natural gas), hev (hybrid), phev (plug-in hybrid), bev (battery electric), fcev (fuel cell) or other.","EPA, derived"
-vehicles,msrp_usd,numeric,USD,"MSRP if the lowest and highest matched prices are equal. Nominal, as reported, usually without delivery.",Selected
+vehicles,msrp_usd,numeric,USD,"MSRP if the lowest and highest matched prices are equal. Nominal, as reported, with no adjustment for inflation, fees, taxes, options or incentives.",Selected
 vehicles,msrp_min_usd,numeric,USD,Lowest matched MSRP.,Selected
 vehicles,msrp_max_usd,numeric,USD,Highest matched MSRP.,Selected
-vehicles,msrp_source,character,,"Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference.",Open Vehicle Spec
+vehicles,msrp_source,character,,"Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds.",Open Vehicle Spec
 vehicles,electric_range_mi,numeric,miles,Selected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi.,EPA or CarSheet
 vehicles,electric_range_source,character,,"Origin of electric_range_mi: epa.range, epa.rangeA or carsheet.",Open Vehicle Spec
 vehicles,carsheet_n,integer,,Number of matching CarSheet trims. 0 if none.,Open Vehicle Spec
@@ -92,14 +92,14 @@ vehicles,startStop,character,,Y or N for stop-start technology. Missing for olde
 vehicles,phevCity,numeric,MPGe,EPA composite gasoline and electricity city rating for plug-in hybrids. 0 if not available or not applicable.,EPA
 vehicles,phevHwy,numeric,MPGe,EPA composite gasoline and electricity highway rating for plug-in hybrids. 0 if not available or not applicable.,EPA
 vehicles,phevComb,numeric,MPGe,EPA composite gasoline and electricity combined rating for plug-in hybrids. 0 if not available or not applicable.,EPA
-vehicles,drivetrain,character,,"FWD, RWD, AWD, 4WD or 4WD/AWD, from drive.","EPA, derived"
+vehicles,drivetrain,character,,"FWD, RWD, AWD, 4WD (including part-time) or 4WD/AWD, from drive.","EPA, derived"
 vehicles,epa_electric_mi,numeric,miles,"EPA electric range, from range for electric vehicles and rangeA for plug-in hybrids.","EPA, derived"
 vehicles,battery_pack,character,,"Battery pack name. A Tesla number is a badge, not a capacity.",Model name or individual sources
 vehicles,motor_count,integer,,Number of electric motors. Filled for a few makes.,Model name
 vehicles,wheel_size_in,integer,inches,Wheel diameter. Missing if EPA groups several sizes.,Model name
 vehicles,performance_variant,logical,,TRUE if the vehicle is a performance version. Filled for a few makes.,Model name
-vehicles,carsheet_match,character,,"Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev.",Open Vehicle Spec
-vehicles,carsheet_ids,character,,"CarSheet IDs, separated by a vertical bar.",CarSheet
+vehicles,carsheet_match,character,,"Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched.",Open Vehicle Spec
+vehicles,carsheet_ids,character,,"CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file.",CarSheet
 vehicles,carsheet_trim,character,,"CarSheet trim, if the matches agree.",CarSheet
 vehicles,carsheet_msrp_min_usd,numeric,USD,Lowest CarSheet MSRP.,CarSheet
 vehicles,carsheet_msrp_max_usd,numeric,USD,Highest CarSheet MSRP.,CarSheet
@@ -107,7 +107,7 @@ vehicles,carsheet_horsepower,numeric,hp,"Horsepower, if the matches agree.",CarS
 vehicles,carsheet_curb_weight_lbs,numeric,pounds,"Curb weight, if the matches agree.",CarSheet
 vehicles,carsheet_electric_mi,numeric,miles,CarSheet's electric range. Electric-only or charge-depleting miles for a plug-in hybrid.,CarSheet
 vehicles,carsheet_range_mi,numeric,miles,CarSheet's total range for vehicles without a plug.,CarSheet
-vehicles,carsheet_variant_id,character,,CarSheet ID of a trim that matches except for wheels or options.,CarSheet
+vehicles,carsheet_variant_id,character,,"CarSheet ID of a trim that matches except for wheels or options. Not counted in carsheet_n or used for price bounds, range or specifications.",CarSheet
 vehicles,carsheet_variant_trim,character,,Name of the carsheet_variant_id trim.,CarSheet
 vehicles,carsheet_variant_msrp_usd,numeric,USD,Starting MSRP of the carsheet_variant_id trim.,CarSheet
 vehicles,evcompare_ids,character,,"EV Compare IDs, separated by a vertical bar.",EV Compare
@@ -138,10 +138,10 @@ vehicles,epa_listing_min_usd,numeric,USD,Lowest MSRP in the FuelEconomy.gov list
 vehicles,epa_listing_max_usd,numeric,USD,Highest MSRP in the FuelEconomy.gov listing.,"FuelEconomy.gov, credited to Edmunds"
 vehicles,epa_listing_electric_mi,numeric,miles,Upper end of the electric-only range in the FuelEconomy.gov listing.,FuelEconomy.gov
 vehicles,listed_msrp_usd,numeric,USD,One listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing.,Selected
-vehicles,listed_msrp_source,character,,Source of listed_msrp_usd.,Open Vehicle Spec
-vehicles,total_range_mi,numeric,miles,"Total EPA range for electric vehicles and plug-in hybrids, including miles on a charged battery.","EPA, derived"
+vehicles,listed_msrp_source,character,,"Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources.",Open Vehicle Spec
+vehicles,total_range_mi,numeric,miles,Total EPA range for electric vehicles and plug-in hybrids. Already includes miles on a charged battery.,"EPA, derived"
 vehicles,charge_depleting_range_mi,numeric,miles,EPA miles before a plug-in hybrid's battery is depleted. Can include some gasoline use.,"EPA, derived"
-vehicles,all_electric_range_mi,numeric,miles,Electric-only range. The best field for comparing electric vehicles and plug-in hybrids.,EPA or FuelEconomy.gov
+vehicles,all_electric_range_mi,numeric,miles,"Electric-only range. The best field for comparing electric vehicles and plug-in hybrids. Plug-in hybrids use the FuelEconomy.gov listing, then rangeA if phevBlended is FALSE.",EPA or FuelEconomy.gov
 vehicles,match_method,character,,"How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim.",Open Vehicle Spec
 vehicles,match_quality,character,,"exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings.",Open Vehicle Spec
 vehicles,msrp_type,character,,"trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only).",Open Vehicle Spec
@@ -151,7 +151,7 @@ vehicles,range_conflict,logical,,TRUE if a listing reports more electric-only th
 vehicles,manually_reviewed,logical,,TRUE if a saved record covers this vehicle. Missing if it has no price.,Open Vehicle Spec
 trims,ovs_id,character,,Permanent ID of the trim. Unique in this table.,Open Vehicle Spec
 trims,id,integer,,EPA vehicle ID. Joins to the vehicles table.,EPA
-trims,trim,character,,Trim name from the first source listed.,First source listed
+trims,trim,character,,Trim name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label.,First source listed
 trims,msrp_usd,numeric,USD,"MSRP of the trim. Nominal, as reported. Never missing.",First source listed
 trims,horsepower,numeric,hp,Horsepower.,CarSheet
 trims,curb_weight_lbs,numeric,pounds,Curb weight.,CarSheet

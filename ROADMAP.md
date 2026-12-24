@@ -1,13 +1,14 @@
 # Open Vehicle Spec harmonization roadmap
 
 Keep FuelEconomy.gov as the backbone, publish one file per EPA vehicle and one
-per retail trim, and make each added value traceable to its source. The [README](README.md)
-describes the current release. This plan describes proposed changes.
+per retail trim, and make each added value traceable to its source. The
+[sources page](vignettes/sources.qmd) describes the current data. This plan describes proposed changes.
 
-**Steps 2–8 are complete. Step 9 is next.** Step 1 still needs live EPA access.
+**Steps 2–8 are complete. Step 10 is under way.** Step 9 stays open for the remaining
+gaps, and step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
-decision in the README. Keep one row per EPA ID in the vehicle file and one
+decision in [matching.md](data-raw/matching.md). Keep one row per EPA ID in the vehicle file and one
 per retail trim in the trims file.
 Reserve individual web lookups for the gaps left at the end.
 
@@ -31,7 +32,7 @@ Start there when collecting individual EPA listings.
 For each change, compare builds on the same inputs before refreshing sources.
 Record gains, losses and changed values separately. Add a test for a match
 we want and a similar one we should reject. Run the [offline build and
-tests](README.md#rebuild-and-test) and verify that all original EPA fields
+tests](data-raw/README.md#rebuild-and-test) and verify that all original EPA fields
 survive. Count distinct EPA IDs throughout so a future trim split cannot
 inflate coverage.
 
@@ -39,12 +40,12 @@ inflate coverage.
 
 ### 1. Collect individual FuelEconomy.gov listings
 
-- [x] Add a [repeatable collector](README.md#collect-individual-epa-listings) and test the original 84 PHEVs missing both fields.
+- [x] Add a [repeatable collector](data-raw/README.md#collect-individual-epa-listings) and test the original 84 PHEVs missing both fields.
 - [x] Review the remaining PHEV gaps and record the [source pages and exceptions](data-raw/epa-listings-review.csv).
 - [x] Review the 553 BEVs from model year 2010 onward without MSRP bounds.
 - [ ] Verify live HTML against the pilot and BEV review, then expand to the other powertrains.
 
-**December 22, 2026 progress.** The [PHEV review](README.md#phev-listing-review-on-december-22-2026)
+**December 22, 2026 progress.** The [PHEV review](data-raw/matching.md#phev-listing-review-on-december-22-2026)
 expanded the extract from 156 to 462 IDs. The archived EPA rows and all
 previously populated values stayed unchanged. Direct requests failed at DNS
 resolution. An offline replay using indexed text reproduced the updated
@@ -60,7 +61,7 @@ Of the 17 unresolved electric-only ranges, 16 exceed the reported blended
 distance and one listing was unavailable. Recheck these on a fresh EPA
 archive. After the PHEV review, 374 plug-in price gaps remained, including 338 BEVs.
 
-The [BEV review](README.md#bev-listing-review-on-december-22-2026) added
+The [BEV review](data-raw/matching.md#bev-listing-review-on-december-22-2026) added
 127 EPA prices or intervals, bringing the extract to 589 IDs. It filled
 84 gaps and added bounds alongside 43 existing listed prices. No populated
 values changed. An offline replay of 518 indexed mobile sections skipped
@@ -99,7 +100,7 @@ and no published price. Compare the pilot with the saved listings.
 
 - [x] Test city, highway and combined MPG together on gasoline, diesel and non-plug-in hybrid matches.
 
-The MPG-only rule flagged 3,683 IDs. The [engine review](README.md#carsheet-engine-review)
+The MPG-only rule flagged 3,683 IDs. The [engine review](data-raw/matching.md#carsheet-engine-review)
 kept 31 links where engine evidence could not support the exclusion. The
 final rule removed 9,339 links while retaining every previously matched
 EPA ID and CarSheet trim. Ties and trims without an exact match remain
@@ -124,7 +125,7 @@ unchanged. A narrower interval alone cannot establish accuracy.
 
 - [x] Bring EPA listing distances into candidate selection before summarizing CarSheet trims.
 
-The [PHEV range rule](README.md#phev-range-matching) added 38 CarSheet
+The [PHEV range rule](data-raw/matching.md#phev-range-matching) added 38 CarSheet
 trims across 15 IDs without dropping any links. Each new trim also matched
 EPA combined gasoline MPG. CarSheet coverage rose from 234 to 248 PHEVs.
 Exact listing distances now handle the 2012 Prius Plug-in and 2018–2021
@@ -147,7 +148,7 @@ without a price. All non-PHEV records stayed unchanged.
 
 - [x] Create [data-raw/crosswalk.csv](data-raw/crosswalk.csv) for decisions about which source records belong to which vehicles.
 
-The [CarSheet crosswalk](README.md#reviewed-carsheet-links) replaces the
+The [CarSheet crosswalk](data-raw/matching.md#reviewed-carsheet-links) replaces the
 hardcoded PHEV exceptions with 61 included links for 35 EPA IDs and four
 exclusions for the ELR Sport and Prius Prime variants. The offline rebuild
 produced a byte-for-byte identical Parquet file. Tests verify every active
@@ -158,17 +159,17 @@ Add `ovs_id` for trim-specific decisions if step 8 proceeds.
 
 ### 5. Resolve EV variants by manufacturer
 
-- [x] Resolve [Rivian variants](README.md#rivian-variants) and recount missing prices.
-- [x] Resolve [Tesla variants](README.md#tesla-variants) and check changed matches against EPA listings.
-- [x] Resolve [Ford variants](README.md#ford-variants) and check battery and performance packages.
-- [x] Resolve [BMW variants](README.md#bmw-variants) and review US availability.
-- [x] Resolve [Ferrari variants](README.md#ferrari-variants) and separate the SF90 XX prices by body.
-- [x] Resolve [Volvo variants](README.md#volvo-variants) and check US launch years and standard wheels.
-- [x] Resolve [Mercedes-Benz variants](README.md#mercedes-benz-variants) and separate EQ bodies and badges.
-- [x] Resolve [Porsche variants](README.md#porsche-variants) and separate Taycan battery options and body styles.
-- [x] Review [Rolls-Royce Spectre variants](README.md#rolls-royce-variants) by badge and wheel size.
-- [x] Review [BYD e6 fleet pricing and battery changes](README.md#byd-variants) by model year.
-- [x] Resolve [Lucid variants](README.md#lucid-variants) by trim and wheel size.
+- [x] Resolve [Rivian variants](data-raw/matching.md#rivian-variants) and recount missing prices.
+- [x] Resolve [Tesla variants](data-raw/matching.md#tesla-variants) and check changed matches against EPA listings.
+- [x] Resolve [Ford variants](data-raw/matching.md#ford-variants) and check battery and performance packages.
+- [x] Resolve [BMW variants](data-raw/matching.md#bmw-variants) and review US availability.
+- [x] Resolve [Ferrari variants](data-raw/matching.md#ferrari-variants) and separate the SF90 XX prices by body.
+- [x] Resolve [Volvo variants](data-raw/matching.md#volvo-variants) and check US launch years and standard wheels.
+- [x] Resolve [Mercedes-Benz variants](data-raw/matching.md#mercedes-benz-variants) and separate EQ bodies and badges.
+- [x] Resolve [Porsche variants](data-raw/matching.md#porsche-variants) and separate Taycan battery options and body styles.
+- [x] Review [Rolls-Royce Spectre variants](data-raw/matching.md#rolls-royce-variants) by badge and wheel size.
+- [x] Review [BYD e6 fleet pricing and battery changes](data-raw/matching.md#byd-variants) by model year.
+- [x] Resolve [Lucid variants](data-raw/matching.md#lucid-variants) by trim and wheel size.
 
 | Make | Missing at baseline | After steps 1–4 | After BYD review |
 | --- | ---: | ---: | ---: |
@@ -265,7 +266,7 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 
 ### 6. Expose match quality and conflicting evidence
 
-- [x] Define and document the [match quality and conflict fields](README.md#match-quality-and-conflicts).
+- [x] Define and document the [match quality and conflict fields](vignettes/sources.qmd#match-quality-and-conflicts).
 
 The file gained `match_method`, `match_quality`, `msrp_type`, `msrp_n_sources`,
 `msrp_conflict`, `range_conflict` and `manually_reviewed`. All existing
@@ -287,7 +288,7 @@ $1,995 delivery fee. Add an entry to the review only with evidence.
 
 - [x] Generate a [Markdown summary](data-raw/quality-report.md) from the saved inputs and previous release.
 
-Every build now writes the [report](README.md#rebuild-and-test). The baseline
+Every build now writes the [report](data-raw/README.md#rebuild-and-test). The baseline
 is the published commit in [previous-release.txt](data-raw/previous-release.txt),
 currently `d3c6021`. Tests reconcile the totals to the Parquet file, rebuild
 the report from identical inputs, and cover a first release, an EPA revision
@@ -308,7 +309,7 @@ baseline without a previous release.
 ### 8. Publish trims with stable Open Vehicle Spec IDs
 
 - [x] Pilot separate trim rows and choose the format.
-- [x] Publish [trims.parquet](README.md#trims) with permanent IDs.
+- [x] Publish [trims.parquet](vignettes/get-started.qmd#trims) with permanent IDs.
 
 The pilot repeated every vehicle column on each trim. We chose a second file
 instead. [vehicles.parquet](data-raw/output/vehicles.parquet) stays one row per EPA ID
@@ -330,20 +331,20 @@ a label repeats or a rating is missing are candidates for step 9.
 
 - [ ] Use the quality report to choose missing fields that remain after the repeatable collection and matching steps.
 
-The first batch filled seven prices from [individual sources](README.md#individual-price-sources),
+The first batch filled seven prices from [individual sources](data-raw/matching.md#individual-price-sources),
 and two of those vehicles also gained trims, for a total of 24,765 trims on
 12,951 vehicles. The second batch filled nine more, for the MINI, Kia Soul EV
 and Dodge Charger Daytona. That leaves 120 BEVs and 16 PHEVs without a price.
 Coverage is 1,375 of 1,511 plug-ins (91.0%).
 
 DriveClean refuses scripts, so the owner saves its Specs & Trims pages and a
-[reader](README.md#add-driveclean-prices) checks each price against EPA. The first two
+[reader](data-raw/README.md#add-driveclean-prices) checks each price against EPA. The first two
 pages, for the 2025 Rivian R1S and R1T, matched on all 40 vehicles and agreed
 with all 15 prices already saved. They filled 16 gaps. The next 29 pages filled
 27 more, and CarSheet filled two for the 2023 Range Rover plug-ins. That leaves
 79 BEVs and 12 PHEVs. Coverage is 1,420 of 1,511 plug-ins (94.0%).
 
-The [largest conflicts](README.md#largest-price-conflicts) exposed Range Rover
+The [largest conflicts](data-raw/matching.md#largest-price-conflicts) exposed Range Rover
 Sports linked to Range Rover trims. Fixing that rule matched 399 more vehicles to
 trims and removed 28 wrong matches. That gave 25,348 trims on 13,322 vehicles,
 and 1,422 plug-ins (94.1%) have a price.
@@ -393,10 +394,12 @@ quality report after each batch.
 - [x] Draw the speedometer logo in the redline palette with [logo.R](data-raw/logo.R).
 - [x] Move the pipeline as mapped below. The rebuilt files are identical to the
   baseline, byte for byte.
-- [ ] Write the dictionary for both tables and the release script.
-- [ ] Split the README into a short home page and website pages.
+- [x] Write the [dictionary](data-raw/dictionary.csv) for both tables and the [release script](data-raw/release.R).
+- [x] Split the README into a short home page, [website pages](vignettes/),
+  [build instructions](data-raw/README.md) and [matching decisions](data-raw/matching.md).
 - [ ] Publish the first data release, after the owner approves it.
-- [ ] Build the website and add the check and deploy workflows.
+- [x] Add the check and website [workflows](.github/workflows/).
+- [ ] Render the website, after the first data release.
 
 | Before | After |
 | --- | --- |
@@ -407,7 +410,7 @@ quality report after each batch.
 | `data/quality-report.md` | `data-raw/quality-report.md` |
 | `data-raw/` source files, reviews and ID registry | No change |
 | `alternative-data-sources.md` | `data-raw/alternative-data-sources.md` |
-| `README.md` | Short home page, with the detail in `vignettes/` and `data-raw/README.md` |
+| `README.md` | Short home page, with the detail in `vignettes/`, `data-raw/README.md` and `data-raw/matching.md` |
 
 | Baseline file | Rows | Columns | MD5 |
 | --- | ---: | ---: | --- |
@@ -428,7 +431,7 @@ format, so adapt it as follows.
 - Data files are already in git history. Decide separately whether to stop
   committing them.
 - Use the gauge (speedometer) logo in a new color palette.
-- The [source terms](README.md#license-and-data-reuse) are now recorded. The owner
+- The [source terms](vignettes/sources.qmd#license-and-data-reuse) are now recorded. The owner
   prefers to keep data where terms are unclear. The owner decided to keep all
   collected data, and to keep the [23 second sources](data-raw/price-alternatives.csv)
   found for restricted prices on file. Remove nothing without asking.
