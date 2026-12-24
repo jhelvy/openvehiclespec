@@ -429,5 +429,6 @@ format, so adapt it as follows.
   committing them.
 - Use the gauge (speedometer) logo in a new color palette.
 - The [source terms](README.md#license-and-data-reuse) are now recorded. The owner
-  prefers to keep data where terms are unclear. Decide what to do with the
-  restricted sources before the first data release. Remove nothing without asking.
+  prefers to keep data where terms are unclear. The owner decided to keep all
+  collected data, and to keep the [23 second sources](data-raw/price-alternatives.csv)
+  found for restricted prices on file. Remove nothing without asking.

@@ -514,3 +514,12 @@ test_that("EV Compare extraction checks the feed and flattens source references"
   expect_error(extract_evcompare(modifyList(feed, list(count = 2L))))
   expect_error(extract_evcompare(modifyList(feed, list(license = "unknown"))))
 })
+
+test_that("every second source still matches the price it backs up", {
+  alternatives <- readr::read_csv("data-raw/price-alternatives.csv", show_col_types = FALSE)
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
+  current <- out[match(alternatives$id, out$id), ]
+  expect_equal(anyDuplicated(alternatives$id), 0)
+  expect_equal(current$listed_msrp_usd, alternatives$alternative_usd)
+  expect_equal(current$listed_msrp_source, alternatives$current_source)
+})

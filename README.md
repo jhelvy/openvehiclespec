@@ -1254,6 +1254,12 @@ The last column counts priced plug-ins that have no other price source.
 | CarGurus | Its [terms](https://www.cargurus.com/about/terms-of-use) bar systematic extraction by automated tools. | Restricted | 3 |
 | Kelley Blue Book | Its [terms](https://www.kbb.com/company/terms-of-service) allow personal use only and bar automated extraction. | Restricted | 2 |
 
+The four restricted rows, plus one Ferrari listed on two of these sites, are the
+only price for 46 plug-ins. A search on December 24, 2026 confirmed 23 of those
+prices elsewhere, all at the same amount. They are in
+[price-alternatives.csv](data-raw/price-alternatives.csv), which the build does
+not use. All current data is kept, including the 23 prices without a second source.
+
 US copyright [does not cover facts](https://supreme.justia.com/cases/federal/us/499/340/)
 such as a single price, though it can cover how a collection selects and
 arranges them. Website terms are a separate, contractual question.
