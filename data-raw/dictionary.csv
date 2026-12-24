@@ -1,0 +1,159 @@
+table,variable,type,unit,description,source
+vehicles,id,integer,,EPA vehicle ID. Unique in this table.,EPA
+vehicles,year,integer,,Model year.,EPA
+vehicles,make,character,,Manufacturer or division.,EPA
+vehicles,model,character,,"Model name, as EPA lists it.",EPA
+vehicles,powertrain,character,,"gasoline, diesel, flex (flex fuel), cng (compressed natural gas), hev (hybrid), phev (plug-in hybrid), bev (battery electric), fcev (fuel cell) or other.","EPA, derived"
+vehicles,msrp_usd,numeric,USD,"MSRP if the lowest and highest matched prices are equal. Nominal, as reported, usually without delivery.",Selected
+vehicles,msrp_min_usd,numeric,USD,Lowest matched MSRP.,Selected
+vehicles,msrp_max_usd,numeric,USD,Highest matched MSRP.,Selected
+vehicles,msrp_source,character,,"Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference.",Open Vehicle Spec
+vehicles,electric_range_mi,numeric,miles,Selected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi.,EPA or CarSheet
+vehicles,electric_range_source,character,,"Origin of electric_range_mi: epa.range, epa.rangeA or carsheet.",Open Vehicle Spec
+vehicles,carsheet_n,integer,,Number of matching CarSheet trims. 0 if none.,Open Vehicle Spec
+vehicles,evcompare_n,integer,,Number of matching EV Compare trims. 0 if none.,Open Vehicle Spec
+vehicles,barrels08,numeric,barrels/year,Annual petroleum consumption for the primary fuel. A barrel is 42 gallons. Includes production and distribution.,EPA
+vehicles,barrelsA08,numeric,barrels/year,Annual petroleum consumption for the second fuel. 0 if not available or not applicable.,EPA
+vehicles,charge120,numeric,hours,Time to charge at 120 V. 0 if not available or not applicable.,EPA
+vehicles,charge240,numeric,hours,Time to charge at 240 V. 0 if not available or not applicable.,EPA
+vehicles,city08,numeric,MPG or MPGe,City fuel economy for the primary fuel. MPGe for electric and natural gas vehicles.,EPA
+vehicles,city08U,numeric,MPG or MPGe,Unrounded city08. Not available for some vehicles. 0 if not available or not applicable.,EPA
+vehicles,cityA08,numeric,MPG or MPGe,City fuel economy for the second fuel. 0 if not available or not applicable.,EPA
+vehicles,cityA08U,numeric,MPG or MPGe,Unrounded cityA08. 0 if not available or not applicable.,EPA
+vehicles,cityCD,numeric,gallons/100 miles,City gasoline consumption in charge-depleting mode. Used only for blended plug-in hybrids. 0 if not available or not applicable.,EPA
+vehicles,cityE,numeric,kWh/100 miles,City electricity consumption. 0 if not available or not applicable.,EPA
+vehicles,cityUF,numeric,share,"EPA city utility factor, the share of electric driving for plug-in hybrids. 0 if not available or not applicable.",EPA
+vehicles,co2,numeric,g/mile,Tailpipe CO2 for the primary fuel. -1 if not available.,EPA
+vehicles,co2A,numeric,g/mile,Tailpipe CO2 for the second fuel. -1 if not available.,EPA
+vehicles,co2TailpipeAGpm,numeric,g/mile,Tailpipe CO2 for the second fuel. Estimated with an EPA emission factor before model year 2013. 0 if not available or not applicable.,EPA
+vehicles,co2TailpipeGpm,numeric,g/mile,Tailpipe CO2 for the primary fuel. Estimated with an EPA emission factor before model year 2013.,EPA
+vehicles,comb08,numeric,MPG or MPGe,Combined fuel economy for the primary fuel. MPGe for electric and natural gas vehicles.,EPA
+vehicles,comb08U,numeric,MPG or MPGe,Unrounded comb08. Not available for some vehicles. 0 if not available or not applicable.,EPA
+vehicles,combA08,numeric,MPG or MPGe,Combined fuel economy for the second fuel. 0 if not available or not applicable.,EPA
+vehicles,combA08U,numeric,MPG or MPGe,Unrounded combA08. 0 if not available or not applicable.,EPA
+vehicles,combE,numeric,kWh/100 miles,Combined electricity consumption. 0 if not available or not applicable.,EPA
+vehicles,combinedCD,numeric,gallons/100 miles,Combined gasoline consumption in charge-depleting mode. Used only for blended plug-in hybrids. 0 if not available or not applicable.,EPA
+vehicles,combinedUF,numeric,share,"EPA combined utility factor, the share of electric driving for plug-in hybrids. 0 if not available or not applicable.",EPA
+vehicles,cylinders,integer,,Engine cylinders.,EPA
+vehicles,displ,numeric,liters,Engine displacement.,EPA
+vehicles,drive,character,,"Drive axle type, as EPA lists it. EPA did not separate all-wheel from four-wheel drive before model year 2010.",EPA
+vehicles,engId,numeric,,EPA model type index.,EPA
+vehicles,eng_dscr,character,,Engine descriptor.,EPA
+vehicles,feScore,numeric,1-10,EPA Fuel Economy Score. -1 if not available.,EPA
+vehicles,fuelCost08,numeric,USD/year,"Annual cost of the primary fuel for 15,000 miles, 55% of them in the city.",EPA
+vehicles,fuelCostA08,numeric,USD/year,"Annual cost of the second fuel for 15,000 miles, 55% of them in the city. 0 if not available or not applicable.",EPA
+vehicles,fuelType,character,,"Fuel type, combining fuelType1 and fuelType2.",EPA
+vehicles,fuelType1,character,,Primary fuel. The conventional fuel in a dual-fuel vehicle.,EPA
+vehicles,ghgScore,numeric,1-10,EPA greenhouse gas score. -1 if not available.,EPA
+vehicles,ghgScoreA,numeric,1-10,EPA greenhouse gas score on the second fuel. -1 if not available.,EPA
+vehicles,highway08,numeric,MPG or MPGe,Highway fuel economy for the primary fuel. MPGe for electric and natural gas vehicles.,EPA
+vehicles,highway08U,numeric,MPG or MPGe,Unrounded highway08. Not available for some vehicles. 0 if not available or not applicable.,EPA
+vehicles,highwayA08,numeric,MPG or MPGe,Highway fuel economy for the second fuel. 0 if not available or not applicable.,EPA
+vehicles,highwayA08U,numeric,MPG or MPGe,Unrounded highwayA08. 0 if not available or not applicable.,EPA
+vehicles,highwayCD,numeric,gallons/100 miles,Highway gasoline consumption in charge-depleting mode. Used only for blended plug-in hybrids. 0 if not available or not applicable.,EPA
+vehicles,highwayE,numeric,kWh/100 miles,Highway electricity consumption. 0 if not available or not applicable.,EPA
+vehicles,highwayUF,numeric,share,"EPA highway utility factor, the share of electric driving for plug-in hybrids. 0 if not available or not applicable.",EPA
+vehicles,hlv,numeric,cubic feet,Hatchback luggage volume. 0 if not available or not applicable.,EPA
+vehicles,hpv,numeric,cubic feet,Hatchback passenger volume. 0 if not available or not applicable.,EPA
+vehicles,lv2,numeric,cubic feet,Two-door luggage volume. 0 if not available or not applicable.,EPA
+vehicles,lv4,numeric,cubic feet,Four-door luggage volume. 0 if not available or not applicable.,EPA
+vehicles,mpgData,character,,"Y if drivers have shared My MPG data for the vehicle, otherwise N.",EPA
+vehicles,phevBlended,logical,,TRUE if a plug-in hybrid uses both gasoline and electricity in charge-depleting mode.,EPA
+vehicles,pv2,numeric,cubic feet,Two-door passenger volume. 0 if not available or not applicable.,EPA
+vehicles,pv4,numeric,cubic feet,Four-door passenger volume. 0 if not available or not applicable.,EPA
+vehicles,range,numeric,miles,EPA range on the primary fuel. Filled for electric and fuel cell vehicles and plug-in hybrids. 0 if not available or not applicable.,EPA
+vehicles,rangeCity,numeric,miles,EPA city range on the primary fuel. 0 if not available or not applicable.,EPA
+vehicles,rangeCityA,numeric,miles,EPA city range on the second fuel. 0 if not available or not applicable.,EPA
+vehicles,rangeHwy,numeric,miles,EPA highway range on the primary fuel. 0 if not available or not applicable.,EPA
+vehicles,rangeHwyA,numeric,miles,EPA highway range on the second fuel. 0 if not available or not applicable.,EPA
+vehicles,trany,character,,Transmission.,EPA
+vehicles,UCity,numeric,MPG or MPGe,"Unadjusted city fuel economy for the primary fuel, from the EPA test.",EPA
+vehicles,UCityA,numeric,MPG or MPGe,Unadjusted city fuel economy for the second fuel. 0 if not available or not applicable.,EPA
+vehicles,UHighway,numeric,MPG or MPGe,"Unadjusted highway fuel economy for the primary fuel, from the EPA test.",EPA
+vehicles,UHighwayA,numeric,MPG or MPGe,Unadjusted highway fuel economy for the second fuel. 0 if not available or not applicable.,EPA
+vehicles,VClass,character,,EPA vehicle size class.,EPA
+vehicles,youSaveSpend,numeric,USD,Fuel cost saved over five years compared to an average car. Negative means more spent.,EPA
+vehicles,baseModel,character,,Base model name.,EPA
+vehicles,guzzler,character,,G or T if the vehicle is subject to the gas guzzler tax. EPA does not define the value S.,EPA
+vehicles,trans_dscr,character,,Transmission descriptor.,EPA
+vehicles,tCharger,character,,T if the vehicle is turbocharged.,EPA
+vehicles,sCharger,character,,S if the vehicle is supercharged.,EPA
+vehicles,atvType,character,,"Type of alternative fuel or advanced technology vehicle, such as EV, Plug-in Hybrid, Hybrid, FFV or Diesel.",EPA
+vehicles,fuelType2,character,,"Second fuel in a dual-fuel vehicle, such as E85 or electricity.",EPA
+vehicles,rangeA,character,miles,"EPA range on the second fuel, kept as text. For plug-in hybrids this is the charge-depleting range.",EPA
+vehicles,evMotor,character,,"Electric motor, kept as text. EPA describes it in kW, but older hybrids list the battery.",EPA
+vehicles,mfrCode,character,,Three-character manufacturer code.,EPA
+vehicles,c240Dscr,character,,Charger description for charge240.,EPA
+vehicles,charge240b,numeric,hours,Time to charge at 240 V with the alternate charger. 0 if not available or not applicable.,EPA
+vehicles,c240bDscr,character,,Alternate charger description.,EPA
+vehicles,createdOn,character,,Date EPA created the record.,EPA
+vehicles,modifiedOn,character,,Date EPA last modified the record.,EPA
+vehicles,startStop,character,,Y or N for stop-start technology. Missing for older vehicles.,EPA
+vehicles,phevCity,numeric,MPGe,EPA composite gasoline and electricity city rating for plug-in hybrids. 0 if not available or not applicable.,EPA
+vehicles,phevHwy,numeric,MPGe,EPA composite gasoline and electricity highway rating for plug-in hybrids. 0 if not available or not applicable.,EPA
+vehicles,phevComb,numeric,MPGe,EPA composite gasoline and electricity combined rating for plug-in hybrids. 0 if not available or not applicable.,EPA
+vehicles,drivetrain,character,,"FWD, RWD, AWD, 4WD or 4WD/AWD, from drive.","EPA, derived"
+vehicles,epa_electric_mi,numeric,miles,"EPA electric range, from range for electric vehicles and rangeA for plug-in hybrids.","EPA, derived"
+vehicles,battery_pack,character,,"Battery pack name. A Tesla number is a badge, not a capacity.",Model name or individual sources
+vehicles,motor_count,integer,,Number of electric motors. Filled for a few makes.,Model name
+vehicles,wheel_size_in,integer,inches,Wheel diameter. Missing if EPA groups several sizes.,Model name
+vehicles,performance_variant,logical,,TRUE if the vehicle is a performance version. Filled for a few makes.,Model name
+vehicles,carsheet_match,character,,"Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev.",Open Vehicle Spec
+vehicles,carsheet_ids,character,,"CarSheet IDs, separated by a vertical bar.",CarSheet
+vehicles,carsheet_trim,character,,"CarSheet trim, if the matches agree.",CarSheet
+vehicles,carsheet_msrp_min_usd,numeric,USD,Lowest CarSheet MSRP.,CarSheet
+vehicles,carsheet_msrp_max_usd,numeric,USD,Highest CarSheet MSRP.,CarSheet
+vehicles,carsheet_horsepower,numeric,hp,"Horsepower, if the matches agree.",CarSheet
+vehicles,carsheet_curb_weight_lbs,numeric,pounds,"Curb weight, if the matches agree.",CarSheet
+vehicles,carsheet_electric_mi,numeric,miles,CarSheet's electric range. Electric-only or charge-depleting miles for a plug-in hybrid.,CarSheet
+vehicles,carsheet_range_mi,numeric,miles,CarSheet's total range for vehicles without a plug.,CarSheet
+vehicles,carsheet_variant_id,character,,CarSheet ID of a trim that matches except for wheels or options.,CarSheet
+vehicles,carsheet_variant_trim,character,,Name of the carsheet_variant_id trim.,CarSheet
+vehicles,carsheet_variant_msrp_usd,numeric,USD,Starting MSRP of the carsheet_variant_id trim.,CarSheet
+vehicles,evcompare_ids,character,,"EV Compare IDs, separated by a vertical bar.",EV Compare
+vehicles,evcompare_trim,character,,"EV Compare trim, if the matches agree.",EV Compare
+vehicles,evcompare_msrp_min_usd,integer,USD,Lowest EV Compare MSRP.,EV Compare
+vehicles,evcompare_msrp_max_usd,integer,USD,Highest EV Compare MSRP.,EV Compare
+vehicles,evcompare_battery_kwh,numeric,kWh,"Usable battery energy, if the matches agree.",EV Compare
+vehicles,evcompare_max_dc_kw,integer,kW,"Peak DC charging power, if the matches agree.",EV Compare
+vehicles,driveclean_msrp_usd,numeric,USD,Listed MSRP.,DriveClean
+vehicles,driveclean_url,character,,Page with the DriveClean price.,DriveClean
+vehicles,afdc_page,numeric,,Page of the PDF guide.,AFDC
+vehicles,afdc_electric_mi,numeric,miles,Electric range in the guide. Can include blended use.,AFDC
+vehicles,afdc_total_mi,numeric,miles,Total range in the guide.,AFDC
+vehicles,afdc_battery_kwh,numeric,kWh,Battery capacity in the guide. Can differ from usable energy.,AFDC
+vehicles,afdc_base_msrp_usd,numeric,USD,Base MSRP in the guide.,AFDC
+vehicles,insideevs_label,character,,Model label in the article.,InsideEVs
+vehicles,insideevs_base_msrp_usd,numeric,USD,Base MSRP for the wheel configuration.,InsideEVs
+vehicles,insideevs_url,character,,Article with the InsideEVs price.,InsideEVs
+vehicles,cars_com_label,character,,Cars.com style.,Cars.com
+vehicles,cars_com_base_msrp_usd,numeric,USD,Starting MSRP.,Cars.com
+vehicles,cars_com_url,character,,Page with the Cars.com price.,Cars.com
+vehicles,cargurus_label,character,,CarGurus trim and drive.,CarGurus
+vehicles,cargurus_base_msrp_usd,numeric,USD,Base MSRP.,CarGurus
+vehicles,cargurus_url,character,,Page with the CarGurus price.,CarGurus
+vehicles,manufacturer_min_usd,numeric,USD,Lowest MSRP published by the carmaker.,Carmakers
+vehicles,manufacturer_max_usd,numeric,USD,Highest MSRP published by the carmaker.,Carmakers
+vehicles,epa_listing_min_usd,numeric,USD,Lowest MSRP in the FuelEconomy.gov listing.,"FuelEconomy.gov, credited to Edmunds"
+vehicles,epa_listing_max_usd,numeric,USD,Highest MSRP in the FuelEconomy.gov listing.,"FuelEconomy.gov, credited to Edmunds"
+vehicles,epa_listing_electric_mi,numeric,miles,Upper end of the electric-only range in the FuelEconomy.gov listing.,FuelEconomy.gov
+vehicles,listed_msrp_usd,numeric,USD,One listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing.,Selected
+vehicles,listed_msrp_source,character,,Source of listed_msrp_usd.,Open Vehicle Spec
+vehicles,total_range_mi,numeric,miles,"Total EPA range for electric vehicles and plug-in hybrids, including miles on a charged battery.","EPA, derived"
+vehicles,charge_depleting_range_mi,numeric,miles,EPA miles before a plug-in hybrid's battery is depleted. Can include some gasoline use.,"EPA, derived"
+vehicles,all_electric_range_mi,numeric,miles,Electric-only range. The best field for comparing electric vehicles and plug-in hybrids.,EPA or FuelEconomy.gov
+vehicles,match_method,character,,"How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim.",Open Vehicle Spec
+vehicles,match_quality,character,,"exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings.",Open Vehicle Spec
+vehicles,msrp_type,character,,"trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only).",Open Vehicle Spec
+vehicles,msrp_n_sources,integer,,Number of sources that give the selected price. They are not always independent.,Open Vehicle Spec
+vehicles,msrp_conflict,logical,,TRUE if prices disagree without an explanation. Missing if there was nothing to compare.,Open Vehicle Spec
+vehicles,range_conflict,logical,,TRUE if a listing reports more electric-only than charge-depleting miles. Missing if there was nothing to compare.,Open Vehicle Spec
+vehicles,manually_reviewed,logical,,TRUE if a saved record covers this vehicle. Missing if it has no price.,Open Vehicle Spec
+trims,ovs_id,character,,Permanent ID of the trim. Unique in this table.,Open Vehicle Spec
+trims,id,integer,,EPA vehicle ID. Joins to the vehicles table.,EPA
+trims,trim,character,,Trim name from the first source listed.,First source listed
+trims,msrp_usd,numeric,USD,"MSRP of the trim. Nominal, as reported. Never missing.",First source listed
+trims,horsepower,numeric,hp,Horsepower.,CarSheet
+trims,curb_weight_lbs,numeric,pounds,Curb weight.,CarSheet
+trims,battery_kwh,numeric,kWh,Usable battery energy.,EV Compare
+trims,sources,character,,"Sources for the row, separated by a vertical bar. The first supplies the name and price.",Open Vehicle Spec

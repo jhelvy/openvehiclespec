@@ -7,3 +7,4 @@
 
 .cache/epa-listings/
 data-raw/driveclean/
+data-raw/output/manifest.json

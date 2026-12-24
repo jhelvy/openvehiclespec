@@ -97,3 +97,15 @@ test_that("a reviewed split retires the old ID for good", {
   expect_error(update_registry(split, mutate(linked, successors = "OVS-000009")))
   expect_error(update_registry(bind_rows(rows, rows[1, ]), registry))
 })
+
+test_that("the dictionary describes every column in both tables", {
+  dictionary <- readr::read_csv("data-raw/dictionary.csv", show_col_types = FALSE)
+  type <- function(data) unname(vapply(data, function(x) class(x)[1], character(1)))
+  tables <- list(vehicles = saved, trims = public)
+  for (table in names(tables)) {
+    rows <- dictionary[dictionary$table == table, ]
+    expect_equal(rows$variable, names(tables[[table]]), label = table)
+    expect_equal(rows$type, type(tables[[table]]), label = table)
+  }
+  expect_false(anyNA(dictionary[c("description", "source")]))
+})
