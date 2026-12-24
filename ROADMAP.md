@@ -343,7 +343,13 @@ with all 15 prices already saved. They filled 16 gaps. The next 29 pages filled
 27 more, and CarSheet filled two for the 2023 Range Rover plug-ins. That leaves
 79 BEVs and 12 PHEVs. Coverage is 1,420 of 1,511 plug-ins (94.0%).
 
-- [ ] Review the 60 flagged price conflicts, starting with the 11 that differ by more than 5% and the remaining gaps.
+The [largest conflicts](README.md#largest-price-conflicts) exposed Range Rover
+Sports linked to Range Rover trims. Fixing that rule matched 399 more vehicles to
+trims and removed 28 wrong matches. There are now 25,348 trims on 13,322 vehicles,
+and 1,422 plug-ins (94.1%) have a price.
+
+- [x] Search for the 11 price conflicts above 5%. Four are resolved.
+- [ ] Review the remaining 57 flagged price conflicts and 89 gaps.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide

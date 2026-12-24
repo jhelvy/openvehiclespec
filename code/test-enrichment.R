@@ -403,7 +403,9 @@ test_that("individual sources fill reviewed gaps and leave uncertain prices open
   starting <- filter(out, id %in% c(42291, 42373, 42374, 44778, 44779)) |> arrange(id)
   expect_equal(starting$listed_msrp_usd, c(135000, 95150, 78300, 84800, 87400))
   expect_equal(starting$listed_msrp_source, c("motor_authority", "kbb", "kbb", "electrek", "electrek"))
-  expect_true(all(is.na(starting$msrp_min_usd)))
+  expect_true(all(is.na(starting$msrp_min_usd[starting$id != 44779])))
+  # CarSheet lists the Sportback's trims from the same price.
+  expect_equal(one(44779)$msrp_min_usd, 87400)
   expect_true(all(is.na(filter(out, id %in% c(39409, 41978, 42377))$listed_msrp_usd)))
 })
 
@@ -424,6 +426,12 @@ test_that("saved DriveClean pages fill gaps without prices from other vehicles",
   expect_equal(listed(c(49127, 49128, 49129)), c(39150, 39150, 43880))
   expect_equal(listed(48699:48701), c(89395, 75195, 75490))
   expect_equal(listed(48724:48726), c(67500, 68700, 70700))
+  # The Range Rover Sport takes its own trims, not the Range Rover's.
+  sport <- filter(out, id == 43322)
+  expect_equal(c(sport$msrp_min_usd, sport$msrp_max_usd), c(83000, 90000))
+  # DriveClean gave these two another variant's price.
+  expect_true(all(is.na(out$driveclean_msrp_usd[match(c(46025, 48342), out$id)])))
+  expect_equal(listed(46025), 90900)
   # EV Compare's $67,500 for the dual motor belongs to the single motor.
   expect_equal(listed(48409), 76000)
   expect_true(is.na(out$msrp_min_usd[match(48409, out$id)]))

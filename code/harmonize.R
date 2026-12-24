@@ -341,6 +341,21 @@ porsche_trim_matches <- function(label, trim, body_style) {
   )
 }
 
+# The longest CarSheet model of the same make and year that starts the EPA model
+# name and is longer than the EPA base model.
+longer_models <- function(epa, cars) {
+  epa |>
+    transmute(id, year, brand = name_key(make), label = str_to_lower(model),
+              base = str_length(name_key(baseModel))) |>
+    inner_join(
+      cars |> distinct(year, brand = name_key(make), start = str_to_lower(model)),
+      join_by(year, brand), relationship = "many-to-many"
+    ) |>
+    filter(str_starts(label, fixed(str_c(start, " "))), str_length(name_key(start)) > base) |>
+    slice_max(str_length(start), n = 1, by = id, with_ties = FALSE) |>
+    transmute(id, longer_name = name_key(start))
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
@@ -403,6 +418,8 @@ match_carsheet <- function(epa, cars, crosswalk) {
         .default = str_extract(str_to_lower(model), "\\b(sedan|coupe|convertible|wagon|hatchback)\\b")
       ),
       doors = str_match(str_to_lower(model), "\\b([2-5])[- ]?dr\\b")[, 2],
+      gm_series = if_else(make %in% c("Chevrolet", "GMC"),
+                          str_extract(model, "(?<![/0-9])[1-3]500(?= )"), NA_character_),
       gearbox = str_extract(str_to_lower(trany), "^(automatic|manual)"),
       cyl = if_else(powertrain %in% c("bev", "fcev"), 0, cylinders),
       base_name = case_when(
@@ -435,7 +452,10 @@ match_carsheet <- function(epa, cars, crosswalk) {
       filter(base_name != name, !(brand == "ferrari" & base_name == "sf90"),
              !(brand == "rollsroyce" & base_name == "spectre"),
              !(brand == "volvo" & base_name %in% c("ex30", "ex90"))) |>
-      mutate(name = base_name, rule = "base_rating")
+      # A Range Rover Sport is not a Range Rover when CarSheet lists both.
+      left_join(longer_models(epa, cars), join_by(id)) |>
+      mutate(name = coalesce(longer_name, base_name), rule = "base_rating") |>
+      select(-longer_name)
   )
 
   trims <- cars |>
@@ -489,6 +509,7 @@ match_carsheet <- function(epa, cars, crosswalk) {
       !(tesla | bmw | lucid) | (name == base_name & trim == variant),
       !porsche | (name == base_name & porsche_trim_matches(variant, trim, body_style)),
       is.na(body) | body == str_to_lower(body_style),
+      coalesce(gm_series == str_extract(trim, "\\b[1-3]500\\b"), TRUE),
       !bmw | base_name == "i3" | wheel_size_in %in% 18:22
     ) |>
     mutate(

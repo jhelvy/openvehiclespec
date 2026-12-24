@@ -7,7 +7,8 @@ driveclean_excluded <- c(
   46939:46941, 48308, 48309, 48335:48337, # BMW
   47217, 48446, 48448:48450, 47224, 47225, 48668, # Ferrari, Volvo, Land Rover
   47478:47481, 48440:48443, 45017, 45196, 49092, # Rolls-Royce, Tesla, Hyundai
-  48682, 49030 # Audi, Mazda
+  48682, 49030, # Audi, Mazda
+  46025, 48342 # Porsche, Chevrolet
 )
 
 # Prices accepted in the README reviews although the published ranges differ.

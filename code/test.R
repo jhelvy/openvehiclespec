@@ -71,6 +71,25 @@ test_that("a reviewed link can align a name and missing PHEV label only for its 
   expect_error(match_carsheet(configs, mutate(trims, electric_range_mi = 31), review), "incompatible")
 })
 
+test_that("a longer CarSheet model takes the place of the base model", {
+  configs <- x[3, ] |> mutate(model = "Two Plus Long Range")
+  trims <- cars[c(4, 4), ] |> mutate(carsheet_id = c("base", "longer"), model = c("Two", "Two Plus"))
+  expect_equal(match_carsheet(configs, trims[1, ], none)$carsheet_ids, "base")
+  expect_equal(match_carsheet(configs, trims, none)$carsheet_ids, "longer")
+  # Whole words only, so a "Two P" is no Two Plus.
+  trims$model[2] <- "Two P"
+  expect_equal(match_carsheet(configs, trims, none)$carsheet_ids, "base")
+})
+
+test_that("a GM trim that names another truck series is not a match", {
+  configs <- x[3, ] |> mutate(make = "GMC", model = "Two 1500 AWD")
+  trims <- cars[rep(4, 3), ] |>
+    mutate(carsheet_id = c("a", "b", "c"), make = "GMC", trim = c("SLE 1500", "SLE 2500", "SLT"))
+  expect_equal(match_carsheet(configs, trims, none)$carsheet_ids, "a|c")
+  configs$model <- "Two 1500/2500 AWD"
+  expect_equal(match_carsheet(configs, trims, none)$carsheet_ids, "a|b|c")
+})
+
 test_that("the most recent review overrides automatic matching only for that pair", {
   configs <- x[c(3, 3), ] |> mutate(id = 3:4)
   exclude <- mutate(review, decision = "exclude", reviewed_date = reviewed_date + 1)
