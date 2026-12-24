@@ -331,9 +331,10 @@ a label repeats or a rating is missing are candidates for step 9.
 - [ ] Use the quality report to choose missing fields that remain after the repeatable collection and matching steps.
 
 The first batch filled seven prices from [individual sources](README.md#individual-price-sources),
-which leaves 128 BEVs and 17 PHEVs without one. Coverage is 1,366 of 1,511
-plug-ins (90.4%). Two of the vehicles also gained trims, for a total of 24,765
-trims on 12,951 vehicles.
+and two of those vehicles also gained trims, for a total of 24,765 trims on
+12,951 vehicles. The second batch filled nine more, for the MINI, Kia Soul EV
+and Dodge Charger Daytona. That leaves 120 BEVs and 16 PHEVs without a price.
+Coverage is 1,375 of 1,511 plug-ins (91.0%).
 
 DriveClean turns away AI crawlers, so the owner runs a [collector](README.md#collect-driveclean-prices)
 for it. Its parser reproduces the 28 accepted Lucid prices on saved pages.

@@ -406,6 +406,18 @@ test_that("individual sources fill reviewed gaps and leave uncertain prices open
   expect_true(all(is.na(filter(out, id %in% c(39409, 41978, 42377))$listed_msrp_usd)))
 })
 
+test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bounds", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  cars <- filter(out, id %in% c(39322, 42634, 43953, 43965)) |> arrange(id)
+  expect_equal(cars$listed_msrp_usd, c(32250, 29900, 29900, 41500))
+  expect_equal(unique(cars$listed_msrp_source), "cars_com")
+  # Tires and wheels cost extra, so the EPA IDs that name them share a starting price.
+  charger <- filter(out, id %in% 48782:48786) |> arrange(id)
+  expect_equal(charger$listed_msrp_usd, rep(c(59595, 73190), c(3, 2)))
+  expect_equal(unique(charger$listed_msrp_source), "carscoops")
+  expect_true(all(is.na(c(cars$msrp_min_usd, charger$msrp_min_usd))))
+})
+
 test_that("manual observations reject unsupported units, scope and conflicting updates", {
   observations <- read_manual_values() |> filter(epa_id %in% c(33383, 39880))
   original <- observations |>

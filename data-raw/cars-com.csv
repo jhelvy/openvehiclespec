@@ -32,3 +32,7 @@ id,year,make,model,cars_com_label,cars_com_base_msrp_usd,cars_com_url
 48441,2025,Rolls-Royce,Spectre Black Badge (23 inch wheels),Black Badge Coupe,465000,https://www.cars.com/research/rolls_royce-spectre-2025/specs/471763/
 48442,2025,Rolls-Royce,Spectre (22 inch wheels),Coupe,395000,https://www.cars.com/research/rolls_royce-spectre-2025/specs/
 48443,2025,Rolls-Royce,Spectre (23 inch Wheels),Coupe,395000,https://www.cars.com/research/rolls_royce-spectre-2025/specs/
+39322,2018,Kia,Soul Electric,EV-e Auto,32250,https://www.cars.com/research/kia-soul_ev-2018/specs
+42634,2021,MINI,Cooper SE Hardtop 2 door,Cooper SE FWD,29900,https://www.cars.com/research/mini-se_hardtop-2021/specs
+43953,2022,MINI,Cooper SE Hardtop 2 door,Cooper SE FWD,29900,https://www.cars.com/research/mini-se_hardtop-2022/specs
+43965,2022,MINI,Cooper SE Countryman All4,Cooper SE ALL4,41500,https://www.cars.com/research/mini-se_countryman-2022/specs

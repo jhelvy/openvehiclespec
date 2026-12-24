@@ -99,9 +99,9 @@ after the next build, `successors` with the new IDs separated by a vertical bar.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 705 | 274 | 979 | 128 |
-| Plug-in hybrid | 404 | 366 | 21 | 387 | 17 |
-| Combined | 1,511 | 1,071 | 295 | 1,366 | 145 |
+| Battery electric | 1,107 | 705 | 282 | 987 | 120 |
+| Plug-in hybrid | 404 | 366 | 22 | 388 | 16 |
+| Combined | 1,511 | 1,071 | 304 | 1,375 | 136 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -112,12 +112,12 @@ The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 [Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants),
 nine for [Porsche](#porsche-variants), six for [Rolls-Royce](#rolls-royce-variants),
 one for [BYD](#byd-variants) and seven for [Lucid](#lucid-variants).
-[Individual sources](#individual-price-sources) filled seven more.
+[Individual sources](#individual-price-sources) filled 16 more.
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 90.4% coverage across plug-ins.
+price. Counting any price gives 91.0% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -164,10 +164,10 @@ reviewed and which pages were available.
 | --- | --- |
 | [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 297 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
 | InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants), eight [Mercedes-Benz](#mercedes-benz-variants), eight [Porsche](#porsche-variants) and 33 [Lucid](#lucid-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
-| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, one Porsche and six [Rolls-Royce](#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
+| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, three MINI, one Kia, one Porsche and six [Rolls-Royce](#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
-| [Individual observations](data-raw/manual-values.csv) | [BYD e6](#byd-variants) fleet MSRP for 2012 and battery label for 2018, and five [starting prices](#individual-price-sources). Match `epa_id`, year, make, model and field. Each observation records its publisher, URL, dates and rationale. |
+| [Individual observations](data-raw/manual-values.csv) | [BYD e6](#byd-variants) fleet MSRP for 2012 and battery label for 2018, and ten [starting prices](#individual-price-sources). Match `epa_id`, year, make, model and field. Each observation records its publisher, URL, dates and rationale. |
 | [Manufacturer pricing](data-raw/manufacturer.csv) | 117 trim prices for 77 IDs from Ford, Honda, Hyundai, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
 | [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](#collect-individual-epa-listings). |
 
@@ -238,9 +238,9 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 | --- | ---: | ---: | ---: |
 | `msrp_conflict` | 58 | 455 | 998 |
 | `range_conflict` | 16 | 862 | 633 |
-| `manually_reviewed` | 576 | 790 | 145 |
+| `manually_reviewed` | 585 | 790 | 136 |
 
-Across all powertrains, 18,798 of 22,620 prices have an `exact` match, 163
+Across all powertrains, 18,798 of 22,629 prices have an `exact` match, 172
 are `reviewed`, 2,444 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there.
@@ -986,6 +986,10 @@ price only after reading it on the source page.
 | 2022 Audi e-tron S | 44778, 44779 | [Audi's prices](https://electrek.co/2021/08/17/audi-e-tron-s-three-motor-electric-suv-us-starting-84800/) start at $84,800, or $87,400 for the Sportback. They do not tie trims to wheels, so keep both as starting prices. |
 | 2019 Range Rover PHEV | 42373, 42374 | [Kelley Blue Book](https://www.kbb.com/car-news/2019-range-rover-and-range-rover-sport-introduced/) and [Electric Cars Report](https://electriccarsreport.com/2018/08/range-rover-phev-now-on-sale-in-us-pricing-starts-at-78300/) agree on $95,150, and $78,300 for the Sport. |
 | 2020 Karma Revero GT | 42291 | [Motor Authority](https://www.motorauthority.com/news/1124728_2020-karma-revero-gt-priced-from-135-000) reports $135,000 without mentioning destination. |
+| 2024 Dodge Charger Daytona | 48782–48786 | [Carscoops](https://www.carscoops.com/2024/08/2024-dodge-charger-daytona-pricing-starts-at-59595/) and [Cars.com](https://www.cars.com/articles/all-electric-2024-dodge-charger-daytona-coupe-priced-from-61590-487501) agree on launch prices of $59,595 for the R/T and $73,190 for the Scat Pack before destination. The Track Pack is standard on the Scat Pack. The R/T's 20-inch wheels and the Scat Pack's three-season tires cost extra, so keep all five as starting prices. Cars.com's [trim page](https://www.cars.com/research/dodge-charger_daytona-2024/specs) now shows $57,995 and $64,995. |
+| 2021, 2022 MINI Cooper SE | 42634, 43953 | Cars.com lists one trim at $29,900 in [2021](https://www.cars.com/research/mini-se_hardtop-2021/specs) and [2022](https://www.cars.com/research/mini-se_hardtop-2022/specs). It does not mention destination. |
+| 2022 MINI Countryman SE ALL4 | 43965 | [Cars.com](https://www.cars.com/research/mini-se_countryman-2022/specs) lists one trim at $41,500 without mentioning destination. |
+| 2018 Kia Soul EV | 39322 | [Cars.com](https://www.cars.com/research/kia-soul_ev-2018/specs) lists the EV-e at $32,250, EV at $33,950 and EV+ at $35,950. Use the EV-e as the starting price. |
 | 2018, 2019 Karma Revero | 39409, 41978 | The same article implies about $130,000 but states no price or model year. Leave both open. |
 | 2020 Lincoln Aviator PHEV | 42377 | [Kelley Blue Book](https://www.kbb.com/car-news/2020-lincoln-aviator/2100006162) lists $69,895 without saying whether it includes destination. Leave it open. |
 
