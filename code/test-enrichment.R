@@ -1,6 +1,7 @@
 library(testthat)
 source("code/sources.R")
 source("code/enrich.R")
+source("code/quality.R")
 
 test_that("a listing belongs to one verified EPA configuration", {
   original <- tibble(id = 1:2, year = 2025, make = "A", model = "B")
@@ -416,7 +417,8 @@ test_that("the offline build reproduces the saved data", {
   raw <- read_epa("data-raw/vehicles.csv")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")
   ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
-  rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |> enrich()
+  rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>
+    enrich() |> add_quality()
   saved <- arrow::read_parquet("data/vehicles.parquet")
   expect_identical(names(rebuilt), names(saved))
   expect_true(all(vapply(names(saved), function(k) identical(saved[[k]], rebuilt[[k]]), logical(1))))

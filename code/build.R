@@ -3,12 +3,14 @@ source("code/harmonize.R")
 
 source("code/sources.R")
 source("code/enrich.R")
+source("code/quality.R")
 epa <- read_epa("data-raw/vehicles.csv")
 cars <- arrow::read_parquet("data-raw/carsheet.parquet")
 ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
 stopifnot(nrow(epa) > 0, nrow(cars) > 0, nrow(ev$models) == ev$count, ev$count > 0)
 
-vehicles <- epa |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |> enrich()
+vehicles <- epa |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>
+  enrich() |> add_quality()
 dir.create("data", showWarnings = FALSE)
 output <- "data/vehicles.parquet"
 tmp <- tempfile(tmpdir = "data")

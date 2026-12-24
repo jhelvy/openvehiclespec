@@ -8,7 +8,7 @@ Each row represents **one EPA vehicle ID**. A model can have several IDs for
 different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID.
 
-**Current snapshot** — 48,671 EPA records, 143 columns, model years 1984–2026.
+**Current snapshot** — 48,671 EPA records, 150 columns, model years 1984–2026.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -156,6 +156,44 @@ in the original fields. The following fields are added.
 | `carsheet_horsepower`, `carsheet_curb_weight_lbs` | Reported brake horsepower and curb weight in pounds. |
 | `carsheet_range_mi`, `carsheet_electric_mi` | CarSheet's general range for gasoline, diesel, flex-fuel and non-plug-in hybrid vehicles, and its separate electric range for BEVs and PHEVs, in miles. For PHEVs the latter can reflect either electric-only or charge-depleting miles. |
 | `evcompare_battery_kwh`, `evcompare_max_dc_kw` | Usable battery energy in kWh and peak DC charging power in kW. |
+
+### Match quality and conflicts
+
+Seven fields describe the selected price and the evidence around it. They
+are missing when a row has no price, except for the two conflict fields.
+Those are missing whenever there was nothing to compare. Missing evidence
+never counts as agreement. The rules live in [quality.R](code/quality.R).
+
+| Field | Values |
+| --- | --- |
+| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare). `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model` and `base_rating` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
+| `match_quality` | `exact` if the source names the EPA ID, or every candidate agrees on EPA's electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. `reviewed` for other curated rows. `partial` if only some candidates or only the combined rating agree, or for a `trim` link. `unconfirmed` if no rating agrees, usually because CarSheet omits it. |
+| `msrp_type` | `trim` for one identified trim. `common` for one price shared by several trims or published without naming a trim. `interval` for different low and high prices. `starting` if only `listed_msrp_usd` is available. |
+| `msrp_n_sources` | Number of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations. |
+| `msrp_conflict` | `TRUE` for an unexplained disagreement among the prices for one configuration. Bounds disagree if they do not overlap and starting prices disagree if they differ at all. `FALSE` if prices agree or a [review](data-raw/price-review.csv) explains the difference. |
+| `range_conflict` | `TRUE` if an EPA listing reports more electric-only miles than charge-depleting miles. `FALSE` if another source's distance is consistent with EPA's. |
+| `manually_reviewed` | `TRUE` if a saved record covers this EPA ID, from a curated extract, DriveClean, the crosswalk, the price review or the EPA listing log. Reviews of a matching rule alone do not count. |
+
+| Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
+| --- | ---: | ---: | ---: |
+| `msrp_conflict` | 58 | 455 | 998 |
+| `range_conflict` | 16 | 862 | 633 |
+| `manually_reviewed` | 569 | 790 | 152 |
+
+Across all powertrains, 18,798 of 22,613 prices have an `exact` match, 156
+are `reviewed`, 2,444 are `partial` and 1,215 are `unconfirmed`.
+No other powertrain has a second price source, so `msrp_conflict` is
+missing there.
+
+**Price differences.** Prices disagree on 99 plug-ins. The [price review](data-raw/price-review.csv)
+explains 41 of them, 15 as `destination` fees, six as `price_date`, 12 as
+`options` and eight as `trim` coverage. Each entry records the lowest and
+highest observed price. The build stops if those prices change, so an old
+explanation cannot hide a new difference. The other 58 stay flagged. They
+range from $50 on the 2023 V60 T8 (46262) to $20,000 on the 2021 Model X
+Long Range Plus (43403). A flag does not identify which source is wrong.
+The CarSheet common starting price is excluded because it ignores wheels
+and options by design.
 
 ## Matching decisions
 
@@ -930,6 +968,12 @@ In [manual-values.csv](data-raw/manual-values.csv), keep one observation per
 EPA ID and field. Leave `ovs_id` and `trim` blank until trim support exists.
 The build accepts only `listed_msrp_usd` in USD and `battery_pack` in Ah.
 It fills gaps, retains matching automated values and stops on disagreements.
+
+In [price-review.csv](data-raw/price-review.csv), keep one explanation per
+EPA ID. Use `destination`, `price_date`, `options` or `trim` and link the
+evidence. If a source price changes, recheck the entry and update the
+observed prices. Delete it if the prices now agree. Leave unexplained
+differences out so they stay flagged.
 
 For each update, review the printed coverage by powertrain, record source
 dates and counts here, and keep the inputs and output together. When changing

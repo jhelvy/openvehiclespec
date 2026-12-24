@@ -561,7 +561,16 @@ match_carsheet <- function(epa, cars, crosswalk) {
   }
 
   candidates |>
+    mutate(
+      # Electric distance identifies plug-ins. Others need all three MPG ratings.
+      exact = coalesce(mpge_match, FALSE) |
+        (powertrain %in% c("bev", "phev") & coalesce(range_match, FALSE)),
+      combined = coalesce(comb08 > 0 & comb08 == combined_fuel_economy_mpg, FALSE)
+    ) |>
     summarise(
+      carsheet_ratings = case_when(
+        all(exact) ~ "exact", any(exact | combined) ~ "partial", .default = "unconfirmed"
+      ),
       carsheet_match = if (any(reviewed)) {
         if (first(powertrain) == "phev") "reviewed_phev" else "reviewed"
       } else first(rule),

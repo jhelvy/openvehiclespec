@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Step 5 is complete. Rivian, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche, Rolls-Royce, BYD and Lucid are complete. Step 6 is next.** Step 1 still needs live EPA access.
+**Steps 2–6 are complete. Step 7 is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -261,38 +261,23 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 
 ### 6. Expose match quality and conflicting evidence
 
-- [ ] Define and document the following fields before adding them to the public file.
+- [x] Define and document the [match quality and conflict fields](README.md#match-quality-and-conflicts).
 
-| Proposed field | What a user should be able to tell |
-| --- | --- |
-| `match_method`, `match_quality` | Which rule linked the record and which identifying features agreed or remain uncertain. |
-| `msrp_type`, `msrp_n_sources` | Whether the price is trim-specific, an observed interval or a starting price, and how many distinct sources support it. |
-| `msrp_conflict`, `range_conflict` | Whether comparable sources disagree about the same vehicle, trim, measurement and units. |
-| `manually_reviewed` | Whether a recorded review covers the match. |
+The file gained `match_method`, `match_quality`, `msrp_type`, `msrp_n_sources`,
+`msrp_conflict`, `range_conflict` and `manually_reviewed`. All existing
+columns stayed unchanged.
 
-**Check** the 217 plug-ins with both a listed price and selected MSRP bounds.
-In 57 cases the listed price falls outside those bounds. Volvo's XC60 T8
-Core price on 48679 now agrees with AFDC. The Tesla review
-added one such case on ID 38569 ($78,200 EPA and $87,500 CarSheet).
-Also check the two starting prices on 39831 and the CarSheet and EPA
-bounds on 43403. The Ford review added six outside the bounds. Check the
-Premium and First Edition on 43603, GT Performance on 44798, the Lightning
-price revision on 46327 and delivery fees on 47823, 47826 and 47827.
-The BMW review added two cases. Compare the 22-inch iX M60 (45327)
-with EPA's price and the i4 eDrive40 (46921) with DriveClean's price.
-Compare the Ferrari listed prices on 45179, 45398, 47493, 47494 and
-48660 separately because those IDs have no MSRP bounds. Check the
-Mercedes-Benz S 560e on 42209 and the EQS SUV on 47851, along with
-the seven [2025 price differences](README.md#mercedes-benz-variants).
-The Porsche review added three cases on 42590, 48733 and 49122. Check
-battery options, delivery and price dates. Also compare the 19-inch
-Taycan 4S Plus listings on 48413 and the [Macan 4 prices](README.md#porsche-variants)
-on 48727.
-The Lucid review added 46304, 46307, 46310, 48371 and 48374.
-Review trim coverage,
-price dates, destination fees and options before calling a difference a conflict.
-Treat missing evidence separately from agreement. Retain source values and
-document why one was selected.
+We compared every pair of prices for the same configuration, beyond the 57
+listed prices outside the selected bounds. Prices disagree on 99 plug-ins.
+The [price review](data-raw/price-review.csv) explains 41 by destination
+fees, price dates, options or trim coverage. The other 58 carry
+`msrp_conflict`. Sixteen PHEV listings with more electric-only miles than
+charge-depleting miles carry `range_conflict`.
+
+Take the 58 unexplained differences to step 9. Start with the largest,
+such as 43403, 47915, 48660, 43322 and 46025. The five 2025 Cayennes
+(49023–49026 and 49028) differ by $1,700–$1,800, less than Porsche's
+$1,995 delivery fee. Add an entry to the review only with evidence.
 
 ### 7. Produce a data quality report on each build
 
