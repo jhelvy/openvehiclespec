@@ -40,20 +40,21 @@ one observed candidate, so check the source IDs before using it as a trim price.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 683 | 256 | 939 | 168 |
+| Battery electric | 1,107 | 689 | 257 | 946 | 161 |
 | Plug-in hybrid | 404 | 363 | 18 | 381 | 23 |
-| Combined | 1,511 | 1,046 | 274 | 1,320 | 191 |
+| Combined | 1,511 | 1,052 | 275 | 1,327 | 184 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
 The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 21 for [Tesla](#tesla-variants), nine for [Ford](#ford-variants), ten for
-[BMW](#bmw-variants) and 12 for [Ferrari](#ferrari-variants).
-We also withdrew four disputed BMW prices.
+[BMW](#bmw-variants), 12 for [Ferrari](#ferrari-variants) and eight for
+[Volvo](#volvo-variants). We also withdrew four disputed BMW prices and
+one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 87.4% coverage across plug-ins.
+price. Counting any price gives 87.8% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -68,14 +69,15 @@ Every PHEV has at least a price or an electric-only range.
 | CarSheet candidates under the base model and rating rule | 7,196 |
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
-| At least one price or price interval excluding listed prices | 22,300 |
-| Any price including listed prices | 22,574 |
-| One price | 9,721 |
-| Different low and high prices | 12,579 |
+| CarSheet candidates under the reviewed BEV rule | 7 |
+| At least one price or price interval excluding listed prices | 22,306 |
+| Any price including listed prices | 22,581 |
+| One price | 9,719 |
+| Different low and high prices | 12,587 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
-The three CarSheet rules are mutually exclusive. EV Compare can overlap either.
+The four CarSheet categories are mutually exclusive. EV Compare can overlap any of them.
 Coverage measures how often a rule found candidates. It does not measure
 match accuracy. Counts give each configuration equal weight, regardless of sales.
 
@@ -89,7 +91,7 @@ match accuracy. Counts give each configuration equal weight, regardless of sales
 
 ### Additional plug-in sources
 
-The following extracts are targeted selections reviewed on December 22–23,
+The following extracts are targeted selections reviewed on December 22–24,
 2026 using publicly indexed pages and guides. They can be older than the
 current pages. The offline build uses saved extracts. Each row records
 the EPA configuration that was checked. Coverage depends on which models were
@@ -97,13 +99,13 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 286 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 288 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
 | InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants) and 37 [BMW](#bmw-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla and 11 Ferrari IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
-| [Manufacturer pricing](data-raw/manufacturer.csv) | 46 trim prices for 26 IDs from Ford, Honda, Kia, Mazda and Toyota. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 602 EPA IDs with 544 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford and BMW reviews and [collection instructions](#collect-individual-epa-listings). |
+| [Manufacturer pricing](data-raw/manufacturer.csv) | 67 trim prices for 34 IDs from Ford, Honda, Kia, Mazda, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 602 EPA IDs with 544 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW and Volvo reviews and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
@@ -131,7 +133,7 @@ in the original fields. The following fields are added.
 | `msrp_source` | Selected source in order of preference, `manufacturer`, `evcompare`, `carsheet`, `epa_listing`. Missing when no bounds are available. |
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
-| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW and Ferrari model names. Tesla pack numbers are badges. Only Rivian supplies motor counts. Unidentified attributes stay missing. |
+| `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari and Volvo. Tesla pack numbers are badges. Rivian and Volvo supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
 | `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim or specification URL. |
@@ -178,6 +180,7 @@ estimate the number of distinct retail trims.
    The [Ford rule](#ford-variants) separates Mach-E and Lightning variants.
    The [BMW rule](#bmw-variants) checks body labels, drive, trim and wheel size.
    The [Ferrari rule](#ferrari-variants) checks body style and excludes generic SF90 matches.
+   The [Volvo rule](#volvo-variants) checks Recharge trims and ratings and excludes generic EX30 and EX90 matches.
 3. **Resolve model differences.** Prefer the normalized model match. When both
    sources report range, require an exact match to EPA `range` for BEVs or
    [one of two EPA distances](#phev-range-matching) for PHEVs. Only when no
@@ -195,7 +198,8 @@ estimate the number of distinct retail trims.
 5. **Link EV Compare directly.** Read the EPA ID from the FuelEconomy.gov
    sticker or range reference. Reject conflicting IDs. Require a BEV with
    matching year, make and drive, allowing EV Compare AWD for EPA 4WD.
-   When EPA reports range, require the same mileage. No name guessing.
+   When EPA reports range, require the same mileage. Keep the [2025 EX30 Single Motor](#volvo-variants)
+   observation in the source fields only.
 6. **Handle ambiguity.** Only report a trim or physical specification if all
    candidates for that source agree, including missingness. Keep minimum and
    maximum prices separately. A missing price makes that source's bounds
@@ -274,6 +278,8 @@ configurations. It covers the Volt, ELR, Fusion Energi, C-Max Energi, Prius
 Plug-in, Prius Prime, Accord Plug-In Hybrid, Clarity and Sonata Plug-in
 Hybrid. All 61 lack a CarSheet powertrain label. Their combined ratings
 agree with EPA gasoline MPG in 55 cases and electric MPGe in six.
+The [Volvo review](#volvo-variants) adds 17 BEV links across seven IDs to
+resolve differences in model names.
 
 Four exclusions keep the 2016 ELR Base off the Sport record and separate
 the 2024 Prius Prime SE from the XSE and XSE Premium. For example, the SE
@@ -545,6 +551,61 @@ DriveClean repeats the Stradale's distances on the Spider, so rely on
 the matching ID, model, drive, MPG and Cars.com price for that link.
 For the 2022 Spider and 296 GTB, retain both sources' prices and select
 DriveClean by ID. The differences are $5,000 and $886 respectively.
+
+### Volvo variants
+
+The December 24, 2026 review found US prices for 59 of 63 Volvo plug-ins.
+The [crosswalk](data-raw/crosswalk.csv) links EPA's 2021 XC40 AWD BEV to
+CarSheet's [XC40 Recharge P8](https://insideevs.com/news/447615/electric-volvo-xc40-epa-range-208-miles/)
+and six 2022–2024 Recharge twin records to C40 and XC40 Recharge trims.
+Require exact electric miles and city, highway and combined MPGe.
+[Volvo's $53,990 launch price](https://www.volvocars.com/us/media/press-releases/B98A6F9E9E8D591E/)
+confirms the 2021 P8 price. The other six matches reproduce EPA's bounds.
+For [2024](https://www.volvocars.com/us/media/press-releases/7D1C2C22A8F835AB/),
+require Single Motor on the RWD models and Twin Motor on the AWD models.
+
+The [2025 Volvo US price list](https://www.volvocars.com/us/media/press-releases/9DB757CF7B2C698C/)
+supplies 21 observations in the [manufacturer extract](data-raw/manufacturer.csv).
+Use base trim prices before destination. For the EX40, the renamed XC40
+Recharge, separate RWD (296 miles) from Twin AWD (260 miles). For the
+XC60 T8 (48679), CarSheet covers only Polestar Engineered at $75,250.
+Volvo adds four trims starting at $58,050, which agrees with AFDC.
+
+**EX90.** The [US equipment guide](https://personalizeyourvolvo.com/PDF_Brochures/MY25%20VCUSA%20Price%20List%20V4%20-%20MSRP.pdf#page=2)
+and [road test](https://www.caranddriver.com/reviews/a62019773/2025-volvo-ex90-drive/)
+identify standard wheels. Each interval covers seven and six seats.
+The regular and Performance versions have identical EPA ratings for a
+given wheel group. Keep their prices separate.
+
+| EPA ID | 2025 EX90 trim | Standard wheels | EPA miles | Observed MSRP |
+| ---: | --- | ---: | ---: | ---: |
+| 48777 | Twin Motor Plus | 20 in | 300 | $79,995–$80,495 |
+| 48778 | Twin Motor Ultra | 21 in | 310 | $84,345–$84,845 |
+| 48780 | Twin Motor Performance Plus | 20 in | 300 | $84,995–$85,495 |
+| 48779 | Twin Motor Performance Ultra | 21 in | 310 | $89,345–$89,845 |
+
+EPA groups 20 and 22 inches on 48777 and 48780. Leave `wheel_size_in`
+empty on those IDs. Their prices cover only the standard 20-inch Plus.
+The guide lists 22-inch wheels at $1,100 on Plus and $800 on Ultra,
+and 21-inch wheels at $800 on Plus. Exclude optional combinations from
+the bounds.
+
+**EX30.** For Twin Performance, [standard 19-inch wheels give 253 miles
+and optional 20-inch wheels give 250](https://www.cars.com/articles/one-small-ev-for-the-us-one-giant-leap-in-price-2025-volvo-ex30-now-starts-at-46195-503984/).
+Use Volvo's Plus and Ultra prices of $44,900 and $46,600 on 48775.
+[DriveClean lists $46,195 on 48776](https://driveclean.ca.gov/taxonomy/term/42957),
+matching the Plus price with delivery. [AutoWeek reports an additional
+$800 for 20-inch wheels](https://www.autoweek.com/news/a45747184/2025-volvo-ex30-drive-review/).
+Keep $46,195 as a listed price only. Do not calculate an optioned MSRP.
+
+**Four unpriced 2025 IDs.** Volvo's US price list places the EC40
+(48446 and 48448) in model year 2026. The manufacturer also confirms
+the [US arrival of the EX30 Single Motor for 2026](https://www.volvocars.com/us/media/press-releases/A2ED18400A01D55B/).
+The [early announcement](https://www.volvocars.com/us/media/press-releases/17602AB02DBA73AA/)
+priced the Single Motor Core at $34,950 plus $1,295 destination.
+Retain EV Compare's $34,950 on 48450 in the source fields only.
+Exclude [DriveClean's $36,245 on both 48449 and 48450](https://driveclean.ca.gov/taxonomy/term/44313).
+Keep the grouped 19/20-inch label on 48450 in `model`.
 
 ### Conflicting prices
 

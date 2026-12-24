@@ -107,7 +107,7 @@ rivian_specs <- function(epa) {
 # package must not silently fall back to a less specific trim.
 rivian_trim <- function(year, motor_count, battery_pack, performance_variant) {
   motors <- str_c(if_else(performance_variant, "Performance ", ""),
-                  c("Dual", "Tri", "Quad")[motor_count - 1L])
+                  c(NA_character_, "Dual", "Tri", "Quad")[motor_count])
   if_else(
     year == 2024,
     str_c("Adventure w/", motors, "-Motor, ", str_replace(battery_pack, " Plus$", "+"), " Pack"),
@@ -230,6 +230,26 @@ ferrari_specs <- function(epa) {
     transmute(id, performance_variant = str_starts(model, "SF90 XX "))
 }
 
+volvo_specs <- function(epa) {
+  epa |>
+    filter(make == "Volvo", powertrain == "bev", year %in% 2021:2025) |>
+    transmute(
+      id,
+      motor_count = case_when(
+        model == "XC40 AWD BEV" | str_detect(model, "\\b[Tt]win\\b") ~ 2L,
+        str_detect(model, "Single Motor") |
+          (drivetrain == "RWD" & model %in% c("C40 Recharge", "XC40 Recharge", "EX40", "EC40")) ~ 1L
+      ),
+      battery_pack = str_extract(model, "extended range"),
+      # A grouped rating such as 19/20 or 20 and 22 has no single diameter.
+      wheel_size_in = as.integer(str_match(model, "\\((\\d+) Inch Wheels\\)$")[, 2]),
+      performance_variant = case_when(
+        str_detect(model, "\\bPerformance\\b") ~ TRUE,
+        str_starts(model, "EX90 Twin Motor \\(") ~ FALSE
+      )
+    )
+}
+
 match_carsheet <- function(epa, cars, crosswalk) {
   keys <- epa |>
     transmute(
@@ -243,6 +263,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
       ford_label = if_else(lightning | mach_e, model, NA_character_),
       bmw = make == "BMW" & powertrain == "bev" & year %in% 2018:2025 &
         baseModel %in% c("i3", "i4", "i5", "i7", "iX"),
+      recharge = make == "Volvo" & powertrain == "bev" & year %in% 2021:2024 &
+        baseModel %in% c("C40", "XC40"),
+      motor_count,
       tesla = make == "Tesla" & powertrain == "bev" & baseModel %in% tesla_models &
         year >= 2013,
       variant = case_when(
@@ -287,8 +310,9 @@ match_carsheet <- function(epa, cars, crosswalk) {
   keys <- bind_rows(
     keys |> mutate(rule = "model"),
     keys |>
-      # All three 2025 SF90 variants have the same drive and range.
-      filter(base_name != name, !(brand == "ferrari" & base_name == "sf90")) |>
+      # Base names lose performance and wheel designations even at equal range.
+      filter(base_name != name, !(brand == "ferrari" & base_name == "sf90"),
+             !(brand == "volvo" & base_name %in% c("ex30", "ex90"))) |>
       mutate(name = base_name, rule = "base_rating")
   )
 
@@ -378,6 +402,12 @@ match_carsheet <- function(epa, cars, crosswalk) {
     filter(
       !wheel_only,
       !bmw | (range_match & !bmw_listed),
+      !recharge | (range_match & mpge_match & case_when(
+        year == 2021 ~ trim == "Pure Electric P8",
+        year <= 2023 ~ trim %in% c("Core", "Plus", "Ultimate"),
+        motor_count == 1L ~ str_starts(trim, "Single Motor "),
+        motor_count == 2L ~ str_starts(trim, "Twin Motor ")
+      )),
       !r1 | (year == 2024 & wheel_size_in == 21 & range_match),
       is.na(ford_label) | (name == base_name & range_match &
         ford_trim_matches(ford_label, year, trim)),
@@ -471,20 +501,24 @@ harmonize <- function(epa, cars, evs, crosswalk) {
       )
     )
   specs <- bind_rows(rivian_specs(base), tesla_specs(base), ford_specs(base), bmw_specs(base),
-                     ferrari_specs(base))
+                     ferrari_specs(base), volvo_specs(base))
   base <- base |> left_join(specs, join_by(id), relationship = "one-to-one")
   result <- base |>
     left_join(match_carsheet(base, cars, crosswalk), join_by(id), relationship = "one-to-one") |>
     left_join(match_evcompare(base, evs), join_by(id), relationship = "one-to-one") |>
     mutate(
       across(c(carsheet_n, evcompare_n), ~ coalesce(.x, 0L)),
-      msrp_min_usd = coalesce(evcompare_msrp_min_usd, carsheet_msrp_min_usd),
-      msrp_max_usd = coalesce(evcompare_msrp_max_usd, carsheet_msrp_max_usd),
+      # Keep the EX30 observation, but its US Single Motor launch moved to MY2026.
+      use_evcompare = !is.na(evcompare_msrp_min_usd) &
+        !(make == "Volvo" & year == 2025 & baseModel == "EX30" & drivetrain == "RWD"),
+      msrp_min_usd = if_else(use_evcompare, evcompare_msrp_min_usd, carsheet_msrp_min_usd),
+      msrp_max_usd = if_else(use_evcompare, evcompare_msrp_max_usd, carsheet_msrp_max_usd),
       msrp_usd = if_else(msrp_min_usd == msrp_max_usd, msrp_min_usd, NA_real_),
       msrp_source = case_when(
-        !is.na(evcompare_msrp_min_usd) ~ "evcompare",
+        use_evcompare ~ "evcompare",
         !is.na(carsheet_msrp_min_usd) ~ "carsheet"
       ),
+      use_evcompare = NULL,
       electric_range_mi = case_when(
         powertrain %in% c("bev", "phev") ~ coalesce(epa_electric_mi, carsheet_electric_mi)
       ),

@@ -138,6 +138,8 @@ test_that("shared trims need exact MPG evidence on both sides before removal", {
 })
 
 test_that("Rivian trim prices require the right pack, motors, performance and wheels", {
+  expect_equal(rivian_trim(c(2025L, 2025L), 1:2, "Large", c(FALSE, FALSE)),
+               c(NA, "Adventure Dual Large"))
   configs <- epa[rep(5, 8), ] |>
     mutate(
       id = 1:8, make = "Rivian", baseModel = "R1T", range = 352,
@@ -289,6 +291,39 @@ test_that("a generic SF90 and a matching range cannot identify a Ferrari variant
     filter(make == "Ferrari")
   expect_equal(result$performance_variant, c(FALSE, TRUE, TRUE))
   expect_equal(result$carsheet_ids, c("b", NA, NA))
+})
+
+test_that("Volvo Recharge links require matching motors, range and all three ratings", {
+  config <- epa[5, ] |>
+    mutate(make = "Volvo", baseModel = "C40", model = "C40 Recharge twin",
+           drive = "All-Wheel Drive")
+  trims <- cars[rep(5, 4), ] |>
+    mutate(carsheet_id = letters[1:4], make = "Volvo", model = "C40 Recharge",
+           drivetrain = "AWD", trim = c("Twin Motor Core", "Single Motor Core",
+                                       "Twin Motor Plus", "Twin Motor Ultimate"),
+           city_fuel_economy_mpg = c(30, 30, 29, 30), electric_range_mi = c(250, 250, 250, NA))
+  link <- mutate(review, epa_id = 5L, source_id = "a")
+  refs <- evs |> mutate(make = "Volvo", drivetrain = "AWD")
+  result <- harmonize(config, trims, refs, link)
+  expect_equal(result$motor_count, 2L)
+  expect_equal(result$carsheet_ids, "a")
+  for (other in letters[2:4]) {
+    expect_error(match_carsheet(result, trims, mutate(link, source_id = other)), "incompatible")
+  }
+})
+
+test_that("generic EX90 trims cannot select a motor or wheel configuration", {
+  configs <- epa[c(5, 5), ] |>
+    mutate(id = 1:2, year = 2025L, make = "Volvo", baseModel = "EX90",
+           model = c("EX90 Twin Motor (21 Inch Wheels)",
+                     "EX90 Twin Motor Performance (21 Inch Wheels)"),
+           drive = "All-Wheel Drive")
+  trim <- cars[5, ] |>
+    mutate(carsheet_id = "ex90", year = 2025L, make = "Volvo", model = "EX90", drivetrain = "AWD")
+  result <- harmonize(bind_rows(configs, epa[5, ]), bind_rows(trim, cars[5, ]), evs, none) |>
+    filter(make == "Volvo")
+  expect_equal(result$carsheet_n, c(0L, 0L))
+  expect_equal(result$performance_variant, c(FALSE, TRUE))
 })
 
 raw <- read_epa("data-raw/vehicles.csv")
