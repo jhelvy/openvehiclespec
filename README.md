@@ -1120,6 +1120,11 @@ one MSRP for each. The [collector](code/collect-driveclean.R) reads those lists.
 Run it yourself from a terminal. The site's [robots.txt](https://driveclean.ca.gov/robots.txt)
 turns away AI crawlers, so an AI assistant should not run it.
 
+**Status:** on December 24, 2026 the site refused the collector's first
+request with HTTP 403. The parser works on saved pages. Do not disguise the
+script to get past the refusal. Ask the site for an export or save the pages
+from a browser.
+
 ```sh
 Rscript code/collect-driveclean.R plugins 2
 Rscript code/collect-driveclean.R plugins

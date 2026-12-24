@@ -338,9 +338,9 @@ Coverage is 1,375 of 1,511 plug-ins (91.0%).
 
 DriveClean turns away AI crawlers, so the owner runs a [collector](README.md#collect-driveclean-prices)
 for it. Its parser reproduces the 28 accepted Lucid prices on saved pages.
-The live run is pending.
+The site refused the live run with HTTP 403 on December 24, 2026.
 
-- [ ] Run `Rscript code/collect-driveclean.R plugins`, then review `.cache/driveclean/plugins.csv` and add the accepted prices.
+- [ ] Get DriveClean's prices as an export from the site's owner or as pages saved from a browser, then review and add them.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide
