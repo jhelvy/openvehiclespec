@@ -78,7 +78,7 @@ include 254 BEVs and 36 PHEVs. Direct downloads still fail at DNS resolution.
 
 On December 24, 2026 FuelEconomy.gov resolved again but returned a 503
 maintenance page for listings, the CSV download and web services. Retry
-`Rscript code/collect-listings.R pilot 5` once the site is back.
+`Rscript data-raw/code/collect-listings.R pilot 5` once the site is back.
 
 First check for a bulk source or documented endpoint with MSRP bounds and
 electric-only range. If needed, fetch [individual pages by EPA ID](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).
@@ -285,7 +285,7 @@ $1,995 delivery fee. Add an entry to the review only with evidence.
 
 ### 7. Produce a data quality report on each build
 
-- [x] Generate a [Markdown summary](data/quality-report.md) from the saved inputs and previous release.
+- [x] Generate a [Markdown summary](data-raw/quality-report.md) from the saved inputs and previous release.
 
 Every build now writes the [report](README.md#rebuild-and-test). The baseline
 is the published commit in [previous-release.txt](data-raw/previous-release.txt),
@@ -311,8 +311,8 @@ baseline without a previous release.
 - [x] Publish [trims.parquet](README.md#trims) with permanent IDs.
 
 The pilot repeated every vehicle column on each trim. We chose a second file
-instead. [vehicles.parquet](data/vehicles.parquet) stays one row per EPA ID
-and follows EPA updates. [trims.parquet](data/trims.parquet) holds only what
+instead. [vehicles.parquet](data-raw/output/vehicles.parquet) stays one row per EPA ID
+and follows EPA updates. [trims.parquet](data-raw/output/trims.parquet) holds only what
 differs by trim and joins on `id`. MSRP differs between trims on 98% of the
 6,086 vehicles with several identified trims, and curb weight on 47%.
 Electric range differed on one, so range stays in the vehicle file.
@@ -390,14 +390,15 @@ quality report after each batch.
 - [x] Record the baseline. Both files read the same in `nanoparquet` and `arrow`,
   and `id` and `ovs_id` are unique.
 - [x] Add the package. `ovs_data()` returns the vehicles or the trims.
-- [ ] Choose a palette for the speedometer logo from [logo.R](data-raw/logo.R).
-- [ ] Move the pipeline as mapped below, then rebuild and compare every value.
+- [x] Draw the speedometer logo in the redline palette with [logo.R](data-raw/logo.R).
+- [x] Move the pipeline as mapped below. The rebuilt files are identical to the
+  baseline, byte for byte.
 - [ ] Write the dictionary for both tables and the release script.
 - [ ] Split the README into a short home page and website pages.
 - [ ] Publish the first data release, after the owner approves it.
 - [ ] Build the website and add the check and deploy workflows.
 
-| Now | Proposed |
+| Before | After |
 | --- | --- |
 | `code/*.R` build scripts | `data-raw/code/` |
 | `code/test*.R` | `data-raw/tests/` |

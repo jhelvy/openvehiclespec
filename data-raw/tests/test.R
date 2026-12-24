@@ -1,6 +1,6 @@
-# Run after code/build.R.
-source("code/harmonize.R")
-source("code/sources.R")
+# Run after data-raw/code/build.R.
+source("data-raw/code/harmonize.R")
+source("data-raw/code/sources.R")
 library(testthat)
 
 # Equal efficiency alone must not mix body styles. A plug-in's gasoline
@@ -427,7 +427,7 @@ test_that("a generic Spectre cannot identify the badge or wheel size at equal ra
 })
 
 raw <- read_epa("data-raw/vehicles.csv")
-out <- arrow::read_parquet("data/vehicles.parquet")
+out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
 test_that("Lucid trims need the full badge, and optional wheels keep only a starting price", {
   configs <- epa[rep(5, 5), ] |>
     mutate(id = c(1:4, 6L), year = 2023L, make = "Lucid", baseModel = "Air",
@@ -464,9 +464,9 @@ stopifnot(
   all(out$evcompare_n == 0 | out$powertrain == "bev")
 )
 message("Passed matching and Parquet checks.")
-source("code/test-driveclean.R")
-source("code/test-enrichment.R")
-source("code/test-listings.R")
-source("code/test-quality.R")
-source("code/test-report.R")
-source("code/test-trims.R")
+source("data-raw/tests/test-driveclean.R")
+source("data-raw/tests/test-enrichment.R")
+source("data-raw/tests/test-listings.R")
+source("data-raw/tests/test-quality.R")
+source("data-raw/tests/test-report.R")
+source("data-raw/tests/test-trims.R")

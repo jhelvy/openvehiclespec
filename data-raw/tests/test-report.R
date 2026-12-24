@@ -1,5 +1,5 @@
-source("code/quality.R")
-source("code/report.R")
+source("data-raw/code/quality.R")
+source("data-raw/code/report.R")
 
 # Read a Markdown table back so the report can be checked against the data.
 report_table <- function(lines, heading) {
@@ -13,12 +13,12 @@ report_table <- function(lines, heading) {
 }
 total <- function(table, column) sum(as.numeric(str_remove_all(table[[column]], ",")))
 
-current <- arrow::read_parquet("data/vehicles.parquet")
-current_trims <- arrow::read_parquet("data/trims.parquet")
+current <- arrow::read_parquet("data-raw/output/vehicles.parquet")
+current_trims <- arrow::read_parquet("data-raw/output/trims.parquet")
 epa_names <- names(read_epa("data-raw/vehicles.csv"))
 
 test_that("coverage tables reconcile to the Parquet file", {
-  report <- readLines("data/quality-report.md")
+  report <- readLines("data-raw/quality-report.md")
   for (heading in str_c("## Coverage by ", c("powertrain", "model year", "make"))) {
     table <- report_table(report, heading)
     expect_equal(total(table, "Records"), nrow(current))
@@ -46,7 +46,7 @@ test_that("coverage tables reconcile to the Parquet file", {
 test_that("identical inputs reproduce the saved report and report no changes", {
   expect_identical(quality_report(current, current_trims, read_previous("vehicles"),
                                   read_previous("trims"), epa_names),
-                   readLines("data/quality-report.md"))
+                   readLines("data-raw/quality-report.md"))
   same <- compare_releases(current, current, epa_names)
   expect_equal(vapply(same, NROW, integer(1), USE.NAMES = FALSE), rep(0L, 7))
 })

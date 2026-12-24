@@ -26,7 +26,7 @@ colors <- palettes[[args[1]]]
 file <- if (length(args) == 2) args[2] else "man/figures/logo.png"
 
 # Combined MPG, or MPGe for electric cars, on a log scale from 10 to 140.
-mpg <- arrow::read_parquet("data/vehicles.parquet", col_select = "comb08")$comb08
+mpg <- arrow::read_parquet("data-raw/output/vehicles.parquet", col_select = "comb08")$comb08
 mpg <- pmin(pmax(mpg, 10), 140)
 breaks <- exp(seq(log(10), log(140), length.out = 30))
 count <- hist(mpg, breaks, plot = FALSE)$counts

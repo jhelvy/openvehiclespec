@@ -1,9 +1,9 @@
-source("code/enrich.R")
-source("code/quality.R")
-source("code/trims.R")
+source("data-raw/code/enrich.R")
+source("data-raw/code/quality.R")
+source("data-raw/code/trims.R")
 
-saved <- arrow::read_parquet("data/vehicles.parquet")
-public <- arrow::read_parquet("data/trims.parquet")
+saved <- arrow::read_parquet("data-raw/output/vehicles.parquet")
+public <- arrow::read_parquet("data-raw/output/trims.parquet")
 carsheet <- arrow::read_parquet("data-raw/carsheet.parquet")
 feed <- read_evcompare()$models
 prices <- read_records("data-raw/manufacturer.csv")

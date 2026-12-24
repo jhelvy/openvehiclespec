@@ -1,4 +1,4 @@
-source("code/quality.R")
+source("data-raw/code/quality.R")
 
 offers <- function(...) {
   sources <- c("manufacturer_min_usd", "manufacturer_max_usd", "evcompare_msrp_min_usd",
@@ -47,7 +47,7 @@ test_that("an explanation clears a difference only while the observed prices mat
 })
 
 test_that("the quality fields describe every selected price", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   priced <- !is.na(out$msrp_min_usd) | !is.na(out$listed_msrp_usd)
   for (field in c("match_method", "match_quality", "msrp_type", "msrp_n_sources", "manually_reviewed")) {
     expect_equal(!is.na(out[[field]]), priced, label = field)
@@ -65,7 +65,7 @@ test_that("the quality fields describe every selected price", {
 })
 
 test_that("known vehicles get the documented quality fields", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(47809)$msrp_type, "trim")
   expect_equal(one(37066)$msrp_type, "interval")

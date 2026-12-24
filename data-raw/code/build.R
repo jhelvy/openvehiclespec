@@ -1,11 +1,11 @@
 # Run from the repository root. This build never uses the network.
-source("code/harmonize.R")
+source("data-raw/code/harmonize.R")
 
-source("code/sources.R")
-source("code/enrich.R")
-source("code/quality.R")
-source("code/report.R")
-source("code/trims.R")
+source("data-raw/code/sources.R")
+source("data-raw/code/enrich.R")
+source("data-raw/code/quality.R")
+source("data-raw/code/report.R")
+source("data-raw/code/trims.R")
 epa <- read_epa("data-raw/vehicles.csv")
 cars <- arrow::read_parquet("data-raw/carsheet.parquet")
 ev <- read_evcompare()
@@ -13,9 +13,9 @@ stopifnot(nrow(epa) > 0, nrow(cars) > 0, nrow(ev$models) == ev$count, ev$count >
 
 vehicles <- epa |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>
   enrich() |> add_quality()
-dir.create("data", showWarnings = FALSE)
-output <- "data/vehicles.parquet"
-tmp <- tempfile(tmpdir = "data")
+dir.create("data-raw/output", showWarnings = FALSE)
+output <- "data-raw/output/vehicles.parquet"
+tmp <- tempfile(tmpdir = "data-raw/output")
 arrow::write_parquet(vehicles, tmp, compression = "zstd")
 check <- arrow::read_parquet(tmp)
 stopifnot(
@@ -33,9 +33,9 @@ if (!identical(updated, registry)) {
 }
 trims <- add_ovs_ids(found, updated)
 arrow::write_parquet(trims, tmp, compression = "zstd")
-stopifnot(identical(arrow::read_parquet(tmp), trims), file.rename(tmp, "data/trims.parquet"))
+stopifnot(identical(arrow::read_parquet(tmp), trims), file.rename(tmp, "data-raw/output/trims.parquet"))
 report <- quality_report(vehicles, trims, read_previous("vehicles"), read_previous("trims"), names(epa))
-writeLines(report, "data/quality-report.md")
+writeLines(report, "data-raw/quality-report.md")
 
 vehicles |>
   summarise(

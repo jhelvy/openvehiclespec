@@ -8,9 +8,6 @@
 ^\.github$
 ^HANDOFF\.md$
 ^ROADMAP\.md$
-^alternative-data-sources\.md$
-^code$
-^data$
 ^\.cache$
 ^LICENSE\.md$
 ^cran-comments\.md$

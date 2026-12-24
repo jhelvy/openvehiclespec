@@ -1,6 +1,6 @@
 # Open Vehicle Spec
 
-[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/vehicles.parquet) · [Download trims.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/trims.parquet) · [Source files](data-raw/) · [Build scripts](code/) · [Quality report](data/quality-report.md) · [Harmonization roadmap](ROADMAP.md)
+[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data-raw/output/vehicles.parquet) · [Download trims.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data-raw/output/trims.parquet) · [Source files](data-raw/) · [Build scripts](data-raw/code/) · [Quality report](data-raw/quality-report.md) · [Harmonization roadmap](ROADMAP.md)
 
 Open Vehicle Spec adds prices, driving range and other specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).
@@ -8,8 +8,8 @@ It has two files that join on the EPA `id`.
 
 | File | One row per | Holds |
 | --- | --- | --- |
-| [vehicles.parquet](data/vehicles.parquet) | EPA vehicle ID | Every EPA field, plus prices, range and match evidence for the vehicle |
-| [trims.parquet](data/trims.parquet) | Retail trim | Only what differs by trim, such as name, MSRP, horsepower and curb weight |
+| [vehicles.parquet](data-raw/output/vehicles.parquet) | EPA vehicle ID | Every EPA field, plus prices, range and match evidence for the vehicle |
+| [trims.parquet](data-raw/output/trims.parquet) | Retail trim | Only what differs by trim, such as name, MSRP, horsepower and curb weight |
 
 In the vehicle file each row represents **one EPA vehicle ID**. A model can have several IDs for
 different engines, transmissions, wheel sizes or other configurations. Multiple
@@ -26,7 +26,7 @@ drawing conclusions about recent models.
 Read the downloaded file with R and Arrow. From the repository root, run
 
 ```r
-vehicles <- arrow::read_parquet("data/vehicles.parquet")
+vehicles <- arrow::read_parquet("data-raw/output/vehicles.parquet")
 
 vehicles |>
   dplyr::filter(id %in% c(47809, 48370)) |>
@@ -49,7 +49,7 @@ one observed candidate, so check the source IDs before using it as a trim price.
 Join the trims to the vehicle file by `id`.
 
 ```r
-trims <- arrow::read_parquet("data/trims.parquet")
+trims <- arrow::read_parquet("data-raw/output/trims.parquet")
 
 trims |>
   dplyr::filter(id == 48666) |>
@@ -179,7 +179,7 @@ An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
 and hybrid prices are particularly sparse.
 
-[Source research](alternative-data-sources.md) lists other possibilities.
+[Source research](data-raw/alternative-data-sources.md) lists other possibilities.
 Washington's registration data describe vehicles on the road, which would
 change the unit of observation. The alternative-fuel catalog has limited
 trim pricing. Road-test ranges use other test procedures. These sources and
@@ -226,7 +226,7 @@ in the original fields. The following fields are added.
 Seven fields describe the selected price and the evidence around it. They
 are missing when a row has no price, except for the two conflict fields.
 Those are missing whenever there was nothing to compare. Missing evidence
-never counts as agreement. The rules live in [quality.R](code/quality.R).
+never counts as agreement. The rules live in [quality.R](data-raw/code/quality.R).
 
 | Field | Values |
 | --- | --- |
@@ -261,7 +261,7 @@ and options by design.
 
 ## Matching decisions
 
-The rules live in [harmonize.R](code/harmonize.R) and [enrich.R](code/enrich.R). Each source is reduced
+The rules live in [harmonize.R](data-raw/code/harmonize.R) and [enrich.R](data-raw/code/enrich.R). Each source is reduced
 to one candidate summary per EPA ID before joining. A source row can be
 a candidate for more than one EPA ID. Do not sum candidate counts to
 estimate the number of distinct retail trims.
@@ -960,7 +960,7 @@ pilot IDs, then 225 other PHEVs without a saved listing and a recheck of
 ID 48668. We used indexed EPA pages because direct downloads were unavailable.
 We required the ID in the URL and a unique matching year, make and model
 section. We checked gasoline MPG, total miles and blended miles when published.
-The [parser](code/listings.R) reproduced the saved prices and distances for
+The [parser](data-raw/code/listings.R) reproduced the saved prices and distances for
 nine comparison records. Live HTML still needs a direct check.
 
 The pilot supplied 53 prices and 80 electric-only bounds. Across both batches,
@@ -1078,14 +1078,14 @@ Run these commands from the repository root. The saved inputs are sufficient
 for both commands offline.
 
 ```sh
-Rscript code/build.R
-Rscript code/test.R
+Rscript data-raw/code/build.R
+Rscript data-raw/tests/test.R
 ```
 
 The build writes a temporary Parquet file, reads it back and checks every EPA
-column before replacing [data/vehicles.parquet](data/vehicles.parquet).
+column before replacing [data-raw/output/vehicles.parquet](data-raw/output/vehicles.parquet).
 It adds IDs for new trims to the [registry](data-raw/ovs-registry.csv) and writes
-[data/trims.parquet](data/trims.parquet). It then writes the [quality report](data/quality-report.md), which lists
+[data-raw/output/trims.parquet](data-raw/output/trims.parquet). It then writes the [quality report](data-raw/quality-report.md), which lists
 coverage by powertrain, model year and make, ambiguous links, unexplained
 conflicts, plug-ins without a price and changes since the previous release.
 
@@ -1107,10 +1107,10 @@ for Find a Car and its web services. This repository uses manual refreshes.
 Run the EPA step weekly and the independent EV Compare step when its feed changes.
 
 ```sh
-Rscript code/refresh.R epa
-Rscript code/refresh.R evcompare
-Rscript code/build.R
-Rscript code/test.R
+Rscript data-raw/code/refresh.R epa
+Rscript data-raw/code/refresh.R evcompare
+Rscript data-raw/code/build.R
+Rscript data-raw/tests/test.R
 ```
 
 The EPA step downloads the [uncompressed CSV](https://www.fueleconomy.gov/feg/epadata/vehicles.csv).
@@ -1140,7 +1140,7 @@ evidence. If a source price changes, recheck the entry and update the
 observed prices. Delete it if the prices now agree. Leave unexplained
 differences out so they stay flagged.
 
-For each update, review the [quality report](data/quality-report.md), record source
+For each update, review the [quality report](data-raw/quality-report.md), record source
 dates and counts here, and keep the inputs and output together. When changing
 a match rule, add a test for the affected case and document the reason here.
 
@@ -1149,15 +1149,15 @@ a match rule, add a test for the affected case and document the reason here.
 The [web service field list](https://fueleconomy.gov/feg/ws/) describes
 charge-depleting distance. We found MSRP and separate electric-only miles
 on the [mobile vehicle pages](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).
-The [collector](code/collect-listings.R) reads the current EPA CSV directly.
+The [collector](data-raw/code/collect-listings.R) reads the current EPA CSV directly.
 Run one scope at a time. The optional number limits new requests to 100 by
 default, at most one per second.
 
 ```sh
-Rscript code/collect-listings.R pilot 5
-Rscript code/collect-listings.R bev-review 100
-Rscript code/collect-listings.R plugins 100
-Rscript code/collect-listings.R all 100
+Rscript data-raw/code/collect-listings.R pilot 5
+Rscript data-raw/code/collect-listings.R bev-review 100
+Rscript data-raw/code/collect-listings.R plugins 100
+Rscript data-raw/code/collect-listings.R all 100
 ```
 
 `pilot` selects the original 84 IDs from the [review log](data-raw/epa-listings-review.csv).
@@ -1194,10 +1194,10 @@ Only" and put the files in `data-raw/driveclean/`. File names do not matter.
 Git ignores the folder.
 
 ```sh
-Rscript code/read-driveclean.R
+Rscript data-raw/code/read-driveclean.R
 ```
 
-The [reader](code/read-driveclean.R) accepts a price only if the year, make, name,
+The [reader](data-raw/code/read-driveclean.R) accepts a price only if the year, make, name,
 range and all three MPGe ratings match one EPA ID. It adds `new` prices to
 [driveclean.csv](data-raw/driveclean.csv), leaves existing rows alone and prints
 the others for review.
@@ -1206,7 +1206,7 @@ the others for review.
 - `ratings_differ`, `ambiguous` and `not_in_epa` do not match one EPA ID.
 - `check` matches by name but shows ratings in another format.
 - `no_price` has no MSRP. `excluded` was rejected in a review above. The IDs are
-  in [driveclean.R](code/driveclean.R).
+  in [driveclean.R](data-raw/code/driveclean.R).
 
 Plug-in hybrids show gasoline MPG and charge-depleting miles, so compare those
 instead. The December 24, 2026 review covered 31 pages and accepted 101 new prices.
@@ -1230,9 +1230,9 @@ instead. The December 24, 2026 review covered 31 pages and accepted 101 new pric
 
 ## License and data reuse
 
-The [MIT License](code/LICENSE) applies only to the source code in [code/](code/).
+The [MIT License](LICENSE.md) applies only to the source code in [code](data-raw/code/).
 It excludes the source datasets in [data-raw/](data-raw/) and the combined
-[vehicles.parquet](data/vehicles.parquet) and [trims.parquet](data/trims.parquet) files.
+[vehicles.parquet](data-raw/output/vehicles.parquet) and [trims.parquet](data-raw/output/trims.parquet) files.
 
 [EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)

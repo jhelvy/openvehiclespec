@@ -1,7 +1,7 @@
 library(testthat)
-source("code/sources.R")
-source("code/enrich.R")
-source("code/quality.R")
+source("data-raw/code/sources.R")
+source("data-raw/code/enrich.R")
+source("data-raw/code/quality.R")
 
 test_that("a listing belongs to one verified EPA configuration", {
   original <- tibble(id = 1:2, year = 2025, make = "A", model = "B")
@@ -15,9 +15,9 @@ test_that("a listing belongs to one verified EPA configuration", {
   expect_error(add_records(original, mutate(listing, id = 3L)))
 })
 
-source("code/harmonize.R")
+source("data-raw/code/harmonize.R")
 test_that("the saved CarSheet IDs reflect every active review", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet", col_select = "carsheet_id")
   links <- active_links(read_crosswalk(), out, cars)
   ids <- out$carsheet_ids[match(links$id, out$id)]
@@ -27,7 +27,7 @@ test_that("the saved CarSheet IDs reflect every active review", {
 })
 
 test_that("base prices never supply trim bounds and blended miles stay distinct", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(48748)$listed_msrp_usd, 87900)
   expect_true(is.na(one(48748)$msrp_min_usd))
@@ -56,7 +56,7 @@ test_that("base prices never supply trim bounds and blended miles stay distinct"
 })
 
 test_that("PHEV listings identify trims before CarSheet prices are combined", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   bmw <- filter(out, id == 42647)
   expect_equal(bmw$msrp_usd, 95900)
   expect_equal(bmw$msrp_source, "carsheet")
@@ -87,7 +87,7 @@ test_that("PHEV listings identify trims before CarSheet prices are combined", {
 })
 
 test_that("Rivian wheel prices and common starting prices retain separate evidence", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(46993)$listed_msrp_usd, 95600)
   expect_equal(one(46994)$listed_msrp_usd, 87600)
@@ -123,7 +123,7 @@ test_that("Rivian wheel prices and common starting prices retain separate eviden
 })
 
 test_that("Tesla pack, trim and wheel evidence stays with its configuration", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(36786)$listed_msrp_usd, 88000)
   expect_equal(one(36787)$listed_msrp_usd, 108000)
@@ -158,7 +158,7 @@ test_that("Tesla pack, trim and wheel evidence stays with its configuration", {
 })
 
 test_that("Ford prices follow the battery, performance package and model year", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(43603)$carsheet_trim, "First Edition")
   expect_equal(one(43603)$msrp_usd, 58900)
@@ -194,7 +194,7 @@ test_that("Ford prices follow the battery, performance package and model year", 
 })
 
 test_that("BMW wheel prices, badges and body styles retain separate evidence", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(38000)$battery_pack, "60 Amp-hour")
   expect_equal(one(39835)$battery_pack, "94Ah")
@@ -226,7 +226,7 @@ test_that("BMW wheel prices, badges and body styles retain separate evidence", {
 })
 
 test_that("Ferrari listed prices stay with their year, body and XX designation", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(43296)$listed_msrp_usd, 507300)
   expect_equal(one(45179)$listed_msrp_usd, 573956)
@@ -248,7 +248,7 @@ test_that("Ferrari listed prices stay with their year, body and XX designation",
 })
 
 test_that("Volvo prices follow US availability, motor type and standard wheels", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   recharge <- out |> filter(make == "Volvo", powertrain == "bev", year <= 2024)
   expect_equal(sum(recharge$carsheet_n), 23)
@@ -277,7 +277,7 @@ test_that("Volvo prices follow US availability, motor type and standard wheels",
 })
 
 test_that("Mercedes-Benz prices follow the named US variant and preserve source differences", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(38002)$carsheet_msrp_min_usd, 39900)
   expect_equal(one(39881)$drivetrain, "4WD")
@@ -305,7 +305,7 @@ test_that("Mercedes-Benz prices follow the named US variant and preserve source 
 })
 
 test_that("Porsche prices follow the battery, badge and body in the EPA label", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(42590)$msrp_usd, 110380)
   expect_equal(one(42590)$epa_listing_min_usd, 103800)
@@ -344,7 +344,7 @@ test_that("Porsche prices follow the battery, badge and body in the EPA label", 
 })
 
 test_that("Spectre starting prices stay with the model year and badge", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   spectre <- out |> filter(id %in% c(47478:47481, 48440:48443)) |> arrange(id)
   expect_equal(spectre$wheel_size_in, rep(22:23, 4))
   expect_equal(spectre$performance_variant, rep(c(TRUE, TRUE, FALSE, FALSE), 2))
@@ -355,7 +355,7 @@ test_that("Spectre starting prices stay with the model year and badge", {
 })
 
 test_that("BYD fleet pricing and battery evidence stay with their model years", {
-  byd <- arrow::read_parquet("data/vehicles.parquet") |>
+  byd <- arrow::read_parquet("data-raw/output/vehicles.parquet") |>
     filter(id %in% c(33383, 34860, 34859, 37800, 38591, 39880, 42088)) |>
     arrange(year)
   expect_equal(byd$all_electric_range_mi, c(122, 127, 127, rep(187, 4)))
@@ -367,7 +367,7 @@ test_that("BYD fleet pricing and battery evidence stay with their model years", 
 })
 
 test_that("Lucid prices follow the trim and wheels in the EPA label", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   lucid <- filter(out, make == "Lucid")
   one <- function(key) filter(lucid, id == key)
   expect_equal(nrow(lucid), 39)
@@ -395,7 +395,7 @@ test_that("Lucid prices follow the trim and wheels in the EPA label", {
 })
 
 test_that("individual sources fill reviewed gaps and leave uncertain prices open", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   one <- function(key) filter(out, id == key)
   expect_equal(one(47831)$msrp_usd, 32675)
   expect_equal(c(one(47449)$msrp_min_usd, one(47449)$msrp_max_usd), c(36675, 41045))
@@ -410,7 +410,7 @@ test_that("individual sources fill reviewed gaps and leave uncertain prices open
 })
 
 test_that("DriveClean prices every 2025 dual-motor Rivian by wheel size", {
-  r1 <- arrow::read_parquet("data/vehicles.parquet") |>
+  r1 <- arrow::read_parquet("data-raw/output/vehicles.parquet") |>
     filter(year == 2025, make == "Rivian", str_detect(model, "Dual"))
   expect_equal(nrow(r1), 40)
   expect_equal(unique(r1$listed_msrp_source), "driveclean")
@@ -420,7 +420,7 @@ test_that("DriveClean prices every 2025 dual-motor Rivian by wheel size", {
 })
 
 test_that("saved DriveClean pages fill gaps without prices from other vehicles", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   listed <- function(ids) out$listed_msrp_usd[match(ids, out$id)]
   expect_equal(listed(c(48718, 48719, 48720, 48723)), c(43770, 45370, 44370, 54370))
   expect_equal(listed(c(49127, 49128, 49129)), c(39150, 39150, 43880))
@@ -444,7 +444,7 @@ test_that("saved DriveClean pages fill gaps without prices from other vehicles",
 })
 
 test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bounds", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   cars <- filter(out, id %in% c(39322, 42634, 43953, 43965)) |> arrange(id)
   expect_equal(cars$listed_msrp_usd, c(32250, 29900, 29900, 41500))
   expect_equal(unique(cars$listed_msrp_source), "cars_com")
@@ -456,7 +456,7 @@ test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bou
 })
 
 test_that("the second conflict review fills gaps with starting prices only", {
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   filled <- filter(out, id %in% c(18290, 32277, 33612, 35600, 43889, 45752, 46519, 46964,
                                   47812, 47843, 48358, 48704, 49067)) |> arrange(id)
   expect_equal(filled$listed_msrp_usd, c(42000, 37250, 59900, 1150000, 69850, 75500, 65000, 72000,
@@ -496,7 +496,7 @@ test_that("the offline build reproduces the saved data", {
   ev <- read_evcompare()
   rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>
     enrich() |> add_quality()
-  saved <- arrow::read_parquet("data/vehicles.parquet")
+  saved <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   expect_identical(names(rebuilt), names(saved))
   expect_true(all(vapply(names(saved), function(k) identical(saved[[k]], rebuilt[[k]]), logical(1))))
 })

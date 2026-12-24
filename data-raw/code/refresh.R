@@ -1,8 +1,8 @@
 # Update one source at a time so an EV Compare outage cannot block EPA updates.
-source("code/sources.R")
+source("data-raw/code/sources.R")
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1L || !args %in% c("epa", "evcompare")) {
-  stop("Use Rscript code/refresh.R epa or Rscript code/refresh.R evcompare")
+  stop("Use Rscript data-raw/code/refresh.R epa or Rscript data-raw/code/refresh.R evcompare")
 }
 
 fetch <- function(url) {
@@ -30,4 +30,4 @@ if (args == "epa") {
   jsonlite::write_json(feed, tmp, auto_unbox = TRUE, pretty = TRUE, na = "null", digits = NA)
 }
 stopifnot(file.rename(tmp, dest))
-message("Updated ", dest, ". Run Rscript code/build.R to rebuild the Parquet file.")
+message("Updated ", dest, ". Run Rscript data-raw/code/build.R to rebuild the Parquet file.")

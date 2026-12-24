@@ -1,10 +1,10 @@
 # Run independently of the offline build. The limit counts new requests only.
-source("code/harmonize.R")
-source("code/sources.R")
-source("code/listings.R")
+source("data-raw/code/harmonize.R")
+source("data-raw/code/sources.R")
+source("data-raw/code/listings.R")
 args <- commandArgs(trailingOnly = TRUE)
 if (!length(args) || length(args) > 2 || (length(args) == 2 && !str_detect(args[2], "^[1-9][0-9]*$"))) {
-  stop("Use Rscript code/collect-listings.R pilot|bev-review|plugins|all [request_limit]")
+  stop("Use Rscript data-raw/code/collect-listings.R pilot|bev-review|plugins|all [request_limit]")
 }
 limit <- if (length(args) == 2) as.numeric(args[2]) else 100
 targets <- read_epa("data-raw/vehicles.csv") |>

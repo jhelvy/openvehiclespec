@@ -1,5 +1,5 @@
 library(testthat)
-source("code/driveclean.R")
+source("data-raw/code/driveclean.R")
 
 dc_card <- function(model, price = "$75,900", ratings = "85 City / 72 Hwy / 79 Comb",
                     rating_field = "combe") {
