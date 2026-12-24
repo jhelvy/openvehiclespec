@@ -1230,12 +1230,30 @@ instead. The December 24, 2026 review covered 31 pages and accepted 101 new pric
 
 ## License and data reuse
 
-The [MIT License](LICENSE.md) applies only to the source code in [code](data-raw/code/).
+The [MIT License](LICENSE.md) applies only to the source code.
 It excludes the source datasets in [data-raw/](data-raw/) and the combined
 [vehicles.parquet](data-raw/output/vehicles.parquet) and [trims.parquet](data-raw/output/trims.parquet) files.
+No blanket data license is asserted here.
 
-[EV Compare](https://evcompare.org/data/evs.json) labels its dataset CC0 1.0.
-The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
-credit Edmunds.com for MSRP and tank size. Redistribution terms for those
-prices and the CarSheet, DriveClean, InsideEVs, Cars.com, CarGurus, manufacturer and individual extracts are unverified.
-Check source terms before publishing the extracts or the combined files. CarSheet supplies 26,412 of the 26,569 trims. No blanket data license is asserted here.
+This table records the terms as checked on December 24, 2026. It is not legal advice.
+The last column counts priced plug-ins that have no other price source.
+
+| Source | What its terms say | Reading | Only price |
+| --- | --- | --- | ---: |
+| EPA vehicle table | The [EPA license](https://edg.epa.gov/EPA_Data_License.htm) puts EPA data in the public domain. | Allowed | – |
+| AFDC | The [DOE policy](https://www.energy.gov/about-us/web-policies) lets public domain information be copied and asks for credit. AFDC's own page is silent. | Allowed | 1 |
+| EV Compare | [CC0 1.0](https://evcompare.org/terms/), for any purpose. | Allowed | 34 |
+| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 26,412 of the 26,569 trims. | Unclear | 376 |
+| EPA listing prices | Shown on a government site but [credited to Edmunds](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994), whose [copyright page](https://www.edmunds.com/about/copyright.html) grants permission case by case. | Unclear | 138 |
+| Carmakers | [Porsche](https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html) offers its newsroom to journalists and bars commercial use. The others are unread. | Unclear | 21 |
+| Carscoops, Green Car Reports, Motor Authority, Electrek | Terms not read. They sit on other sites or were not found. | Unclear | 13 |
+| New York City taxi rules | Terms not read. | Unclear | 1 |
+| DriveClean | The [CARB page](https://ww2.arb.ca.gov/privacy-conditions-use) says "we ask you not to lift information from this site for placement on another website." | Asks not to | 153 |
+| InsideEVs, Motor1 | [Both](https://insideevs.com/info/terms-of-use/) [say](https://www.motor1.com/info/terms-of-use) no one may "copy or republish, in any form, any information found on this Site." | Restricted | 16 |
+| Cars.com | An undated copy of its [terms](https://live.cars.com/legal/terms/) allows one personal copy and bars republishing. | Restricted | 24 |
+| CarGurus | Its [terms](https://www.cargurus.com/about/terms-of-use) bar systematic extraction by automated tools. | Restricted | 3 |
+| Kelley Blue Book | Its [terms](https://www.kbb.com/company/terms-of-service) allow personal use only and bar automated extraction. | Restricted | 2 |
+
+US copyright [does not cover facts](https://supreme.justia.com/cases/federal/us/499/340/)
+such as a single price, though it can cover how a collection selects and
+arranges them. Website terms are a separate, contractual question.

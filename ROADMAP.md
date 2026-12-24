@@ -428,4 +428,6 @@ format, so adapt it as follows.
 - Data files are already in git history. Decide separately whether to stop
   committing them.
 - Use the gauge (speedometer) logo in a new color palette.
-- Settle redistribution terms before the first public data release.
+- The [source terms](README.md#license-and-data-reuse) are now recorded. The owner
+  prefers to keep data where terms are unclear. Decide what to do with the
+  restricted sources before the first data release. Remove nothing without asking.
