@@ -16,7 +16,7 @@ different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID. See [Trims](#trims) for those.
 
 **Current snapshot** — 48,671 EPA records with 150 columns, model years 1984–2026,
-and 24,762 trims for 12,949 of those vehicles.
+and 24,765 trims for 12,951 of those vehicles.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -99,9 +99,9 @@ after the next build, `successors` with the new IDs separated by a vertical bar.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 703 | 272 | 975 | 132 |
-| Plug-in hybrid | 404 | 366 | 18 | 384 | 20 |
-| Combined | 1,511 | 1,069 | 290 | 1,359 | 152 |
+| Battery electric | 1,107 | 705 | 274 | 979 | 128 |
+| Plug-in hybrid | 404 | 366 | 21 | 387 | 17 |
+| Combined | 1,511 | 1,071 | 295 | 1,366 | 145 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -112,11 +112,12 @@ The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 [Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants),
 nine for [Porsche](#porsche-variants), six for [Rolls-Royce](#rolls-royce-variants),
 one for [BYD](#byd-variants) and seven for [Lucid](#lucid-variants).
+[Individual sources](#individual-price-sources) filled seven more.
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 89.9% coverage across plug-ins.
+price. Counting any price gives 90.4% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -166,8 +167,8 @@ reviewed and which pages were available.
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, one Porsche and six [Rolls-Royce](#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
-| [Individual observations](data-raw/manual-values.csv) | [BYD e6](#byd-variants) fleet MSRP for 2012 and battery label for 2018. Match `epa_id`, year, make, model and field. Each observation records its publisher, URL, dates and rationale. |
-| [Manufacturer pricing](data-raw/manufacturer.csv) | 114 trim prices for 75 IDs from Ford, Honda, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
+| [Individual observations](data-raw/manual-values.csv) | [BYD e6](#byd-variants) fleet MSRP for 2012 and battery label for 2018, and five [starting prices](#individual-price-sources). Match `epa_id`, year, make, model and field. Each observation records its publisher, URL, dates and rationale. |
+| [Manufacturer pricing](data-raw/manufacturer.csv) | 117 trim prices for 77 IDs from Ford, Honda, Hyundai, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
 | [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](data-raw/epa-listings.csv) | 616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
@@ -197,7 +198,7 @@ in the original fields. The following fields are added.
 | `epa_electric_mi`, `electric_range_mi`, `electric_range_source` | EPA-derived miles, selected miles and origin (`epa.range`, `epa.rangeA` or `carsheet`). See the PHEV qualification below. |
 | `drivetrain` | Normalized EPA `drive` across makes. Values are `FWD`, `RWD`, `AWD`, `4WD` (including part-time), `4WD/AWD` or missing. |
 | `battery_pack`, `motor_count`, `wheel_size_in`, `performance_variant` | Pack label, motor count, wheel diameter in inches and performance flag from Rivian R1, Tesla, Ford, BMW, Ferrari, Volvo, Mercedes-Benz, Porsche, Rolls-Royce, BYD and Lucid. Tesla pack numbers are badges. Rivian, Volvo and Rolls-Royce supply motor counts. Grouped wheel sizes have no single diameter. Unidentified attributes stay missing. |
-| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. The 2012 BYD fleet price uses `nyc_tlc` when these are missing. May exclude wheel packages and other options. |
+| `listed_msrp_usd`, `listed_msrp_source` | Single listed price and source. Prefer `driveclean` for its direct ID, then `afdc`, `insideevs`, `cars_com`, `cargurus` and `carsheet_variant`. [Individual observations](data-raw/manual-values.csv) such as `nyc_tlc` and `kbb` fill in when these are missing. May exclude wheel packages and other options. |
 | `insideevs_label`, `insideevs_base_msrp_usd`, `insideevs_url` | Published model label, base price for the wheel configuration and article URL. |
 | `cars_com_label`, `cars_com_base_msrp_usd`, `cars_com_url` | Cars.com style, starting price and trim or specification URL. |
 | `cargurus_label`, `cargurus_base_msrp_usd`, `cargurus_url` | CarGurus trim and drive label, base MSRP and model-year URL. |
@@ -237,9 +238,9 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 | --- | ---: | ---: | ---: |
 | `msrp_conflict` | 58 | 455 | 998 |
 | `range_conflict` | 16 | 862 | 633 |
-| `manually_reviewed` | 569 | 790 | 152 |
+| `manually_reviewed` | 576 | 790 | 145 |
 
-Across all powertrains, 18,798 of 22,613 prices have an `exact` match, 156
+Across all powertrains, 18,798 of 22,620 prices have an `exact` match, 163
 are `reviewed`, 2,444 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there.
@@ -974,6 +975,20 @@ and the [30 kWh version](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=3
 both show $29,010–$36,790 despite different ranges of 84 and 107 miles.
 The listings alone cannot assign either price to a battery pack.
 
+### Individual price sources
+
+The December 24, 2026 search checked gaps one vehicle at a time. We save a
+price only after reading it on the source page.
+
+| Model year | EPA ID | Decision |
+| --- | --- | --- |
+| 2024 Hyundai Kona Electric | 47831, 47449 | [Hyundai's release](https://www.theautochannel.com/news/2023/12/12/1320996-hyundai-2024-kona-electric-pricing.html) gives the SE a 99 kW motor and the SEL and Limited 150 kW. EPA lists the same motors for Standard Range and Long Range. Use $32,675 for the SE and $36,675–$41,045 for the others. |
+| 2022 Audi e-tron S | 44778, 44779 | [Audi's prices](https://electrek.co/2021/08/17/audi-e-tron-s-three-motor-electric-suv-us-starting-84800/) start at $84,800, or $87,400 for the Sportback. They do not tie trims to wheels, so keep both as starting prices. |
+| 2019 Range Rover PHEV | 42373, 42374 | [Kelley Blue Book](https://www.kbb.com/car-news/2019-range-rover-and-range-rover-sport-introduced/) and [Electric Cars Report](https://electriccarsreport.com/2018/08/range-rover-phev-now-on-sale-in-us-pricing-starts-at-78300/) agree on $95,150, and $78,300 for the Sport. |
+| 2020 Karma Revero GT | 42291 | [Motor Authority](https://www.motorauthority.com/news/1124728_2020-karma-revero-gt-priced-from-135-000) reports $135,000 without mentioning destination. |
+| 2018, 2019 Karma Revero | 39409, 41978 | The same article implies about $130,000 but states no price or model year. Leave both open. |
+| 2020 Lincoln Aviator PHEV | 42377 | [Kelley Blue Book](https://www.kbb.com/car-news/2020-lincoln-aviator/2100006162) lists $69,895 without saying whether it includes destination. Leave it open. |
+
 ## Rebuild and test
 
 Use R 4.3 or later and dplyr 1.1 or later. Install the packages once.
@@ -1031,13 +1046,15 @@ To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
 Update DriveClean, AFDC, InsideEVs, Cars.com, CarGurus and manufacturer prices manually using the references above.
+DriveClean disallows AI crawlers in its [robots.txt](https://driveclean.ca.gov/robots.txt), so save its pages from a browser.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
 any revised EPA values and resolve mismatches in the extracts before rebuilding.
 The two refresh commands leave these extracts and the individual listings untouched.
 
 In [manual-values.csv](data-raw/manual-values.csv), keep one observation per
-EPA ID and field. Leave `ovs_id` and `trim` blank until trim support exists.
+EPA ID and field. Leave `ovs_id` and `trim` blank. Prices that identify a trim go in
+[manufacturer.csv](data-raw/manufacturer.csv) when a manufacturer publishes them.
 The build accepts only `listed_msrp_usd` in USD and `battery_pack` in Ah.
 It fills gaps, retains matching automated values and stops on disagreements.
 
@@ -1102,4 +1119,4 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
 credit Edmunds.com for MSRP and tank size. Redistribution terms for those
 prices and the CarSheet, DriveClean, InsideEVs, Cars.com, CarGurus, manufacturer and individual extracts are unverified.
-Check source terms before publishing the extracts or the combined files. CarSheet supplies 24,600 of the 24,762 trims. No blanket data license is asserted here.
+Check source terms before publishing the extracts or the combined files. CarSheet supplies 24,600 of the 24,765 trims. No blanket data license is asserted here.

@@ -289,7 +289,7 @@ $1,995 delivery fee. Add an entry to the review only with evidence.
 
 Every build now writes the [report](README.md#rebuild-and-test). The baseline
 is the published commit in [previous-release.txt](data-raw/previous-release.txt),
-currently `dcda66e`. Tests reconcile the totals to the Parquet file, rebuild
+currently `d3c6021`. Tests reconcile the totals to the Parquet file, rebuild
 the report from identical inputs, and cover a first release, an EPA revision
 and a new unmatched ID. The report lists 152 unpriced plug-ins, 58 price
 conflicts and 11,778 records with several CarSheet trims. The widest
@@ -329,6 +329,18 @@ a label repeats or a rating is missing are candidates for step 9.
 ### 9. Fill remaining gaps with individual web sources
 
 - [ ] Use the quality report to choose missing fields that remain after the repeatable collection and matching steps.
+
+The first batch filled seven prices from [individual sources](README.md#individual-price-sources),
+which leaves 128 BEVs and 17 PHEVs without one. Coverage is 1,366 of 1,511
+plug-ins (90.4%). Two of the vehicles also gained trims, for a total of 24,765
+trims on 12,951 vehicles.
+
+Some sites refuse automated access. The owner can download these:
+
+- [DriveClean](https://driveclean.ca.gov/search-vehicles) vehicle pages, all model years
+- [Kia's 2018 Soul EV prices](https://kiamedia.com/us/en/models/soul-ev/2018/pricing) for ID 39322
+- [MINI's 2022 prices](https://www.press.bmwgroup.com/usa/article/attachment/T0335389EN_US/483785) for IDs 43953 and 43965
+- [Dodge's 2024 Charger Daytona prices](https://www.media.stellantisnorthamerica.com/text.do?id=26052) for IDs 48782–48786
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide

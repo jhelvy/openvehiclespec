@@ -393,6 +393,19 @@ test_that("Lucid prices follow the trim and wheels in the EPA label", {
   expect_true(all(is.na(filter(lucid, baseModel == "Gravity")$wheel_size_in)))
 })
 
+test_that("individual sources fill reviewed gaps and leave uncertain prices open", {
+  out <- arrow::read_parquet("data/vehicles.parquet")
+  one <- function(key) filter(out, id == key)
+  expect_equal(one(47831)$msrp_usd, 32675)
+  expect_equal(c(one(47449)$msrp_min_usd, one(47449)$msrp_max_usd), c(36675, 41045))
+  # These sources give a starting price without tying trims to the EPA ID.
+  starting <- filter(out, id %in% c(42291, 42373, 42374, 44778, 44779)) |> arrange(id)
+  expect_equal(starting$listed_msrp_usd, c(135000, 95150, 78300, 84800, 87400))
+  expect_equal(starting$listed_msrp_source, c("motor_authority", "kbb", "kbb", "electrek", "electrek"))
+  expect_true(all(is.na(starting$msrp_min_usd)))
+  expect_true(all(is.na(filter(out, id %in% c(39409, 41978, 42377))$listed_msrp_usd)))
+})
+
 test_that("manual observations reject unsupported units, scope and conflicting updates", {
   observations <- read_manual_values() |> filter(epa_id %in% c(33383, 39880))
   original <- observations |>
