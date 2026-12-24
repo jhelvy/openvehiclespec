@@ -99,9 +99,9 @@ after the next build, `successors` with the new IDs separated by a vertical bar.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 705 | 318 | 1,023 | 84 |
+| Battery electric | 1,107 | 705 | 323 | 1,028 | 79 |
 | Plug-in hybrid | 404 | 366 | 26 | 392 | 12 |
-| Combined | 1,511 | 1,071 | 344 | 1,415 | 96 |
+| Combined | 1,511 | 1,071 | 349 | 1,420 | 91 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -113,12 +113,12 @@ The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 nine for [Porsche](#porsche-variants), six for [Rolls-Royce](#rolls-royce-variants),
 one for [BYD](#byd-variants) and seven for [Lucid](#lucid-variants).
 [Individual sources](#individual-price-sources) filled 18 more, and
-[saved DriveClean pages](#add-driveclean-prices) another 38.
+[saved DriveClean pages](#add-driveclean-prices) another 43.
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 93.6% coverage across plug-ins.
+price. Counting any price gives 94.0% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -163,7 +163,7 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 391 listed prices for 2022–2025. Match the site's EPA ID, year, make and model. For [saved Specs & Trims pages](#add-driveclean-prices), which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 398 listed prices for 2022–2025. Match the site's EPA ID, year, make and model. For [saved Specs & Trims pages](#add-driveclean-prices), which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years. |
 | InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants), eight [Mercedes-Benz](#mercedes-benz-variants), eight [Porsche](#porsche-variants) and 33 [Lucid](#lucid-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, three MINI, one Kia, one Porsche and six [Rolls-Royce](#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
@@ -237,11 +237,11 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 
 | Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
 | --- | ---: | ---: | ---: |
-| `msrp_conflict` | 59 | 495 | 957 |
+| `msrp_conflict` | 61 | 495 | 955 |
 | `range_conflict` | 16 | 862 | 633 |
-| `manually_reviewed` | 636 | 779 | 96 |
+| `manually_reviewed` | 641 | 779 | 91 |
 
-Across all powertrains, 18,861 of 22,669 prices have an `exact` match, 158
+Across all powertrains, 18,866 of 22,674 prices have an `exact` match, 158
 are `reviewed`, 2,435 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there.
@@ -1149,15 +1149,19 @@ the others for review.
   in [driveclean.R](code/driveclean.R).
 
 Plug-in hybrids show gasoline MPG and charge-depleting miles, so compare those
-instead. The December 24, 2026 review covered 29 pages and accepted 94 new prices.
+instead. The December 24, 2026 review covered 31 pages and accepted 101 new prices.
 
 - **Ranges that differ.** Accept the 2024 Hummer EV Pickup (46951) and SUV with MT
-  tires (46954), 2025 bZ4X Limited AWD (49129), 2024 S60 (47503) and 2025 Urus
-  (49004). Name and ratings match, and no sibling with those ratings has another
-  price. DriveClean swaps the Hummer ranges between the standard and 2M20 versions.
+  tires (46954), 2025 bZ4X Limited AWD (49129), 2024 S60 (47503), 2025 Urus
+  (49004) and single-motor 2025 Polestar 3s (48724–48726). Name and ratings match, and no sibling with those ratings has another
+  price. DriveClean swaps the Hummer ranges between the standard and 2M20 versions
+  and repeats the dual-motor ranges on the single-motor Polestars.
 - **Delivery.** The 2025 Ariya FWD 63 kWh (48721) is $1,390 above EV Compare while
   its siblings are not. The 2024 Fiat 500e All Season (47817) is $1,595 above
   the 500e. Both may include delivery. Leave the Ariya flagged as a conflict.
+- **Polestar 3 conflicts.** EV Compare gives the dual-motor 48409 $67,500, which is
+  DriveClean's starting price for the single motor. DriveClean lists $76,000. The
+  Performance Pack (48411) differs by $1,400. Both stay flagged.
 - **Robotaxi.** Exclude the $42,600 on the Ioniq 5 Robo taxi (49092). It was never a
   retail trim.
 - **No price.** The page is blank for the 2025 Celestiq (49067), VF 7 Plus (49085)

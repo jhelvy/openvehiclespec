@@ -339,11 +339,11 @@ Coverage is 1,375 of 1,511 plug-ins (91.0%).
 DriveClean refuses scripts, so the owner saves its Specs & Trims pages and a
 [reader](README.md#add-driveclean-prices) checks each price against EPA. The first two
 pages, for the 2025 Rivian R1S and R1T, matched on all 40 vehicles and agreed
-with all 15 prices already saved. They filled 16 gaps. The next 27 pages filled
-22 more, and CarSheet filled two for the 2023 Range Rover plug-ins. That leaves
-84 BEVs and 12 PHEVs. Coverage is 1,415 of 1,511 plug-ins (93.6%).
+with all 15 prices already saved. They filled 16 gaps. The next 29 pages filled
+27 more, and CarSheet filled two for the 2023 Range Rover plug-ins. That leaves
+79 BEVs and 12 PHEVs. Coverage is 1,420 of 1,511 plug-ins (94.0%).
 
-- [ ] Review the 59 flagged price conflicts and the remaining gaps.
+- [ ] Review the 61 flagged price conflicts and the remaining gaps.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide

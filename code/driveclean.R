@@ -11,7 +11,7 @@ driveclean_excluded <- c(
 )
 
 # Prices accepted in the README reviews although the published ranges differ.
-driveclean_reviewed <- c(46951, 46954, 47503, 49004, 49129)
+driveclean_reviewed <- c(46951, 46954, 47503, 48724:48726, 49004, 49129)
 
 # Read a "Specs & Trims" page saved from a browser. The page has no EPA ID.
 read_driveclean <- function(html) {

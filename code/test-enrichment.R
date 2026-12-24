@@ -422,6 +422,8 @@ test_that("saved DriveClean pages fill gaps without prices from other vehicles",
   listed <- function(ids) out$listed_msrp_usd[match(ids, out$id)]
   expect_equal(listed(c(48718, 48719, 48720, 48723)), c(43770, 45370, 44370, 54370))
   expect_equal(listed(c(49127, 49128, 49129)), c(39150, 39150, 43880))
+  expect_equal(listed(48699:48701), c(89395, 75195, 75490))
+  expect_equal(listed(48724:48726), c(67500, 68700, 70700))
   # The page repeats the 2024 gasoline prices on these 2023 plug-ins.
   expect_equal(listed(c(47224, 47225)), c(104900, 104200))
   expect_equal(out$listed_msrp_source[match(47224, out$id)], "carsheet_review")
