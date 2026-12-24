@@ -5,7 +5,7 @@ source("code/trims.R")
 saved <- arrow::read_parquet("data/vehicles.parquet")
 public <- arrow::read_parquet("data/trims.parquet")
 carsheet <- arrow::read_parquet("data-raw/carsheet.parquet")
-feed <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)$models
+feed <- read_evcompare()$models
 prices <- read_records("data-raw/manufacturer.csv")
 
 test_that("the saved trims rebuild from the inputs and registry without new IDs", {

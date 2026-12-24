@@ -19,16 +19,22 @@ Values added to EPA records that did not change. New fields: none. Dropped field
 
 | Field | Gained | Lost | Changed |
 | --- | ---: | ---: | ---: |
-| driveclean_msrp_usd | 101 | 0 | 0 |
-| driveclean_url | 101 | 0 | 0 |
-| listed_msrp_usd | 73 | 0 | 10 |
-| listed_msrp_source | 73 | 0 | 30 |
-| match_method | 45 | 0 | 25 |
-| match_quality | 45 | 0 | 25 |
-| msrp_type | 45 | 0 | 0 |
-| msrp_n_sources | 45 | 0 | 41 |
-| msrp_conflict | 43 | 0 | 0 |
-| manually_reviewed | 45 | 0 | 11 |
+| msrp_usd | 0 | 1 | 0 |
+| msrp_min_usd | 0 | 1 | 0 |
+| msrp_max_usd | 0 | 1 | 0 |
+| msrp_source | 0 | 1 | 0 |
+| evcompare_msrp_min_usd | 0 | 1 | 0 |
+| evcompare_msrp_max_usd | 0 | 1 | 0 |
+| driveclean_msrp_usd | 7 | 0 | 0 |
+| driveclean_url | 7 | 0 | 0 |
+| listed_msrp_usd | 7 | 0 | 0 |
+| listed_msrp_source | 7 | 0 | 0 |
+| match_method | 5 | 0 | 0 |
+| match_quality | 5 | 0 | 0 |
+| msrp_type | 5 | 0 | 1 |
+| msrp_n_sources | 5 | 0 | 0 |
+| msrp_conflict | 1 | 0 | 0 |
+| manually_reviewed | 5 | 0 | 1 |
 
 ### Values on revised EPA records
 
@@ -38,21 +44,13 @@ None.
 
 | ID | Vehicle | Field | Before | After |
 | --- | --- | --- | --- | --- |
-| 47279 | 2023 Mercedes-Benz S580e 4matic | listed_msrp_usd | 124000 | 122550 |
-| 47503 | 2024 Volvo S60 T8 AWD Recharge | listed_msrp_usd | 50300 | 51950 |
-| 47882 | 2024 Rivian R1T Quad Large (20in) | listed_msrp_usd | 87000 | 89500 |
-| 47905 | 2024 Rivian R1S Quad Large (20in) | listed_msrp_usd | 92000 | 95600 |
-| 48417 | 2025 Rivian R1T All-Terrain Dual Max (20in) | listed_msrp_usd | 83900 | 87850 |
-| 48422 | 2025 Rivian R1T Dual Max (22in) | listed_msrp_usd | 83900 | 84900 |
-| 48424 | 2025 Rivian R1T Dual Standard (22in) | listed_msrp_usd | 69900 | 71900 |
-| 48434 | 2025 Rivian R1S Dual Max (22in) | listed_msrp_usd | 89900 | 90900 |
-| 48746 | 2025 Rivian R1S Dual Large (22in) | listed_msrp_usd | 82900 | 83900 |
-| 48756 | 2025 Rivian R1T Dual Large (22in) | listed_msrp_usd | 76900 | 77900 |
+| 48409 | 2025 Polestar 3 Long Range Dual Motor (21 Inch Wheels) | msrp_max_usd | 67500 | missing |
+| 48409 | 2025 Polestar 3 Long Range Dual Motor (21 Inch Wheels) | msrp_min_usd | 67500 | missing |
 
 ### Trims
 
 - New trims: 0
-- Trims no longer listed: 0
+- Trims no longer listed: 1
 - Changed MSRPs: 0
 
 ## New EPA IDs awaiting matches
@@ -65,7 +63,7 @@ None.
 
 | Powertrain | Records | Price | MSRP or interval | Total range, plug-ins | Charge-depleting range | All-electric range | Fuel range, others | Horsepower | Battery kWh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| bev | 1,107 | 1,028 | 705 | 1,107 | 0 | 1,107 | 0 | 380 | 71 |
+| bev | 1,107 | 1,028 | 704 | 1,107 | 0 | 1,107 | 0 | 380 | 71 |
 | cng | 60 | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 |
 | diesel | 1,292 | 253 | 253 | 0 | 0 | 0 | 245 | 253 | 0 |
 | fcev | 39 | 29 | 29 | 0 | 0 | 0 | 0 | 29 | 0 |
@@ -120,7 +118,7 @@ None.
 | 2022 | 1,321 | 883 | 865 | 133 | 44 | 130 | 683 | 777 | 0 |
 | 2023 | 1,330 | 888 | 856 | 188 | 44 | 184 | 644 | 762 | 26 |
 | 2024 | 1,277 | 855 | 760 | 289 | 23 | 288 | 522 | 669 | 22 |
-| 2025 | 1,238 | 497 | 317 | 378 | 61 | 371 | 106 | 137 | 82 |
+| 2025 | 1,238 | 497 | 316 | 378 | 61 | 371 | 106 | 137 | 82 |
 | 2026 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Coverage by make
@@ -230,7 +228,7 @@ None.
 | Peugeot | 98 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Pininfarina | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Plymouth | 526 | 57 | 57 | 1 | 0 | 1 | 54 | 55 | 0 |
-| Polestar | 28 | 27 | 14 | 28 | 2 | 28 | 0 | 11 | 4 |
+| Polestar | 28 | 27 | 13 | 28 | 2 | 28 | 0 | 11 | 4 |
 | Pontiac | 893 | 271 | 271 | 0 | 0 | 0 | 254 | 245 | 0 |
 | Porsche | 1,541 | 692 | 678 | 133 | 60 | 133 | 495 | 459 | 5 |
 | Quantum Technologies | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -275,11 +273,11 @@ None.
 
 ## Trims by powertrain
 
-[trims.parquet](trims.parquet) has 24,765 trims for 12,951 vehicles. Every trim has an MSRP.
+[trims.parquet](trims.parquet) has 24,764 trims for 12,950 vehicles. Every trim has an MSRP.
 
 | Powertrain | Vehicles | With trims | Trims | Horsepower | Curb weight | Battery kWh |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bev | 1,107 | 521 | 712 | 509 | 484 | 51 |
+| bev | 1,107 | 520 | 711 | 509 | 484 | 50 |
 | cng | 60 | 15 | 22 | 22 | 21 | 0 |
 | diesel | 1,292 | 134 | 237 | 237 | 222 | 0 |
 | fcev | 39 | 14 | 14 | 14 | 14 | 0 |
@@ -334,7 +332,7 @@ None.
 | 2022 | 1,321 | 580 | 1,253 | 1,248 | 1,179 | 0 |
 | 2023 | 1,330 | 576 | 1,247 | 1,226 | 1,161 | 0 |
 | 2024 | 1,277 | 544 | 1,200 | 1,176 | 1,120 | 2 |
-| 2025 | 1,238 | 190 | 319 | 192 | 177 | 49 |
+| 2025 | 1,238 | 189 | 318 | 192 | 177 | 48 |
 | 2026 | 10 | 0 | 0 | 0 | 0 | 0 |
 
 ## Match quality by powertrain
@@ -462,7 +460,6 @@ None.
 | 49117 | 2025 Mercedes-Benz EQB 300 4matic | manufacturer $57,000, epa_listing $57,200, driveclean $57,200 |
 | 49118 | 2025 Mercedes-Benz EQB 350 4matic | manufacturer $60,650, evcompare $60,850, driveclean $60,850 |
 | 48721 | 2025 Nissan ARIYA FWD 63kWh | evcompare $39,770, driveclean $41,160 |
-| 48409 | 2025 Polestar 3 Long Range Dual Motor (21 Inch Wheels) | evcompare $67,500, driveclean $76,000 |
 | 48411 | 2025 Polestar 3 Long Range Dual Motor Performance Pack | evcompare $79,400, driveclean $80,800 |
 | 43913 | 2021 Porsche Panamera 4 e-Hybrid | carsheet $103,800, epa_listing $105,000 |
 | 46025 | 2023 Porsche Taycan Performance Battery | epa_listing $86,700, driveclean $97,700 |

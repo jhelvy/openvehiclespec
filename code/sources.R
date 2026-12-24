@@ -25,3 +25,13 @@ extract_evcompare <- function(feed) {
   )
   feed[c("generatedAt", "license", "count", "models")]
 }
+
+# The dual-motor Polestar 3 carries the single motor's price. Drop it until the
+# feed corrects it.
+read_evcompare <- function() {
+  feed <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
+  wrong <- feed$models$id == "polestar-3-2025-long-range-dual-motor-awd" &
+    feed$models$msrp %in% 67500
+  feed$models$msrp[wrong] <- NA
+  feed
+}

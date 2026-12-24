@@ -8,7 +8,7 @@ source("code/report.R")
 source("code/trims.R")
 epa <- read_epa("data-raw/vehicles.csv")
 cars <- arrow::read_parquet("data-raw/carsheet.parquet")
-ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
+ev <- read_evcompare()
 stopifnot(nrow(epa) > 0, nrow(cars) > 0, nrow(ev$models) == ev$count, ev$count > 0)
 
 vehicles <- epa |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>

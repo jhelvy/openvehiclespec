@@ -424,6 +424,9 @@ test_that("saved DriveClean pages fill gaps without prices from other vehicles",
   expect_equal(listed(c(49127, 49128, 49129)), c(39150, 39150, 43880))
   expect_equal(listed(48699:48701), c(89395, 75195, 75490))
   expect_equal(listed(48724:48726), c(67500, 68700, 70700))
+  # EV Compare's $67,500 for the dual motor belongs to the single motor.
+  expect_equal(listed(48409), 76000)
+  expect_true(is.na(out$msrp_min_usd[match(48409, out$id)]))
   # The page repeats the 2024 gasoline prices on these 2023 plug-ins.
   expect_equal(listed(c(47224, 47225)), c(104900, 104200))
   expect_equal(out$listed_msrp_source[match(47224, out$id)], "carsheet_review")
@@ -467,7 +470,7 @@ test_that("manual observations reject unsupported units, scope and conflicting u
 test_that("the offline build reproduces the saved data", {
   raw <- read_epa("data-raw/vehicles.csv")
   cars <- arrow::read_parquet("data-raw/carsheet.parquet")
-  ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
+  ev <- read_evcompare()
   rebuilt <- raw |> add_listings() |> harmonize(cars, ev$models, read_crosswalk()) |>
     enrich() |> add_quality()
   saved <- arrow::read_parquet("data/vehicles.parquet")

@@ -16,7 +16,7 @@ different engines, transmissions, wheel sizes or other configurations. Multiple
 retail trims can share an ID. See [Trims](#trims) for those.
 
 **Current snapshot** — 48,671 EPA records with 150 columns, model years 1984–2026,
-and 24,765 trims for 12,951 of those vehicles.
+and 24,764 trims for 12,950 of those vehicles.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10
 records for 2026. Use the [refresh instructions](#refresh-the-data) before
 drawing conclusions about recent models.
@@ -99,9 +99,9 @@ after the next build, `successors` with the new IDs separated by a vertical bar.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 705 | 323 | 1,028 | 79 |
+| Battery electric | 1,107 | 704 | 324 | 1,028 | 79 |
 | Plug-in hybrid | 404 | 366 | 26 | 392 | 12 |
-| Combined | 1,511 | 1,071 | 349 | 1,420 | 91 |
+| Combined | 1,511 | 1,070 | 350 | 1,420 | 91 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -237,7 +237,7 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 
 | Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
 | --- | ---: | ---: | ---: |
-| `msrp_conflict` | 61 | 495 | 955 |
+| `msrp_conflict` | 60 | 495 | 956 |
 | `range_conflict` | 16 | 862 | 633 |
 | `manually_reviewed` | 641 | 779 | 91 |
 
@@ -1159,9 +1159,10 @@ instead. The December 24, 2026 review covered 31 pages and accepted 101 new pric
 - **Delivery.** The 2025 Ariya FWD 63 kWh (48721) is $1,390 above EV Compare while
   its siblings are not. The 2024 Fiat 500e All Season (47817) is $1,595 above
   the 500e. Both may include delivery. Leave the Ariya flagged as a conflict.
-- **Polestar 3 conflicts.** EV Compare gives the dual-motor 48409 $67,500, which is
-  DriveClean's starting price for the single motor. DriveClean lists $76,000. The
-  Performance Pack (48411) differs by $1,400. Both stay flagged.
+- **Polestar 3.** EV Compare gives the dual-motor 48409 $67,500, which is the
+  [single motor's starting price](https://www.carscoops.com/2024/12/entry-level-polestar-3-combines-rwd-with-67500-price-tag/).
+  The build drops that price and uses DriveClean's $76,000. The Performance Pack
+  (48411) differs by $1,400 and stays flagged.
 - **Robotaxi.** Exclude the $42,600 on the Ioniq 5 Robo taxi (49092). It was never a
   retail trim.
 - **No price.** The page is blank for the 2025 Celestiq (49067), VF 7 Plus (49085)
@@ -1177,4 +1178,4 @@ It excludes the source datasets in [data-raw/](data-raw/) and the combined
 The EPA and DOE data come from FuelEconomy.gov. Its [desktop listings](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994)
 credit Edmunds.com for MSRP and tank size. Redistribution terms for those
 prices and the CarSheet, DriveClean, InsideEVs, Cars.com, CarGurus, manufacturer and individual extracts are unverified.
-Check source terms before publishing the extracts or the combined files. CarSheet supplies 24,600 of the 24,765 trims. No blanket data license is asserted here.
+Check source terms before publishing the extracts or the combined files. CarSheet supplies 24,600 of the 24,764 trims. No blanket data license is asserted here.

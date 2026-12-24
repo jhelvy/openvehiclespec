@@ -343,7 +343,7 @@ with all 15 prices already saved. They filled 16 gaps. The next 29 pages filled
 27 more, and CarSheet filled two for the 2023 Range Rover plug-ins. That leaves
 79 BEVs and 12 PHEVs. Coverage is 1,420 of 1,511 plug-ins (94.0%).
 
-- [ ] Review the 61 flagged price conflicts and the remaining gaps.
+- [ ] Review the 60 flagged price conflicts, starting with the 11 that differ by more than 5% and the remaining gaps.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide
