@@ -336,11 +336,13 @@ and two of those vehicles also gained trims, for a total of 24,765 trims on
 and Dodge Charger Daytona. That leaves 120 BEVs and 16 PHEVs without a price.
 Coverage is 1,375 of 1,511 plug-ins (91.0%).
 
-DriveClean turns away AI crawlers, so the owner runs a [collector](README.md#collect-driveclean-prices)
-for it. Its parser reproduces the 28 accepted Lucid prices on saved pages.
-The site refused the live run with HTTP 403 on December 24, 2026.
+DriveClean refuses scripts, so the owner saves its Specs & Trims pages and a
+[reader](README.md#add-driveclean-prices) checks each price against EPA. The first two
+pages, for the 2025 Rivian R1S and R1T, matched on all 40 vehicles and agreed
+with all 15 prices already saved. They filled 16 gaps, which leaves 104 BEVs
+and 16 PHEVs. Coverage is 1,391 of 1,511 plug-ins (92.1%).
 
-- [ ] Get DriveClean's prices as an export from the site's owner or as pages saved from a browser, then review and add them.
+- [ ] Save and review the pages for the other models with gaps or conflicts.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
 with two observations. The build currently accepts a single configuration-wide

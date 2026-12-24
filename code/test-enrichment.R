@@ -114,7 +114,7 @@ test_that("Rivian wheel prices and common starting prices retain separate eviden
   expect_equal(one(48754)$listed_msrp_usd, 99900)
   expect_equal(one(48754)$listed_msrp_source, "carsheet_variant")
   expect_true(is.na(one(48754)$msrp_min_usd))
-  expect_true(is.na(one(48420)$listed_msrp_usd))
+  expect_true(is.na(one(48420)$carsheet_variant_msrp_usd))
   expect_true(one(48430)$performance_variant)
   expect_true(is.na(one(48430)$carsheet_variant_id))
   expect_true(is.na(one(46312)$motor_count))
@@ -404,6 +404,16 @@ test_that("individual sources fill reviewed gaps and leave uncertain prices open
   expect_equal(starting$listed_msrp_source, c("motor_authority", "kbb", "kbb", "electrek", "electrek"))
   expect_true(all(is.na(starting$msrp_min_usd)))
   expect_true(all(is.na(filter(out, id %in% c(39409, 41978, 42377))$listed_msrp_usd)))
+})
+
+test_that("DriveClean prices every 2025 dual-motor Rivian by wheel size", {
+  r1 <- arrow::read_parquet("data/vehicles.parquet") |>
+    filter(year == 2025, make == "Rivian", str_detect(model, "Dual"))
+  expect_equal(nrow(r1), 40)
+  expect_equal(unique(r1$listed_msrp_source), "driveclean")
+  one <- function(key) r1$listed_msrp_usd[r1$id == key]
+  expect_equal(c(one(48745), one(48746)), c(82900, 83900))
+  expect_equal(c(one(48423), one(48424)), c(69900, 71900))
 })
 
 test_that("MINI, Soul EV and Charger Daytona starting prices stay out of the bounds", {

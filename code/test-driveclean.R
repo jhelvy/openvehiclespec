@@ -1,100 +1,73 @@
 library(testthat)
 source("code/driveclean.R")
 
-dc_vehicle <- function(id, msrp = 81650, model = "Air &amp; Co", fuel = "Battery-Electric") {
+dc_card <- function(model, price = "$75,900", ratings = "85 City / 72 Hwy / 79 Comb") {
   field <- function(name, value) {
-    sprintf('<div class="field field--name-field-%s"><div>label</div>%s</div>', name, value)
+    sprintf('<div class="views-field views-field-field-%s"><div class="field-content">%s</div></div>',
+            name, value)
   }
-  item <- function(value) sprintf('<div class="field__item">%s</div>', value)
-  paste0(
-    '<article class="node"><h2><a href="/node/9', id, '" rel="bookmark">Title</a></h2>',
-    field("id", item(id)), field("year", item('<a href="/taxonomy/term/1">2027</a>')),
-    field("make", item("Lucid")), field("model", item(model)),
-    field("make-model", item("Another model")), field("fueltype", item(fuel)),
-    if (!is.na(msrp)) {
-      field("msrp", sprintf('<div content="%s" class="field__item">$%s</div>', msrp, msrp))
-    },
-    field("electric-range", item(396)), field("total-range", item(396)), "</article>"
-  )
+  paste0('<div class="views-col col-1">', field("model", paste0(model, "\n")),
+         if (!is.na(price)) field("msrp", price),
+         field("electric-range", "\n258  miles\n"), field("combe", ratings), "</div>")
 }
-dc_next <- '<a href="/taxonomy/term/34978?page=1" rel="next">Next</a>'
-dc_robots <- "User-agent: ClosedBot\nDisallow: /\n\nUser-agent: *\nAllow: /core/*.css$\nDisallow: /admin/"
+dc_page <- function(...) {
+  paste0('<script type="application/json" data-drupal-selector="drupal-settings-json">',
+         '{"path":{"currentQuery":{"fuel":"34978","make":"Rivian","model":"R1S Max","year":"2025"}}}',
+         "</script><h1>2025 Rivian R1S Max</h1>", ...)
+}
 
-test_that("each vehicle supplies its own ID, name, price and page", {
-  rows <- parse_driveclean(paste0(dc_vehicle(50850), dc_vehicle(49677, NA), dc_vehicle(49676, 0)))
-  expect_equal(rows$id, c(50850L, 49677L, 49676L))
-  expect_equal(rows$driveclean_msrp_usd, c(81650, NA, NA))
-  expect_equal(unique(rows$model), "Air & Co")
-  expect_equal(unique(rows$year), 2027L)
-  expect_equal(rows$electric_range_mi[1], 396)
-  expect_equal(rows$driveclean_url[1], "https://driveclean.ca.gov/node/950850")
-  expect_error(parse_driveclean("<p>Access denied</p>"), "No vehicles")
-  expect_error(parse_driveclean(dc_vehicle("unknown")), "ID")
+test_that("a saved page supplies names, prices, ratings and its own address", {
+  rows <- read_driveclean(dc_page(dc_card("R1S Dual (20in)"), dc_card("R1S Tri &amp; Co", NA)))
+  expect_equal(rows$model, c("R1S Dual (20in)", "R1S Tri & Co"))
+  expect_equal(unique(rows$make), "Rivian")
+  expect_equal(unique(rows$year), 2025L)
+  expect_equal(rows$driveclean_msrp_usd, c(75900, NA))
+  expect_equal(rows$range[1], 258)
+  expect_equal(unlist(rows[1, c("city08", "highway08", "comb08")], use.names = FALSE), c(85, 72, 79))
+  expect_equal(rows$driveclean_url[1], paste0(
+    "https://driveclean.ca.gov/vehicle-specs-trims?make=Rivian&model=R1S%20Max&year=2025&fuel=34978"
+  ))
+  expect_error(read_driveclean("<h1>Explore Vehicles</h1>"), "Specs & Trims")
+  expect_error(read_driveclean(dc_page()), "Specs & Trims")
 })
 
-test_that("robots.txt rules for all crawlers are respected", {
-  path <- "/taxonomy/term/34978?page=2"
-  allowed <- function(rules) driveclean_allowed(rules, path)
-  expect_true(allowed(dc_robots))
-  expect_true(allowed("User-agent: *\nDisallow:"))
-  expect_false(allowed("User-agent: *\nDisallow: /"))
-  expect_false(allowed("User-agent: *\r\nCrawl-delay: 5\r\nDisallow: /taxonomy/ # lists"))
-  expect_false(allowed("User-agent: *\nDisallow: /*?page="))
-  expect_false(allowed("User-agent: OtherBot\nUser-agent: *\nDisallow: /taxonomy/"))
-  expect_true(allowed("User-agent: *\nDisallow: /admin\nUser-agent: OtherBot\nDisallow: /"))
-  expect_true(allowed("User-agent: *\nDisallow: /taxonomy/term/34978$"))
-})
-
-test_that("saved pages are reused and the page limit counts requests", {
-  cache <- tempfile()
-  calls <- character()
-  fetch <- function(url) {
-    calls <<- c(calls, url)
-    if (str_detect(url, "robots")) return(dc_robots)
-    if (str_detect(url, "page=0")) paste0(dc_vehicle(2), dc_next) else paste0(dc_vehicle(2), dc_vehicle(1))
-  }
-  first <- collect_driveclean("bev", cache, fetch, limit = 1)
-  expect_equal(first$id, 2L)
-  expect_false(attr(first, "complete"))
-  both <- collect_driveclean("bev", cache, fetch, limit = 1)
-  expect_equal(both$id, c(2L, 1L))
-  expect_true(attr(both, "complete"))
-  expect_equal(sum(str_detect(calls, "page=0")), 1L)
-  collect_driveclean("bev", cache, fetch, limit = 0)
-  expect_equal(sum(str_detect(calls, "taxonomy")), 2L)
-  expect_error(collect_driveclean("steam", cache, fetch))
-})
-
-test_that("a refusal stops the run and saves nothing", {
-  cache <- tempfile()
-  blocked <- function(url) if (str_detect(url, "robots")) "User-agent: *\nDisallow: /" else stop("fetched")
-  expect_error(collect_driveclean("bev", cache, blocked), "robots.txt")
-  denied <- function(url) if (str_detect(url, "robots")) dc_robots else "<p>Access denied</p>"
-  expect_error(collect_driveclean("bev", cache, denied), "No vehicles")
-  expect_length(list.files(cache), 0L)
-})
-
-test_that("each price is compared with the EPA row and the accepted extract", {
-  epa <- tibble(id = 1:5, year = 2027L, make = "Lucid", model = c(rep("Air", 4), "Gravity"))
-  saved <- tibble(id = 1:2, driveclean_msrp_usd = c(100, 100))
-  rows <- tibble(id = 1:6, year = 2027L, make = "Lucid", model = "Air",
-                 driveclean_msrp_usd = c(100, 110, 120, NA, 100, 100))
-  expect_equal(
-    review_driveclean(rows, epa, saved)$status,
-    c("same", "changed", "new", "no_price", "name_differs", "not_in_epa")
+test_that("a price needs the exact name, range and ratings of one EPA vehicle", {
+  epa <- tibble(
+    id = 1:7, year = 2025L, make = "Rivian",
+    model = c("A  Max", "B", "C", "D", "E", "E", "F"), range = 258, city08 = 85, highway08 = 72,
+    comb08 = c(79, 79, 80, 79, 79, 79, 79)
   )
+  page <- dc_page(dc_card("A Max"), dc_card("B"), dc_card("C"), dc_card("D", NA), dc_card("E"),
+                  dc_card("F", ratings = "31 Comb"), dc_card("G"))
+  saved <- tibble(id = 2L, driveclean_msrp_usd = 70000)
+  rows <- match_driveclean(read_driveclean(page), epa, saved)
+  status <- function(name) rows$status[rows$driveclean_model == name]
+  expect_equal(status("A Max"), "new")
+  expect_equal(rows$model[1], "A  Max")
+  expect_equal(status("B"), "changed")
+  expect_equal(status("C"), "ratings_differ")
+  expect_equal(status("D"), "no_price")
+  expect_equal(status("E"), rep("ambiguous", 2))
+  expect_equal(status("F"), "check")
+  expect_equal(status("G"), "not_in_epa")
+  same <- match_driveclean(read_driveclean(page), epa, mutate(saved, driveclean_msrp_usd = 75900))
+  expect_equal(same$status[same$driveclean_model == "B"], "same")
 })
 
-test_that("the download identifies itself as a script and stops on a refusal", {
-  agent <- NULL
-  reply <- function(status) {
-    function(req) {
-      agent <<- req$options$useragent
-      httr2::response(status, body = charToRaw("page"))
-    }
-  }
-  url <- "https://driveclean.ca.gov/robots.txt"
-  httr2::with_mocked_responses(reply(200), expect_equal(fetch_driveclean(url), "page"))
-  expect_match(agent, "script")
-  httr2::with_mocked_responses(reply(403), expect_error(fetch_driveclean(url), "403"))
+test_that("ratings separate EPA vehicles that share a name", {
+  epa <- tibble(id = 1:2, year = 2025L, make = "Rivian", model = "A", range = c(258, 300),
+                city08 = 85, highway08 = 72, comb08 = 79)
+  rows <- match_driveclean(read_driveclean(dc_page(dc_card("A"))), epa,
+                           tibble(id = integer(), driveclean_msrp_usd = numeric()))
+  expect_equal(rows$id, 1L)
+  expect_equal(rows$status, "new")
+})
+
+test_that("prices rejected in earlier reviews are never added back", {
+  epa <- tibble(id = 48308L, year = 2025L, make = "Rivian", model = "A", range = 258,
+                city08 = 85, highway08 = 72, comb08 = 79)
+  saved <- readr::read_csv("data-raw/driveclean.csv", show_col_types = FALSE)
+  rows <- match_driveclean(read_driveclean(dc_page(dc_card("A"))), epa, saved)
+  expect_equal(rows$status, "excluded")
+  expect_false(any(driveclean_excluded %in% saved$id))
 })

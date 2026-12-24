@@ -99,9 +99,9 @@ after the next build, `successors` with the new IDs separated by a vertical bar.
 
 | EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 705 | 282 | 987 | 120 |
+| Battery electric | 1,107 | 705 | 298 | 1,003 | 104 |
 | Plug-in hybrid | 404 | 366 | 22 | 388 | 16 |
-| Combined | 1,511 | 1,071 | 304 | 1,375 | 136 |
+| Combined | 1,511 | 1,071 | 320 | 1,391 | 120 |
 
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
@@ -112,12 +112,13 @@ The manufacturer reviews filled 50 gaps for [Rivian](#rivian-variants),
 [Volvo](#volvo-variants), nine for [Mercedes-Benz](#mercedes-benz-variants),
 nine for [Porsche](#porsche-variants), six for [Rolls-Royce](#rolls-royce-variants),
 one for [BYD](#byd-variants) and seven for [Lucid](#lucid-variants).
-[Individual sources](#individual-price-sources) filled 16 more.
+[Individual sources](#individual-price-sources) filled 16 more, and
+[saved DriveClean pages](#add-driveclean-prices) another 16.
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
 Use `msrp_min_usd` and `msrp_max_usd` for observed
 price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 91.0% coverage across plug-ins.
+price. Counting any price gives 92.1% coverage across plug-ins.
 
 All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
 we can also identify the upper end of electric-only driving distance.
@@ -162,7 +163,7 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 297 listed prices for 2022–2025. Match the site's vehicle ID, year, make and model. The URL points to the source page, which can contain multiple years. Search it for the ID. |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](data-raw/driveclean.csv) | 322 listed prices for 2022–2025. Match the site's EPA ID, year, make and model. For [saved Specs & Trims pages](#add-driveclean-prices), which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years. |
 | InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](data-raw/insideevs.csv) | 40 Rivian, five [Tesla](#tesla-variants), nine [Ford](#ford-variants), 37 [BMW](#bmw-variants), eight [Mercedes-Benz](#mercedes-benz-variants), eight [Porsche](#porsche-variants) and 33 [Lucid](#lucid-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
 | [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, three MINI, one Kia, one Porsche and six [Rolls-Royce](#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
 | CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
@@ -226,7 +227,7 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 
 | Field | Values |
 | --- | --- |
-| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare). `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model` and `base_rating` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
+| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model` and `base_rating` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
 | `match_quality` | `exact` if the source names the EPA ID, or every candidate agrees on EPA's electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. `reviewed` for other curated rows. `partial` if only some candidates or only the combined rating agree, or for a `trim` link. `unconfirmed` if no rating agrees, usually because CarSheet omits it. |
 | `msrp_type` | `trim` for one identified trim. `common` for one price shared by several trims or published without naming a trim. `interval` for different low and high prices. `starting` if only `listed_msrp_usd` is available. |
 | `msrp_n_sources` | Number of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations. |
@@ -236,12 +237,12 @@ never counts as agreement. The rules live in [quality.R](code/quality.R).
 
 | Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
 | --- | ---: | ---: | ---: |
-| `msrp_conflict` | 58 | 455 | 998 |
+| `msrp_conflict` | 58 | 457 | 996 |
 | `range_conflict` | 16 | 862 | 633 |
-| `manually_reviewed` | 585 | 790 | 136 |
+| `manually_reviewed` | 608 | 783 | 120 |
 
-Across all powertrains, 18,798 of 22,629 prices have an `exact` match, 172
-are `reviewed`, 2,444 are `partial` and 1,215 are `unconfirmed`.
+Across all powertrains, 18,821 of 22,645 prices have an `exact` match, 172
+are `reviewed`, 2,437 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there.
 
@@ -438,8 +439,11 @@ trim can supply a common starting price even if wheel ranges differ.
 CarSheet lacks 2025 R1 ranges. Rivian's [R1T](https://assets.ctfassets.net/2md5qhoeajym/3UpbsXT5cIL6fLVALlqCaa/68bcc3b3d3031d8dba61bf4fbd9a0986/R1T-Compare-09-30-24.pdf)
 and [R1S](https://assets.ctfassets.net/2md5qhoeajym/23Zy1iyi4SEoVbcLSUHAlH/b031b69fb056d6483d4b0aae79bc5b62/R1S-Compare-09-11-24.pdf)
 guides show several wheel prices at the same diameter. Keep the starting
-price separate and never calculate an option charge. The 2025 gaps include
-ten Large Plus configurations and six Performance versions with Large or Max.
+price separate and never calculate an option charge. DriveClean's
+[R1S](https://driveclean.ca.gov/vehicle-specs-trims?make=Rivian&model=R1S&year=2025&fuel=34978)
+and [R1T](https://driveclean.ca.gov/vehicle-specs-trims?make=Rivian&model=R1T&year=2025&fuel=34978)
+pages price all 40 dual-motor versions of 2025 by wheel size. They filled 16
+gaps and replaced nine CarSheet starting prices, six of which differed.
 
 InsideEVs supplies 26 selected listed prices and 14 additional observations
 alongside DriveClean. Keep All-Terrain prices separate from road wheels.
@@ -1050,7 +1054,7 @@ To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 `data-raw/columns.csv` to the two CarSheet paths listed above.
 
 Update DriveClean, AFDC, InsideEVs, Cars.com, CarGurus and manufacturer prices manually using the references above.
-Start a DriveClean update with its [collector](#collect-driveclean-prices).
+Use the [saved-page reader](#add-driveclean-prices) for DriveClean.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
 any revised EPA values and resolve mismatches in the extracts before rebuilding.
@@ -1113,38 +1117,28 @@ The first live run also checks IDs collected from indexed pages.
 Check the extract before running the offline build and tests. The collector
 does not modify the public Parquet file.
 
-### Collect DriveClean prices
+### Add DriveClean prices
 
-DriveClean lists vehicles by fuel type, newest first, with the EPA ID and
-one MSRP for each. The [collector](code/collect-driveclean.R) reads those lists.
-Run it yourself from a terminal. The site's [robots.txt](https://driveclean.ca.gov/robots.txt)
-turns away AI crawlers, so an AI assistant should not run it.
-
-**Status:** on December 24, 2026 the site refused the collector's first
-request with HTTP 403. The parser works on saved pages. Do not disguise the
-script to get past the refusal. Ask the site for an export or save the pages
-from a browser.
+DriveClean's Specs & Trims pages list every version of a model for one year.
+The site refuses scripts, and its [robots.txt](https://driveclean.ca.gov/robots.txt)
+turns away AI crawlers, so save the pages from a browser. Choose "Webpage, HTML
+Only" and put the files in `data-raw/driveclean/`. File names do not matter.
+Git ignores the folder.
 
 ```sh
-Rscript code/collect-driveclean.R plugins 2
-Rscript code/collect-driveclean.R plugins
+Rscript code/read-driveclean.R
 ```
 
-The first command is a trial of two pages. The optional number limits new
-pages. `plugins` covers BEVs and PHEVs. `bev`, `phev`, `hybrid` and
-`gasoline` select one type. The collector requests one page every five
-seconds and stops if robots.txt disallows a page or the site refuses a
-request. An interrupted run continues from the pages saved in
-`.cache/driveclean/`. Delete that folder to start over with current prices.
+The [reader](code/read-driveclean.R) accepts a price only if the year, make, name,
+range and all three MPGe ratings match one EPA ID. It adds `new` prices to
+[driveclean.csv](data-raw/driveclean.csv), leaves existing rows alone and prints
+the others for review.
 
-It writes `.cache/driveclean/plugins.csv` (named for the selected type) and
-leaves [driveclean.csv](data-raw/driveclean.csv) alone, because reviews have
-[excluded some of its prices](#bmw-variants). The `status` column guides the review.
-
-- `new` has a price but no row in the extract. `changed` has a different price there.
-- `same` agrees with the extract. `no_price` has no MSRP.
-- `name_differs` disagrees with EPA on year, make or model. `not_in_epa` is
-  missing from the saved EPA file, usually because it is newer.
+- `changed` has a different price in the extract.
+- `ratings_differ`, `ambiguous` and `not_in_epa` do not match one EPA ID.
+- `check` matches by name but shows ratings in another format.
+- `no_price` has no MSRP. `excluded` was rejected in a review above. The IDs are
+  in [driveclean.R](code/driveclean.R).
 
 ## License and data reuse
 
