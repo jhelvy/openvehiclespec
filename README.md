@@ -6,7 +6,7 @@ Open Vehicle Spec adds prices, driving range and other specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).
 Each row represents **one EPA vehicle ID**. A model can have several IDs for
 different engines, transmissions, wheel sizes or other configurations. Multiple
-retail trims can share an ID.
+retail trims can share an ID. A [proposed format](trim-rows.md) would add rows for identified trims.
 
 **Current snapshot** — 48,671 EPA records, 150 columns, model years 1984–2026.
 The EPA file is an archived copy dated August 13, 2025. It contains just 10

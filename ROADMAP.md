@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Steps 2–7 are complete. Step 8 is next.** Step 1 still needs live EPA access.
+**Steps 2–7 are complete. The step 8 prototype is ready for a decision on the public format.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -75,6 +75,10 @@ Rivian ID 47477 still needs a verifiable listing.
 
 Plug-in price coverage rose from 75.2% to 80.8%. The remaining 290 gaps
 include 254 BEVs and 36 PHEVs. Direct downloads still fail at DNS resolution.
+
+On December 24, 2026 FuelEconomy.gov resolved again but returned a 503
+maintenance page for listings, the CSV download and web services. Retry
+`Rscript code/collect-listings.R pilot 5` once the site is back.
 
 First check for a bulk source or documented endpoint with MSRP bounds and
 electric-only range. If needed, fetch [individual pages by EPA ID](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).
@@ -303,7 +307,15 @@ baseline without a previous release.
 
 ### 8. Pilot separate trim rows and stable Open Vehicle Spec IDs
 
-- [ ] Prototype a trim-level file and review its effects before changing the public row definition.
+- [x] Prototype a [trim-level file](trim-rows.md) and measure its effects.
+- [ ] Decide whether the public row definition changes, then assign permanent IDs.
+
+The [prototype](code/prototype-trims.R) splits 6,086 configurations into
+17,899 trims, for 60,484 rows. The trim prices reproduce the configuration
+bounds in every case, and one row per EPA ID recovers the current file
+exactly. Tests cover the Kia split, a shared and an unresolved trim, a trim
+with two sources, and ID stability across reordering, renaming, splits,
+merges and removals. The public file is unchanged.
 
 One EPA configuration can describe several retail trims with identical
 fuel economy and different prices or equipment. Keep the original EPA
