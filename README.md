@@ -1,6 +1,6 @@
 # Open Vehicle Spec
 
-[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/vehicles.parquet) · [Source files](data-raw/) · [Build scripts](code/) · [Harmonization roadmap](ROADMAP.md)
+[Download vehicles.parquet](https://raw.githubusercontent.com/jhelvy/openvehiclespec/main/data/vehicles.parquet) · [Source files](data-raw/) · [Build scripts](code/) · [Quality report](data/quality-report.md) · [Harmonization roadmap](ROADMAP.md)
 
 Open Vehicle Spec adds prices, driving range and other specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).
@@ -934,6 +934,18 @@ Rscript code/test.R
 
 The build writes a temporary Parquet file, reads it back and checks every EPA
 column before replacing [data/vehicles.parquet](data/vehicles.parquet).
+It then writes the [quality report](data/quality-report.md), which lists
+coverage by powertrain, model year and make, ambiguous links, unexplained
+conflicts, plug-ins without a price and changes since the previous release.
+
+The report compares with the published file at the commit in
+[previous-release.txt](data-raw/previous-release.txt), read from the local
+git history. Rebuilding never moves that baseline, so identical inputs give
+an identical report. After publishing a release, replace the hash with the
+commit that was published. Delete the file to report a first release or to
+build outside a git clone. EPA additions, removals and revisions are listed
+apart from changes on EPA records that stayed the same.
+
 The tests cover duplicate IDs, trim conflicts, body styles, cross-year matches,
 source precedence, fuel-specific range and preservation of the EPA records.
 
@@ -975,7 +987,7 @@ evidence. If a source price changes, recheck the entry and update the
 observed prices. Delete it if the prices now agree. Leave unexplained
 differences out so they stay flagged.
 
-For each update, review the printed coverage by powertrain, record source
+For each update, review the [quality report](data/quality-report.md), record source
 dates and counts here, and keep the inputs and output together. When changing
 a match rule, add a test for the affected case and document the reason here.
 

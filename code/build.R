@@ -4,6 +4,7 @@ source("code/harmonize.R")
 source("code/sources.R")
 source("code/enrich.R")
 source("code/quality.R")
+source("code/report.R")
 epa <- read_epa("data-raw/vehicles.csv")
 cars <- arrow::read_parquet("data-raw/carsheet.parquet")
 ev <- jsonlite::read_json("data-raw/evcompare.json", simplifyVector = TRUE)
@@ -21,6 +22,7 @@ stopifnot(
   all(vapply(names(epa), function(key) identical(check[[key]], epa[[key]]), logical(1)))
 )
 stopifnot(file.rename(tmp, output))
+writeLines(quality_report(vehicles, read_previous(), names(epa)), "data/quality-report.md")
 
 vehicles |>
   summarise(

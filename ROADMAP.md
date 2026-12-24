@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one downloadable Parquet file
 and make each added value traceable to its source. The [README](README.md)
 describes the current release. This plan describes proposed changes.
 
-**Steps 2–6 are complete. Step 7 is next.** Step 1 still needs live EPA access.
+**Steps 2–7 are complete. Step 8 is next.** Step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
 decision in the README. Keep the current one-row-per-EPA-ID format through
@@ -281,7 +281,16 @@ $1,995 delivery fee. Add an entry to the review only with evidence.
 
 ### 7. Produce a data quality report on each build
 
-- [ ] Generate a Markdown summary from the saved inputs and previous release.
+- [x] Generate a [Markdown summary](data/quality-report.md) from the saved inputs and previous release.
+
+Every build now writes the [report](README.md#rebuild-and-test). The baseline
+is the published commit in [previous-release.txt](data-raw/previous-release.txt),
+currently `dcda66e`. Tests reconcile the totals to the Parquet file, rebuild
+the report from identical inputs, and cover a first release, an EPA revision
+and a new unmatched ID. The report lists 152 unpriced plug-ins, 58 price
+conflicts and 11,778 records with several CarSheet trims. The widest
+CarSheet intervals mix distinct models. For example, four 2021 Mercedes-AMG
+GT configurations share $118,600–$325,000. These are candidates for step 8.
 
 Report coverage by model year, make and powertrain for price, each range
 measure, horsepower and battery capacity. List new EPA IDs awaiting matches,
