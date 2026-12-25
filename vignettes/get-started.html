@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-294c318918178e6644cc5b7826cf49fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-67de81e92973872f83744183e72ec281.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-294c318918178e6644cc5b7826cf49fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -403,6 +403,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">ovs_versions</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/trims.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">trims</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/vehicles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">vehicles</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -424,7 +436,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#vehicles" id="toc-vehicles" class="nav-link active" data-scroll-target="#vehicles">Vehicles</a></li>
   <li><a href="#trims" id="toc-trims" class="nav-link" data-scroll-target="#trims">Trims</a></li>
   <li><a href="#look-up-a-variable" id="toc-look-up-a-variable" class="nav-link" data-scroll-target="#look-up-a-variable">Look up a variable</a></li>
-  <li><a href="#pin-a-data-version" id="toc-pin-a-data-version" class="nav-link" data-scroll-target="#pin-a-data-version">Pin a data version</a></li>
+  <li><a href="#use-another-data-version" id="toc-use-another-data-version" class="nav-link" data-scroll-target="#use-another-data-version">Use another data version</a></li>
   <li><a href="#manage-the-cache" id="toc-manage-the-cache" class="nav-link" data-scroll-target="#manage-the-cache">Manage the cache</a></li>
   </ul>
 </nav>
@@ -452,14 +464,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Install the package and load the latest data.</p>
+<p>Install the package. Both tables load with it.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"jhelvy/openvehiclespec"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ovs)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>vehicles <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>()</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>trims <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="st">"trims"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The first call downloads each table and later calls use a cached copy.</p>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(vehicles)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(trims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="vehicles" class="level2">
 <h2 class="anchored" data-anchor-id="vehicles">Vehicles</h2>
 <p>Each row is one EPA vehicle ID. A model can have several IDs for different engines, transmissions, wheel sizes or other configurations.</p>
@@ -544,15 +555,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="look-up-a-variable" class="level2">
 <h2 class="anchored" data-anchor-id="look-up-a-variable">Look up a variable</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ovs_dictionary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The dictionary is released with the data, so it always matches the version you loaded.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>?vehicles</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>?trims</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ovs_dictionary()</code> gives the same definitions as a data frame.</p>
 </section>
-<section id="pin-a-data-version" class="level2">
-<h2 class="anchored" data-anchor-id="pin-a-data-version">Pin a data version</h2>
-<p>The data change over time. For a paper or report, name the version so the results stay the same.</p>
+<section id="use-another-data-version" class="level2">
+<h2 class="anchored" data-anchor-id="use-another-data-version">Use another data version</h2>
+<p>The packaged tables change when you update the package. To see which version you have, use <code>attr(vehicles, "ovs_version")</code>. <code>ovs_data()</code> downloads the latest release, or the version you name. For a paper or report, name the version so the results stay the same.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ovs_versions</span>()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>vehicles <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="at">version =</span> <span class="st">"2026.12.24"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To see which version you have, use <code>attr(vehicles, "ovs_version")</code>.</p>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>vehicles <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="at">version =</span> <span class="st">"2026.12.24"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>trims <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="st">"trims"</span>, <span class="at">version =</span> <span class="st">"2026.12.24"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="manage-the-cache" class="level2">
 <h2 class="anchored" data-anchor-id="manage-the-cache">Manage the cache</h2>
