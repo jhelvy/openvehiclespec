@@ -1,12 +1,12 @@
-Adds 4,493 prices, mostly for gasoline and hybrid vehicles.
+Explains 11 price conflicts and corrects one price.
 
-- 28,171 of 48,671 vehicles now have a price, up from 23,678. For model years 2010
-  onward, coverage rose from 70% to 92%.
-- The new prices come from FuelEconomy.gov listings, read from copies in the
-  [End of Term Web Archive](https://eotarchive.org/data/). `msrp_source` is
-  `epa_listing` for them.
-- No existing value changed. `trims.parquet` has the same rows, and no column was
-  added, renamed or removed.
+- The 2025 Lucid Air Pure with 19-inch wheels (48374) is now $69,900 instead of
+  $70,900, which is the 2026 price. `trims.parquet` has the same correction.
+- `msrp_conflict` is now `FALSE` for 11 plug-ins whose sources list prices from
+  different dates or model years. The
+  [price review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv)
+  gives the evidence for each. The other 30 conflicts stay flagged.
+- No other price or range changed. Both tables have the same rows and columns.
 
 The EPA records are still from August 13, 2025. The data are under
 [CC BY 4.0](https://jhelvy.github.io/ovs/vignettes/license.html).
