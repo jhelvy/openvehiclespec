@@ -41,8 +41,6 @@ website:
 
 format:
   html:
-    theme:
-      light: cosmo
-      dark: darkly
+    theme: simplex
     toc: true
     code-link: true
