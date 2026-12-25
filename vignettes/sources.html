@@ -426,6 +426,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#main-sources" id="toc-main-sources" class="nav-link active" data-scroll-target="#main-sources">Main sources</a></li>
   <li><a href="#additional-plug-in-sources" id="toc-additional-plug-in-sources" class="nav-link" data-scroll-target="#additional-plug-in-sources">Additional plug-in sources</a></li>
+  <li><a href="#archived-epa-listings" id="toc-archived-epa-listings" class="nav-link" data-scroll-target="#archived-epa-listings">Archived EPA listings</a></li>
   <li><a href="#gaps-and-unused-sources" id="toc-gaps-and-unused-sources" class="nav-link" data-scroll-target="#gaps-and-unused-sources">Gaps and unused sources</a></li>
   <li><a href="#license-and-data-reuse" id="toc-license-and-data-reuse" class="nav-link" data-scroll-target="#license-and-data-reuse">License and data reuse</a></li>
   </ul>
@@ -525,14 +526,19 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><a href="https://www.fueleconomy.gov/m/m.do?action=vehicles&amp;id=32484">FuelEconomy.gov individual listings</a> · <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings.csv">extract</a></td>
-<td>616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace <code>32484</code> in the link with the row’s EPA ID. See the <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv">review log</a> for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings">collection instructions</a>.</td>
+<td>616 plug-ins with 558 prices or intervals and 387 electric-only range values. The same file holds the <a href="#archived-epa-listings">archived listings</a>. Replace <code>32484</code> in the link with the row’s EPA ID. See the <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv">review log</a> for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings">collection instructions</a>.</td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="archived-epa-listings" class="level2">
+<h2 class="anchored" data-anchor-id="archived-epa-listings">Archived EPA listings</h2>
+<p>FuelEconomy.gov shows an MSRP for many vehicles from model year 2010 onward. The site was offline in December 2026, so we read copies of its pages in the <a href="https://eotarchive.org/data/">End of Term Web Archive</a>, which saves US government websites. They supply the price of 4,493 gasoline, hybrid, diesel and flex-fuel vehicles that had none.</p>
+<p>The source of these prices is FuelEconomy.gov. The archive is where we read them. Most copies date from early 2025. The <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-archive.csv">page list</a> gives the address, date and archive location behind each price, and <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#archived-epa-listings-on-december-25-2026">Matching decisions</a> explains the checks.</p>
+</section>
 <section id="gaps-and-unused-sources" class="level2">
 <h2 class="anchored" data-anchor-id="gaps-and-unused-sources">Gaps and unused sources</h2>
-<p>An EV Compare trim for a year missing from EPA stays in the input file until its EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline and hybrid prices are particularly sparse.</p>
+<p>An EV Compare trim for a year missing from EPA stays in the input file until its EPA record arrives. CarSheet has only 565 rows for 2025. EPA listings now supply most recent gasoline and hybrid prices, but they do not name trims.</p>
 <p><a href="https://github.com/jhelvy/ovs/blob/main/data-raw/alternative-data-sources.md">Source research</a> lists other possibilities. Washington’s registration data describe vehicles on the road, which would change the unit of observation. The alternative-fuel catalog has limited trim pricing. Road-test ranges use other test procedures. These sources and paid feeds contribute no values to the data.</p>
 </section>
 <section id="license-and-data-reuse" class="level2">
