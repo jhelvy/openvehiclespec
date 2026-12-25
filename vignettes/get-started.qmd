@@ -21,7 +21,8 @@ engines, transmissions, wheel sizes or other configurations.
 ```r
 vehicles |>
   subset(id %in% c(47809, 48370),
-         c(id, year, make, model, electric_range_mi, msrp_usd, msrp_min_usd, msrp_max_usd))
+         c(id, year, make, model, electric_range_mi,
+           msrp_usd, msrp_min_usd, msrp_max_usd))
 ```
 
 | EPA ID | Model | Electric miles | MSRP in US dollars |

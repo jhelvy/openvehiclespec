@@ -4,6 +4,7 @@ project:
 
 website:
   title: "Open Vehicle Specs"
+  favicon: man/figures/logo.png
   navbar:
     search: true
     right:
@@ -11,7 +12,6 @@ website:
         href: $ALTDOC_PACKAGE_URL_GITHUB
         aria-label: Open Vehicle Specs on GitHub
   sidebar:
-    collapse-level: 1
     contents:
       - text: Home
         file: index.md
@@ -22,10 +22,12 @@ website:
           - vignettes/sources.qmd
       - section: "R package"
         contents:
-          - vignettes/get-started.qmd
+          # altdoc drops a page listed on its own unless it has text and file
+          - text: Get started in R
+            file: vignettes/get-started.qmd
+          - text: Package news
+            file: $ALTDOC_NEWS
       - section: $ALTDOC_MAN_BLOCK
-      - text: Package news
-        file: $ALTDOC_NEWS
 
 format:
   html:

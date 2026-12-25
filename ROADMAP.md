@@ -399,7 +399,7 @@ quality report after each batch.
   [build instructions](data-raw/README.md) and [matching decisions](data-raw/matching.md).
 - [x] Publish the first data release, `data-2026.12.24`.
 - [x] Add the check and website [workflows](.github/workflows/).
-- [ ] Publish the website from the `gh-pages` branch.
+- [x] Publish the [website](https://jhelvy.github.io/ovs/) from the `gh-pages` branch.
 - [x] Include both tables in the package with help pages, and license the data under
   CC BY 4.0. The handoff kept data out of the package, but they add only 2 MB.
 

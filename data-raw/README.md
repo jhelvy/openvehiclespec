@@ -191,6 +191,23 @@ the same vehicle, the build stops. Correct `trim` in the registry to keep the
 ID after a rename. For a split or merge, fill in `retired` with the date and,
 after the next build, `successors` with the new IDs separated by a vertical bar.
 
+## Preview the website
+
+altdoc assembles the site from the README, `vignettes/`, the help pages and
+[quarto_website.yml](../altdoc/quarto_website.yml). In R, from the project root:
+
+```r
+install.packages("altdoc")  # once
+devtools::install()         # after changing functions or data
+altdoc::render_docs()
+altdoc::preview_docs()
+```
+
+Run `render_docs()` again after an edit. There is no Quarto project in the
+root, so `quarto preview` does not work there. Git ignores the two folders
+altdoc writes, `_quarto/` and `docs/`. Never edit them, because each render
+replaces them.
+
 ## Publish a release
 
 1. Rebuild and review the quality report.
