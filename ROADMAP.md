@@ -397,9 +397,9 @@ quality report after each batch.
 - [x] Write the [dictionary](data-raw/dictionary.csv) for both tables and the [release script](data-raw/release.R).
 - [x] Split the README into a short home page, [website pages](vignettes/),
   [build instructions](data-raw/README.md) and [matching decisions](data-raw/matching.md).
-- [ ] Publish the first data release, after the owner approves it.
+- [x] Publish the first data release, `data-2026.12.24`.
 - [x] Add the check and website [workflows](.github/workflows/).
-- [ ] Render the website, after the first data release.
+- [ ] Publish the website from the `gh-pages` branch.
 
 | Before | After |
 | --- | --- |

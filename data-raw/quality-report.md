@@ -17,34 +17,7 @@ The file has 48,671 EPA records and 150 columns. 1,511 records are plug-ins and 
 
 Values added to EPA records that did not change. New fields: none. Dropped fields: none.
 
-| Field | Gained | Lost | Changed |
-| --- | ---: | ---: | ---: |
-| msrp_usd | 325 | 0 | 3 |
-| msrp_min_usd | 628 | 0 | 3 |
-| msrp_max_usd | 628 | 0 | 3 |
-| msrp_source | 628 | 0 | 11 |
-| carsheet_n | 0 | 0 | 639 |
-| carsheet_match | 639 | 0 | 0 |
-| carsheet_ids | 639 | 0 | 0 |
-| carsheet_trim | 331 | 0 | 0 |
-| carsheet_msrp_min_usd | 639 | 0 | 0 |
-| carsheet_msrp_max_usd | 639 | 0 | 0 |
-| carsheet_horsepower | 611 | 0 | 0 |
-| carsheet_curb_weight_lbs | 450 | 0 | 0 |
-| carsheet_electric_mi | 16 | 0 | 0 |
-| carsheet_range_mi | 611 | 0 | 0 |
-| insideevs_label | 9 | 0 | 0 |
-| insideevs_base_msrp_usd | 9 | 0 | 0 |
-| insideevs_url | 9 | 0 | 0 |
-| listed_msrp_usd | 17 | 0 | 0 |
-| listed_msrp_source | 17 | 0 | 0 |
-| match_method | 641 | 0 | 13 |
-| match_quality | 641 | 0 | 0 |
-| msrp_type | 641 | 0 | 7 |
-| msrp_n_sources | 641 | 0 | 11 |
-| msrp_conflict | 9 | 0 | 18 |
-| range_conflict | 8 | 0 | 0 |
-| manually_reviewed | 641 | 0 | 21 |
+None.
 
 ### Values on revised EPA records
 
@@ -52,18 +25,11 @@ None.
 
 ### Lost or changed prices and electric ranges
 
-| ID | Vehicle | Field | Before | After |
-| --- | --- | --- | --- | --- |
-| 46946 | 2024 Chevrolet Silverado EV | msrp_max_usd | 94500 | 77905 |
-| 46946 | 2024 Chevrolet Silverado EV | msrp_min_usd | 94500 | 77905 |
-| 47446 | 2024 Chevrolet Silverado EV | msrp_max_usd | 94500 | 72905 |
-| 47446 | 2024 Chevrolet Silverado EV | msrp_min_usd | 94500 | 72905 |
-| 48671 | 2025 Lincoln Corsair AWD PHEV | msrp_max_usd | 54365 | 54265 |
-| 48671 | 2025 Lincoln Corsair AWD PHEV | msrp_min_usd | 54365 | 54265 |
+None.
 
 ### Trims
 
-- New trims: 1221
+- New trims: 0
 - Trims no longer listed: 0
 - Changed MSRPs: 0
 
