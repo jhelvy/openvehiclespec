@@ -150,8 +150,8 @@
 #' `cargurus_url` |  | Page with the CarGurus price. | CarGurus
 #' `manufacturer_min_usd` | USD | Lowest MSRP published by the carmaker. | Carmakers
 #' `manufacturer_max_usd` | USD | Highest MSRP published by the carmaker. | Carmakers
-#' `epa_listing_min_usd` | USD | Lowest MSRP in the FuelEconomy.gov listing. | FuelEconomy.gov, credited to Edmunds
-#' `epa_listing_max_usd` | USD | Highest MSRP in the FuelEconomy.gov listing. | FuelEconomy.gov, credited to Edmunds
+#' `epa_listing_min_usd` | USD | Lowest MSRP in the FuelEconomy.gov listing. | FuelEconomy.gov
+#' `epa_listing_max_usd` | USD | Highest MSRP in the FuelEconomy.gov listing. | FuelEconomy.gov
 #' `epa_listing_electric_mi` | miles | Upper end of the electric-only range in the FuelEconomy.gov listing. | FuelEconomy.gov
 #' `listed_msrp_usd` | USD | One listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing. | Selected
 #' `listed_msrp_source` |  | Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources. | Open Vehicle Specs

@@ -48,16 +48,20 @@ Every PHEV has at least a price or an electric-only range.
 | EV Compare candidates linked by EPA ID | 64 |
 | CarSheet candidates under the reviewed PHEV rule | 35 |
 | CarSheet candidates under the reviewed BEV rule | 9 |
-| At least one price or price interval excluding listed prices | 23,317 |
-| Any price including listed prices | 23,678 |
-| One price | 10,390 |
-| Different low and high prices | 12,927 |
+| At least one price or price interval excluding listed prices | 27,810 |
+| Any price including listed prices | 28,171 |
+| One price | 12,458 |
+| Different low and high prices | 15,352 |
 | EPA battery electric range | 1,107 |
 | EPA plug-in hybrid charge-depleting range | 404 |
 
 The five CarSheet categories are mutually exclusive. EV Compare can overlap any of them.
 Coverage measures how often a rule found candidates. It does not measure
 match accuracy. Counts give each configuration equal weight, regardless of sales.
+
+Of the 20,038 vehicles from model year 2010 onward, 18,467 (92%) have a price, up
+from 13,974 (70%) before we added [archived EPA listings](sources.qmd#archived-epa-listings).
+Those pages show no prices for older vehicles, where 9,704 of 28,633 (34%) have one.
 
 ## Match quality and conflicts
 
@@ -82,10 +86,12 @@ never counts as agreement. The rules live in [quality.R](https://github.com/jhel
 | `range_conflict` | 16 | 879 | 616 |
 | `manually_reviewed` | 655 | 785 | 71 |
 
-Across all powertrains, 19,955 of 23,678 prices have an `exact` match, 172
+Across all powertrains, 24,448 of 28,171 prices have an `exact` match, 172
 are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
-missing there.
+missing there. As a check, we compared 206 archived EPA prices with prices we
+already had. 199 overlapped. EPA listings often give one price or interval for the whole
+model, so it may not describe a particular engine or trim.
 
 ## Price differences
 

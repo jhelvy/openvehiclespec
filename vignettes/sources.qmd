@@ -33,13 +33,27 @@ reviewed and which pages were available.
 | DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
 | [Individual observations](https://github.com/jhelvy/ovs/blob/main/data-raw/manual-values.csv) | [BYD e6](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#byd-variants) fleet MSRP for 2012 and battery label for 2018, and 12 [starting prices](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#individual-price-sources). Match `epa_id`, year, make, model and field. Each observation records its publisher, URL, dates and rationale. |
 | [Manufacturer pricing](https://github.com/jhelvy/ovs/blob/main/data-raw/manufacturer.csv) | 117 trim prices for 77 IDs from Ford, Honda, Hyundai, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings.csv) | 616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings). |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings.csv) | 616 plug-ins with 558 prices or intervals and 387 electric-only range values. The same file holds the [archived listings](#archived-epa-listings). Replace `32484` in the link with the row's EPA ID. See the [review log](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings). |
+
+## Archived EPA listings
+
+FuelEconomy.gov shows an MSRP for many vehicles from model year 2010 onward. The
+site was offline in December 2026, so we read copies of its pages in the
+[End of Term Web Archive](https://eotarchive.org/data/), which saves US government
+websites. They supply the price of 4,493 gasoline, hybrid, diesel and flex-fuel
+vehicles that had none.
+
+The source of these prices is FuelEconomy.gov. The archive is where we read them.
+Most copies date from early 2025. The [page list](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-archive.csv)
+gives the address, date and archive location behind each price, and
+[Matching decisions](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#archived-epa-listings-on-december-25-2026)
+explains the checks.
 
 ## Gaps and unused sources
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
-EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
-and hybrid prices are particularly sparse.
+EPA record arrives. CarSheet has only 565 rows for 2025. EPA listings now
+supply most recent gasoline and hybrid prices, but they do not name trims.
 
 [Source research](https://github.com/jhelvy/ovs/blob/main/data-raw/alternative-data-sources.md) lists other possibilities.
 Washington's registration data describe vehicles on the road, which would

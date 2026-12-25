@@ -17,7 +17,10 @@ vehicle records are in the public domain, and the source files in
 ## Terms of each source
 
 This table records those terms as checked on December 24, 2026. It is not legal advice.
-The last column counts priced plug-ins that have no other price source.
+The last column counts priced plug-ins that have no other price source. FuelEconomy.gov
+listings are also the only price for 4,493 other vehicles, read from the
+[End of Term Web Archive](https://registry.opendata.aws/eot-web-archive/), which puts no
+restrictions on its copies.
 
 | Source | What its terms say | Reading | Only price |
 | --- | --- | --- | ---: |
@@ -25,7 +28,7 @@ The last column counts priced plug-ins that have no other price source.
 | AFDC | The [DOE policy](https://www.energy.gov/about-us/web-policies) lets public domain information be copied and asks for credit. AFDC's own page is silent. | Allowed | 1 |
 | EV Compare | [CC0 1.0](https://evcompare.org/terms/), for any purpose. | Allowed | 34 |
 | CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 26,412 of the 26,569 trims. | Unclear | 376 |
-| EPA listing prices | Shown on a government site but [credited to Edmunds](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994), whose [copyright page](https://www.edmunds.com/about/copyright.html) grants permission case by case. | Unclear | 138 |
+| FuelEconomy.gov listing prices | Published by EPA and DOE on a government site, which [credits Edmunds for its MSRP data](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994), whose [copyright page](https://www.edmunds.com/about/copyright.html) grants permission case by case. | Unclear | 138 |
 | Carmakers | [Porsche](https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html) offers its newsroom to journalists and bars commercial use. The others are unread. | Unclear | 21 |
 | Carscoops, Green Car Reports, Motor Authority, Electrek | Terms not read. They sit on other sites or were not found. | Unclear | 13 |
 | New York City taxi rules | Terms not read. | Unclear | 1 |

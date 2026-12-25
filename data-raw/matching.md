@@ -741,6 +741,42 @@ and the [30 kWh version](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=3
 both show $29,010–$36,790 despite different ranges of 84 and 107 miles.
 The listings alone cannot assign either price to a battery pack.
 
+## Archived EPA listings on December 25, 2026
+
+FuelEconomy.gov was still offline, so we looked for its listing pages in the
+[End of Term Web Archive](https://eotarchive.org/data/). The 2012, 2016, 2020 and 2024
+crawls hold pages for nearly every EPA ID. The sampled pages for vehicles before model
+year 2010 show no price.
+
+We [collected](code/collect-archived-listings.R) pages only for the 6,015 vehicles from
+2010 onward that had no price, excluding plug-ins. None of the archived pages for the
+plug-ins without a price shows one. Of the 5,912 vehicles with an archived page, 4,499
+had a price.
+
+- Require the EPA ID in the address, one vehicle on the page, the exact year, make
+  and model, and the same combined MPG.
+- Use the newest page. Use an older one only if the newest cannot be read or fails
+  those checks. If the newest page shows no price, leave the price missing.
+- Ignore "Emissions Modified" after a diesel's name. The ID identifies the version.
+- Never replace a price. Every value that was already in the data stayed the same.
+
+In a random sample of vehicles that already had a price, 199 of 206 archived prices
+overlapped it.
+
+We searched the new prices for outliers and kept six out of `msrp_min_usd` and
+`msrp_max_usd`. The listing values remain in `epa_listing_min_usd` and
+`epa_listing_max_usd`.
+
+| ID | Vehicle | Listing | Why |
+| --- | --- | ---: | --- |
+| 38564, 38565 | 2017 Roush F150 | $11,000 | Too low for the truck. Probably the conversion alone. |
+| 39920 | 2018 Porsche Panamera Turbo ST | $85,000 | Same as the base Panamera. |
+| 30042 | 2011 Ford Mustang 5.0 L | $22,145 | Below CarSheet's $29,645 for the V8. |
+| 44055, 44056 | 2022 Cadillac CT5 V 6.2 L | $50,095 | Same as the 3.0 L version. |
+
+The search compared engines and model names. It cannot find every listing that
+gives a model's starting price for a more expensive version.
+
 ## Individual price sources
 
 The December 24, 2026 search checked gaps one vehicle at a time. We save a

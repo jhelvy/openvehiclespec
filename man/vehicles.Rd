@@ -142,8 +142,8 @@ A data frame with 48,671 rows and 150 columns.\tabular{llll}{
    \code{cargurus_url} \tab  \tab Page with the CarGurus price. \tab CarGurus \cr
    \code{manufacturer_min_usd} \tab USD \tab Lowest MSRP published by the carmaker. \tab Carmakers \cr
    \code{manufacturer_max_usd} \tab USD \tab Highest MSRP published by the carmaker. \tab Carmakers \cr
-   \code{epa_listing_min_usd} \tab USD \tab Lowest MSRP in the FuelEconomy.gov listing. \tab FuelEconomy.gov, credited to Edmunds \cr
-   \code{epa_listing_max_usd} \tab USD \tab Highest MSRP in the FuelEconomy.gov listing. \tab FuelEconomy.gov, credited to Edmunds \cr
+   \code{epa_listing_min_usd} \tab USD \tab Lowest MSRP in the FuelEconomy.gov listing. \tab FuelEconomy.gov \cr
+   \code{epa_listing_max_usd} \tab USD \tab Highest MSRP in the FuelEconomy.gov listing. \tab FuelEconomy.gov \cr
    \code{epa_listing_electric_mi} \tab miles \tab Upper end of the electric-only range in the FuelEconomy.gov listing. \tab FuelEconomy.gov \cr
    \code{listed_msrp_usd} \tab USD \tab One listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing. \tab Selected \cr
    \code{listed_msrp_source} \tab  \tab Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources. \tab Open Vehicle Specs \cr

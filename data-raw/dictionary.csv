@@ -134,8 +134,8 @@ vehicles,cargurus_base_msrp_usd,numeric,USD,Base MSRP.,CarGurus
 vehicles,cargurus_url,character,,Page with the CarGurus price.,CarGurus
 vehicles,manufacturer_min_usd,numeric,USD,Lowest MSRP published by the carmaker.,Carmakers
 vehicles,manufacturer_max_usd,numeric,USD,Highest MSRP published by the carmaker.,Carmakers
-vehicles,epa_listing_min_usd,numeric,USD,Lowest MSRP in the FuelEconomy.gov listing.,"FuelEconomy.gov, credited to Edmunds"
-vehicles,epa_listing_max_usd,numeric,USD,Highest MSRP in the FuelEconomy.gov listing.,"FuelEconomy.gov, credited to Edmunds"
+vehicles,epa_listing_min_usd,numeric,USD,Lowest MSRP in the FuelEconomy.gov listing.,FuelEconomy.gov
+vehicles,epa_listing_max_usd,numeric,USD,Highest MSRP in the FuelEconomy.gov listing.,FuelEconomy.gov
 vehicles,epa_listing_electric_mi,numeric,miles,Upper end of the electric-only range in the FuelEconomy.gov listing.,FuelEconomy.gov
 vehicles,listed_msrp_usd,numeric,USD,One listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing.,Selected
 vehicles,listed_msrp_source,character,,"Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources.",Open Vehicle Specs

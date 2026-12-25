@@ -40,8 +40,8 @@ vehicles = pd.read_parquet(
 
 ## What to know first
 
-- **Prices are incomplete.** 23,678 vehicles have one, including 95% of electric
-  vehicles and plug-in hybrids. Prices are MSRPs in nominal dollars.
+- **Prices are incomplete.** 28,171 vehicles have one, including 95% of electric
+  vehicles and plug-in hybrids and 92% of all vehicles from 2010 on. Prices are MSRPs in nominal dollars.
 - **Trims are incomplete.** 26,569 trims cover 13,894 vehicles.
 - **Recent years are thin.** The EPA records are from August 13, 2025.
 

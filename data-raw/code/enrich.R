@@ -111,10 +111,16 @@ enrich <- function(vehicles) {
       ),
       # The two 2021 Taycan Plus listings omit the reviewed large-pack prices.
       # The 2022 Lucid Grand Touring listing carries the Touring price.
+      # Six archived listings carry the price of a conversion package (Roush) or of a
+      # cheaper version (2018 Panamera Turbo ST, 2011 Mustang V8, 2022 CT5-V Blackwing).
       use_listing = !is.na(epa_listing_min_usd) &
         !(id == 43685 & epa_listing_min_usd == 103800 & epa_listing_max_usd == 103800) &
         !(id == 44495 & epa_listing_min_usd == 95000 & epa_listing_max_usd == 95000) &
-        !(id == 43803 & epa_listing_min_usd == 82700 & epa_listing_max_usd == 82700),
+        !(id == 43803 & epa_listing_min_usd == 82700 & epa_listing_max_usd == 82700) &
+        !(id %in% c(38564, 38565) & epa_listing_max_usd == 11000) &
+        !(id == 39920 & epa_listing_max_usd == 85000) &
+        !(id == 30042 & epa_listing_max_usd == 22145) &
+        !(id %in% c(44055, 44056) & epa_listing_max_usd == 50095),
       msrp_source = case_when(
         !is.na(manufacturer_min_usd) ~ "manufacturer",
         !is.na(msrp_source) ~ msrp_source,
