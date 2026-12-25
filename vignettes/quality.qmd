@@ -1,5 +1,6 @@
 ---
 title: "Coverage and match quality"
+description-meta: "How many US vehicles have a price or electric range in Open Vehicle Specs, how well the sources match EPA records, and where they disagree."
 ---
 
 How many vehicles have each value, how well the [sources](sources.qmd) match EPA

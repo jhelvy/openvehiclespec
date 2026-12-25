@@ -1,5 +1,6 @@
 ---
 title: "Sources"
+description-meta: "Where each value in Open Vehicle Specs comes from, including FuelEconomy.gov, CarSheet, EV Compare and carmakers."
 ---
 
 Open Vehicle Specs starts from the EPA vehicle table and adds values from other

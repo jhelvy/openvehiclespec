@@ -403,7 +403,7 @@ quality report after each batch.
 - [x] Make the website dictionary searchable and sortable.
 - [x] Add a worked example with a chart to the Get started page.
 - [x] Split Sources and methods into sources, coverage and match quality, and license.
-- [ ] Add a site description, a sitemap and dataset markup for search engines.
+- [x] Add a site description, a sitemap and dataset markup for search engines.
 - [x] Include both tables in the package with help pages, and license the data under
   CC BY 4.0. The handoff kept data out of the package, but they add only 2 MB.
 

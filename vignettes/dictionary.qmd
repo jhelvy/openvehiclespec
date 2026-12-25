@@ -1,5 +1,6 @@
 ---
 title: "Data dictionary"
+description-meta: "Search every variable in the Open Vehicle Specs data, with its unit, definition and source."
 ---
 
 Every variable in the latest data release, with its unit and source. The names

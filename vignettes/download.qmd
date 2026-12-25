@@ -1,7 +1,9 @@
 ---
 title: "Download the data"
+description-meta: "Download US vehicle specifications, prices and electric range as Parquet files. Free to use under CC BY 4.0."
 ---
 
+US vehicle specifications, prices and electric range for model years 1984 to 2026.
 These links always give the latest release.
 
 | File | What it is |
@@ -49,3 +51,51 @@ vehicles <- nanoparquet::read_parquet("vehicles.parquet")
 :::
 
 For a fixed version, replace `latest/download` with `download/data-2026.12.24`.
+
+<!-- Describes the data to Google Dataset Search. -->
+```{=html}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Open Vehicle Specs: US vehicle specifications, prices and electric range",
+  "alternateName": ["Open Vehicle Specs", "ovs"],
+  "description": "Specifications for US vehicles from model years 1984 to 2026. One table has a row for each EPA vehicle ID, with every FuelEconomy.gov field plus prices, electric range and match evidence. The other has a row for each retail trim, with its name, price, horsepower, curb weight and battery capacity. The tables join on the EPA ID.",
+  "url": "https://jhelvy.github.io/ovs/vignettes/download.html",
+  "sameAs": "https://github.com/jhelvy/ovs",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Person",
+    "name": "John Helveston",
+    "givenName": "John",
+    "familyName": "Helveston",
+    "sameAs": "https://orcid.org/0000-0002-2657-9191"
+  },
+  "keywords": ["vehicles", "cars", "electric vehicles", "plug-in hybrids", "fuel economy", "vehicle prices", "MSRP", "trims"],
+  "variableMeasured": ["MSRP", "electric range", "fuel economy", "tailpipe CO2 emissions", "horsepower", "curb weight", "battery capacity"],
+  "temporalCoverage": "1984/2026",
+  "spatialCoverage": "United States",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "vehicles.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "trims.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://github.com/jhelvy/ovs/releases/latest/download/trims.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "dictionary.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://github.com/jhelvy/ovs/releases/latest/download/dictionary.csv"
+    }
+  ]
+}
+</script>
+```

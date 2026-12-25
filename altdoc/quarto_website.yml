@@ -2,8 +2,16 @@ project:
   type: website
   output-dir: ../docs/
 
+# Search engines show this. Pages in vignettes/ set their own.
+description-meta: &description >-
+  Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.
+
 website:
   title: "Open Vehicle Specs"
+  description: *description
+  site-url: $ALTDOC_PACKAGE_URL
+  open-graph: true
+  image: man/figures/logo.png
   favicon: man/figures/logo.png
   navbar:
     search: true

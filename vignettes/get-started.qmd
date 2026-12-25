@@ -1,5 +1,6 @@
 ---
 title: "Get started in R"
+description-meta: "How to filter, join and chart US vehicle prices, trims and electric range in R with the ovs package."
 df-print: kable
 ---
 

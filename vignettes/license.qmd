@@ -1,5 +1,6 @@
 ---
 title: "License"
+description-meta: "How you can use and credit the Open Vehicle Specs data, and the terms of each source."
 ---
 
 The code is under the [MIT License](https://github.com/jhelvy/ovs/blob/main/LICENSE.md). The vehicles table, trims
