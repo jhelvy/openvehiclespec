@@ -391,6 +391,9 @@ test_that("Lucid prices follow the trim and wheels in the EPA label", {
   expect_equal(filled$listed_msrp_usd, c(109900, 81400, 110900, 94900, 96650))
   # EV Compare's price includes the $1,500 destination charge.
   expect_equal(one(48371)$msrp_usd - one(48371)$listed_msrp_usd, 1500)
+  # EV Compare lists the 2026 price of the 2025 Pure.
+  expect_equal(one(48374)$msrp_usd, 69900)
+  expect_equal(one(48374)$evcompare_msrp_min_usd, 70900)
   expect_true(all(is.na(filter(lucid, baseModel == "Gravity")$wheel_size_in)))
 })
 

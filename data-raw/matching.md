@@ -681,8 +681,9 @@ omit the 21-inch wheels.
 For 2025, EV Compare's $112,400 on 48371 is $1,500 above both DriveClean
 and InsideEVs, matching Lucid's destination fee. Its $70,900 on 48374 is
 the [2026 price](https://www.carscoops.com/2025/07/lucid-air-gains-new-feature-youd-have-to-be-an-idiot-to-use/),
-$1,000 above both. EV Compare still supplies the selected MSRP under the
-usual source order, so that MSRP is probably $1,000 too high.
+$1,000 above both. Use the $69,900 in
+[Lucid's 2025 announcement](https://www.prnewswire.com/news-releases/lucid-raises-the-bar-with-worlds-most-efficient-car-achieving-landmark-5-0-mileskwh-and-record-146-mpge-302197690.html)
+and keep EV Compare's price in the source fields.
 
 ## Conflicting prices
 
@@ -847,7 +848,8 @@ We compared the 41 remaining conflicts with dated news reports, with prices in
 neighboring model years and with archived copies of the EPA listings. Eleven now
 have a `price_date` entry in the [price review](price-review.csv). In each, one
 source lists a launch price, a later price or another model year's price.
-No price changed. The other 30 stay flagged.
+The only selected price to change is the [2025 Lucid Air Pure](#lucid-variants).
+The other 30 stay flagged.
 
 | Vehicle | EPA ID | What we found |
 | --- | --- | --- |
