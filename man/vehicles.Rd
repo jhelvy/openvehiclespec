@@ -186,8 +186,11 @@ the public domain. See the
 }
 
 \examples{
-subset(vehicles, year == 2025 & make == "Kia" & powertrain == "bev",
-       c(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd))
+library(dplyr)
+
+vehicles |>
+  filter(year == 2025, make == "Kia", powertrain == "bev") |>
+  select(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd)
 }
 \seealso{
 \link{trims}

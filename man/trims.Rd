@@ -39,9 +39,12 @@ the public domain. See the
 }
 
 \examples{
+library(dplyr)
+
 # Add the vehicle to each trim
-niro <- subset(trims, id == 48666)
-merge(niro, vehicles[c("id", "year", "make", "model")], by = "id")
+trims |>
+  filter(id == 48666) |>
+  left_join(vehicles |> select(id, year, make, model), by = "id")
 }
 \seealso{
 \link{vehicles}

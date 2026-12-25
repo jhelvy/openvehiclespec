@@ -197,8 +197,8 @@ altdoc assembles the site from the README, `vignettes/`, the help pages and
 [quarto_website.yml](../altdoc/quarto_website.yml). In R, from the project root:
 
 ```r
-install.packages(c("altdoc", "DT"))  # once
-devtools::install()                  # after changing functions or data
+install.packages(c("altdoc", "cowplot", "dplyr", "DT", "ggplot2"))  # once
+devtools::install()  # after changing functions or data
 altdoc::render_docs()
 altdoc::preview_docs()
 ```

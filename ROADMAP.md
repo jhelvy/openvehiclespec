@@ -401,7 +401,7 @@ quality report after each batch.
 - [x] Add the check and website [workflows](.github/workflows/).
 - [x] Publish the [website](https://jhelvy.github.io/ovs/) from the `gh-pages` branch.
 - [x] Make the website dictionary searchable and sortable.
-- [ ] Add a worked example with a chart to the Get started page.
+- [x] Add a worked example with a chart to the Get started page.
 - [ ] Split Sources and methods into sources, coverage and match quality, and license.
 - [ ] Add a site description, a sitemap and dataset markup for search engines.
 - [x] Include both tables in the package with help pages, and license the data under

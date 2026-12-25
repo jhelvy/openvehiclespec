@@ -1,5 +1,6 @@
 ---
 title: "Get started in R"
+df-print: kable
 ---
 
 Install the package. Both tables load with it.
@@ -7,10 +8,14 @@ Install the package. Both tables load with it.
 ```r
 # install.packages("pak")
 pak::pak("jhelvy/ovs")
+```
 
+The examples on this page also use dplyr.
+
+```{r}
+#| message: false
 library(ovs)
-head(vehicles)
-head(trims)
+library(dplyr)
 ```
 
 ## Vehicles
@@ -18,17 +23,29 @@ head(trims)
 Each row is one EPA vehicle ID. A model can have several IDs for different
 engines, transmissions, wheel sizes or other configurations.
 
-```r
+Use `filter()` to pick rows and `select()` to pick columns. These are the 2025
+electric vehicles with at least 300 miles of range and a price under $50,000:
+
+```{r}
 vehicles |>
-  subset(id %in% c(47809, 48370),
-         c(id, year, make, model, electric_range_mi,
-           msrp_usd, msrp_min_usd, msrp_max_usd))
+  filter(
+    year == 2025,
+    powertrain == "bev",
+    all_electric_range_mi >= 300,
+    msrp_min_usd < 50000
+  ) |>
+  select(id, make, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd) |>
+  arrange(msrp_min_usd)
 ```
 
-| EPA ID | Model | Electric miles | MSRP in US dollars |
-| --- | --- | ---: | ---: |
-| 47809 | 2024 Acura ZDX RWD | 313 | 64,500 |
-| 48370 | 2025 Kia Niro Electric | 253 | 39,600–44,600 |
+`msrp_min_usd` and `msrp_max_usd` are the lowest and highest prices found for a
+vehicle. `msrp_usd` has a value only when the two are equal:
+
+```{r}
+vehicles |>
+  filter(id %in% c(47809, 48370)) |>
+  select(id, year, make, model, msrp_usd, msrp_min_usd, msrp_max_usd)
+```
 
 Two EV Compare trims reference the Kia's EPA ID. The file keeps both prices
 as bounds and leaves `msrp_usd` empty. The bounds describe the observed
@@ -39,18 +56,18 @@ If the bounds are missing, `listed_msrp_usd` may have a starting price.
 
 ## Trims
 
-Each row is one retail trim. Join the trims to the vehicles by `id`.
+Each row is one retail trim. Join the trims to the vehicles by `id`. Both tables
+have an `msrp_usd` column, so select the vehicle columns you need first.
 
-```r
+```{r}
 trims |>
-  subset(id == 48666) |>
-  merge(vehicles[c("id", "year", "make", "model")], by = "id")
+  filter(id == 48666) |>
+  left_join(
+    vehicles |> select(id, year, make, model),
+    by = "id"
+  ) |>
+  select(ovs_id, id, year, make, model, trim, msrp_usd)
 ```
-
-| `ovs_id` | `id` | `trim` | `msrp_usd` | Vehicle |
-| --- | ---: | --- | ---: | --- |
-| OVS-024672 | 48666 | EX | 34,490 | 2025 Kia Niro Plug-in Hybrid |
-| OVS-024673 | 48666 | SX Touring | 40,790 | 2025 Kia Niro Plug-in Hybrid |
 
 A vehicle is listed when one source names every trim it links to that EPA ID
 without repeating a label. Manufacturer prices come first, then EV Compare,
@@ -69,6 +86,81 @@ trim name matches.
   such as delivery fees in some EV Compare prices, apply here too.
 
 Each `ovs_id` is permanent and is never reused.
+
+## Example: electric range by model year
+
+How has the range of electric vehicles changed, and have other makes caught up
+with Tesla? Label each vehicle, then find the median range in each model year.
+
+```{r}
+bevs <- vehicles |>
+  filter(powertrain == "bev", year >= 2012) |>
+  mutate(group = if_else(make == "Tesla", "Tesla", "Other makes"))
+
+median_range <- bevs |>
+  group_by(group, year) |>
+  summarise(
+    n = n(),
+    range_mi = median(all_electric_range_mi),
+    .groups = "drop"
+  )
+
+median_range |>
+  filter(year %in% c(2012, 2016, 2020, 2025))
+```
+
+Plot every vehicle as a dot and the medians as lines. The chart uses ggplot2 and
+cowplot.
+
+```{r}
+#| message: false
+#| fig-width: 8
+#| fig-height: 5
+#| fig-alt: "Median electric range by model year, 2012 to 2025. Other makes rise from 76 to about 290 miles. Tesla rises from 265 to 325 miles."
+library(ggplot2)
+library(cowplot)
+
+ggplot(median_range, aes(x = year, y = range_mi, color = group)) +
+  geom_jitter(
+    data = bevs,
+    aes(y = all_electric_range_mi),
+    width = 0.2, height = 0, alpha = 0.25, size = 1
+  ) +
+  geom_line(linewidth = 1) +
+  geom_text(
+    data = median_range |> filter(year == max(year)),
+    aes(label = group),
+    hjust = 0, nudge_x = 0.4
+  ) +
+  scale_x_continuous(
+    breaks = seq(2012, 2024, 2),
+    expand = expansion(mult = c(0.02, 0.2))
+  ) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = c("Other makes" = "#2171B5", "Tesla" = "#CB181D")) +
+  labs(
+    x = "Model year",
+    y = "Electric range (miles)",
+    title = "Other makes are closing the range gap with Tesla",
+    subtitle = "Median range of battery electric vehicles. Each dot is one EPA vehicle ID.",
+    caption = "Data source: Open Vehicle Specs"
+  ) +
+  theme_minimal_grid() +
+  theme(
+    legend.position = "none",
+    plot.title.position = "plot",
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+```
+
+The median for other makes rose from 76 miles in 2012 to about 290 in 2025, and
+the gap with Tesla shrank from 189 miles to about 37.
+
+- **Check who is in each group.** Tesla has 18 of the 31 electric vehicles in
+  2016. One median for all makes would jump from 90 to 218 miles that year, even
+  though the median for other makes barely changed.
+- **These are not sales figures.** Each EPA ID counts once, so a model with many
+  versions counts more than a popular model with few.
 
 ## Look up a variable
 

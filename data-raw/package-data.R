@@ -64,8 +64,11 @@ writeLines(c(
   rows("vehicles"), shared,
   "#' @seealso [trims]",
   "#' @examples",
-  "#' subset(vehicles, year == 2025 & make == \"Kia\" & powertrain == \"bev\",",
-  "#'        c(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd))",
+  "#' library(dplyr)",
+  "#'",
+  "#' vehicles |>",
+  "#'   filter(year == 2025, make == \"Kia\", powertrain == \"bev\") |>",
+  "#'   select(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd)",
   "\"vehicles\"",
   "",
   "#' Trims in the Open Vehicle Specs data",
@@ -77,9 +80,12 @@ writeLines(c(
   rows("trims"), shared,
   "#' @seealso [vehicles]",
   "#' @examples",
+  "#' library(dplyr)",
+  "#'",
   "#' # Add the vehicle to each trim",
-  "#' niro <- subset(trims, id == 48666)",
-  "#' merge(niro, vehicles[c(\"id\", \"year\", \"make\", \"model\")], by = \"id\")",
+  "#' trims |>",
+  "#'   filter(id == 48666) |>",
+  "#'   left_join(vehicles |> select(id, year, make, model), by = \"id\")",
   "\"trims\""
 ), "R/data.R")
 message("Packaged data version ", version)
