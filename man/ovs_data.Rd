@@ -2,7 +2,7 @@
 % Please edit documentation in R/ovs_data.R
 \name{ovs_data}
 \alias{ovs_data}
-\title{Load the Open Vehicle Spec data}
+\title{Download a version of the Open Vehicle Spec data}
 \usage{
 ovs_data(
   table = c("vehicles", "trims"),
@@ -24,8 +24,9 @@ ovs_data(
 A data frame. The data version is in \code{attr(x, "ovs_version")}.
 }
 \description{
-Downloads a table from a release of the harmonized vehicle specifications data
-the first time it is needed, caches it, and returns it as a data frame.
+The package already includes one version as \link{vehicles} and \link{trims}. This
+downloads a table from another release the first time it is needed, caches it,
+and returns it as a data frame.
 }
 \details{
 There are two tables:

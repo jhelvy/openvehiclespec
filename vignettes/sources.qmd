@@ -137,12 +137,18 @@ and options by design.
 
 ## License and data reuse
 
-The [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md) applies only to the source code.
-It excludes the source datasets in [data-raw/](https://github.com/jhelvy/openvehiclespec/tree/main/data-raw/) and the combined
-[vehicles.parquet](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/output/vehicles.parquet) and [trims.parquet](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/output/trims.parquet) files.
-No blanket data license is asserted here.
+The code is under the [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md). The vehicles table, trims
+table and dictionary are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+in the package and in every data release, including `data-2026.12.24`. You can use,
+change and share them, including commercially, if you credit Open Vehicle Spec and
+link to <https://github.com/jhelvy/openvehiclespec>.
 
-This table records the terms as checked on December 24, 2026. It is not legal advice.
+The license applies to the work done here, such as selecting, matching and
+arranging the data. It does not change the status of what came from others. EPA
+vehicle records are in the public domain, and the source files in
+[data-raw/](https://github.com/jhelvy/openvehiclespec/tree/main/data-raw/) keep their own terms.
+
+This table records those terms as checked on December 24, 2026. It is not legal advice.
 The last column counts priced plug-ins that have no other price source.
 
 | Source | What its terms say | Reading | Only price |

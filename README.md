@@ -22,12 +22,12 @@ Python, DuckDB or anything else that reads Parquet.
 pak::pak("jhelvy/openvehiclespec")
 
 library(ovs)
-vehicles <- ovs_data()
-trims <- ovs_data("trims")
+head(vehicles)
+head(trims)
 ```
 
-The first call downloads the data and later calls use a cached copy. Look up
-any variable with `ovs_dictionary()`.
+Both tables load with the package. See `?vehicles` and `?trims` for every
+variable. Use `ovs_data()` to download a different version.
 
 ## Use it in Python
 
@@ -52,9 +52,10 @@ To rebuild the data, see the [build instructions](https://github.com/jhelvy/open
 
 ## License
 
-The [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md) covers the code only. The data come from
-sources with different terms, so check the
-[source terms](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse) before republishing them.
+The code is under the [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md). The data are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so credit Open Vehicle Spec
+when you use them. The [license note](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse) says what
+that covers and lists the terms of each source.
 
 Found a wrong value or have a source to suggest?
 [Open an issue](https://github.com/jhelvy/openvehiclespec/issues).

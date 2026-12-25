@@ -12,8 +12,8 @@ These links always give the latest release.
 | [manifest.json](https://github.com/jhelvy/openvehiclespec/releases/latest/download/manifest.json) | Version, size and checksums |
 
 Older versions are on the [releases page](https://github.com/jhelvy/openvehiclespec/releases), under tags that start
-with `data-`. Check the [source terms](sources.qmd#license-and-data-reuse) before
-republishing the data.
+with `data-`. The data are under
+[CC BY 4.0](sources.qmd#license-and-data-reuse).
 
 ## Read it without the R package
 

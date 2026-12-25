@@ -109,3 +109,19 @@ test_that("the dictionary describes every column in both tables", {
   }
   expect_false(anyNA(dictionary[c("description", "source")]))
 })
+
+test_that("the package holds the built tables and documents every column", {
+  # A new build must be followed by data-raw/package-data.R.
+  tables <- list(vehicles = saved, trims = public)
+  dictionary <- readr::read_csv("data-raw/dictionary.csv", show_col_types = FALSE)
+  help <- readLines("R/data.R")
+  for (table in names(tables)) {
+    packaged <- new.env()
+    load(paste0("data/", table, ".rda"), packaged)
+    expect_equal(packaged[[table]], as.data.frame(tables[[table]]), ignore_attr = TRUE, label = table)
+    rows <- dictionary[dictionary$table == table, ]
+    documented <- paste0("#' `", rows$variable, "` | ", dplyr::coalesce(rows$unit, ""), " | ",
+                         rows$description, " | ", rows$source)
+    expect_true(all(documented %in% help), label = table)
+  }
+})

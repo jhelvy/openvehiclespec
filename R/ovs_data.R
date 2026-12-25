@@ -1,7 +1,8 @@
-#' Load the Open Vehicle Spec data
+#' Download a version of the Open Vehicle Spec data
 #'
-#' Downloads a table from a release of the harmonized vehicle specifications data
-#' the first time it is needed, caches it, and returns it as a data frame.
+#' The package already includes one version as [vehicles] and [trims]. This
+#' downloads a table from another release the first time it is needed, caches it,
+#' and returns it as a data frame.
 #'
 #' @details
 #' There are two tables:

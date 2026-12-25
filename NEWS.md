@@ -1,4 +1,7 @@
 # ovs 0.0.0.9000
 
-* First version: `ovs_data()`, `ovs_dictionary()`, `ovs_versions()` and
-  `ovs_cache_clear()`.
+* `vehicles` and `trims` load with the package and have help pages. They hold data
+  version 2026.12.24.
+* `ovs_data()`, `ovs_versions()` and `ovs_cache_clear()` download and manage other
+  versions. `ovs_dictionary()` gives every variable as a data frame.
+* The data are licensed under CC BY 4.0.

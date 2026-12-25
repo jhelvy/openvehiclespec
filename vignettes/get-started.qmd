@@ -2,18 +2,16 @@
 title: "Get started in R"
 ---
 
-Install the package and load the latest data.
+Install the package. Both tables load with it.
 
 ```r
 # install.packages("pak")
 pak::pak("jhelvy/openvehiclespec")
 
 library(ovs)
-vehicles <- ovs_data()
-trims <- ovs_data("trims")
+head(vehicles)
+head(trims)
 ```
-
-The first call downloads each table and later calls use a cached copy.
 
 ## Vehicles
 
@@ -74,23 +72,24 @@ Each `ovs_id` is permanent and is never reused.
 ## Look up a variable
 
 ```r
-ovs_dictionary()
+?vehicles
+?trims
 ```
 
-The dictionary is released with the data, so it always matches the version you
-loaded.
+`ovs_dictionary()` gives the same definitions as a data frame.
 
-## Pin a data version
+## Use another data version
 
-The data change over time. For a paper or report, name the version so the
+The packaged tables change when you update the package. To see which version you
+have, use `attr(vehicles, "ovs_version")`. `ovs_data()` downloads the latest
+release, or the version you name. For a paper or report, name the version so the
 results stay the same.
 
 ```r
 ovs_versions()
 vehicles <- ovs_data(version = "2026.12.24")
+trims <- ovs_data("trims", version = "2026.12.24")
 ```
-
-To see which version you have, use `attr(vehicles, "ovs_version")`.
 
 ## Manage the cache
 

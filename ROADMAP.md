@@ -400,6 +400,8 @@ quality report after each batch.
 - [x] Publish the first data release, `data-2026.12.24`.
 - [x] Add the check and website [workflows](.github/workflows/).
 - [ ] Publish the website from the `gh-pages` branch.
+- [x] Include both tables in the package with help pages, and license the data under
+  CC BY 4.0. The handoff kept data out of the package, but they add only 2 MB.
 
 | Before | After |
 | --- | --- |

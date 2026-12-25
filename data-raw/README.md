@@ -1,6 +1,7 @@
 # Building and releasing the data
 
-This folder holds everything that builds the data. It is not part of the R package.
+This folder holds everything that builds the data. It is not part of the R package,
+which gets the finished tables in `data/`.
 
 | Path | Holds |
 | --- | --- |
@@ -8,6 +9,8 @@ This folder holds everything that builds the data. It is not part of the R packa
 | [tests/](tests/) | Tests of the build and its output |
 | [output/](output/) | The two data files |
 | [matching.md](matching.md) | Matching rules and every reviewed decision |
+| [package-data.R](package-data.R) | Puts the tables and their help pages in the R package |
+| [release.R](release.R) | Checks and publishes a data release |
 | [quality-report.md](quality-report.md) | Report written by each build |
 | Other files | Saved sources, reviews and the trim ID registry |
 
@@ -190,16 +193,21 @@ after the next build, `successors` with the new IDs separated by a vertical bar.
 
 ## Publish a release
 
-1. Rebuild, run the tests and review the quality report.
-2. Edit [release-notes.md](release-notes.md). Say if a column was renamed or removed.
-3. Commit and push to `main`.
-4. Check the files with `Rscript data-raw/release.R`.
-5. Publish with `Rscript data-raw/release.R --publish`.
-6. Put the published commit in [previous-release.txt](previous-release.txt).
+1. Rebuild and review the quality report.
+2. Run `Rscript data-raw/package-data.R` and `devtools::document()`. This sets the
+   version, which is today's date unless you add `--version=2026.12.24`.
+3. Run the tests.
+4. Edit [release-notes.md](release-notes.md) and [NEWS.md](../NEWS.md). Say if a
+   column was renamed or removed.
+5. Check the files with `Rscript data-raw/release.R`.
+6. Commit and push to `main`.
+7. Publish with `Rscript data-raw/release.R --publish`.
+8. Put the published commit in [previous-release.txt](previous-release.txt).
 
 The new release becomes GitHub's latest, so `ovs_data()` and the download links
 point to it. Never replace the files in a published release. Publish a new
-version instead, adding `--version=2026.12.24.1` for a second one that day.
+version instead. For a second one that day, give `package-data.R` a version such
+as `2026.12.24.1`.
 
 Create releases of the R package with `gh release create v0.1.0 --latest=false`.
 Otherwise every link to the latest data breaks.

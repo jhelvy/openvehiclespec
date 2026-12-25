@@ -2,13 +2,14 @@
 #
 #   Rscript data-raw/release.R             # check the files and write the manifest
 #   Rscript data-raw/release.R --publish   # also create the GitHub release
-#   Rscript data-raw/release.R --publish --version=2026.12.24.1
 #
+# The version comes from the package data, which data-raw/package-data.R writes.
 # Needs jsonlite, nanoparquet and the GitHub CLI (gh), signed in.
 args <- commandArgs(trailingOnly = TRUE)
-version <- sub("^--version=", "", grep("^--version=", args, value = TRUE))
-if (length(version) == 0) version <- format(Sys.Date(), "%Y.%m.%d")
-stopifnot(grepl("^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$", version))
+packaged <- new.env()
+load("data/vehicles.rda", packaged)
+load("data/trims.rda", packaged)
+version <- attr(packaged$vehicles, "ovs_version")
 
 files <- c("data-raw/output/vehicles.parquet", "data-raw/output/trims.parquet",
            "data-raw/dictionary.csv")
@@ -20,7 +21,15 @@ dictionary <- read.csv(files[3], colClasses = "character")
 # Stop rather than publish something wrong.
 columns <- c(paste("vehicles", names(vehicles)), paste("trims", names(trims)))
 documented <- paste(dictionary$table, dictionary$variable)
+same <- function(packaged, released) {
+  isTRUE(all.equal(packaged, as.data.frame(released), check.attributes = FALSE)) &&
+    identical(names(packaged), names(released)) &&
+    identical(attr(packaged, "ovs_version"), version)
+}
 problems <- c(
+  if (!same(packaged$vehicles, vehicles) || !same(packaged$trims, trims)) {
+    "the package data are out of date, so run data-raw/package-data.R"
+  },
   if (nrow(vehicles) == 0 || nrow(trims) == 0) "a table has no rows",
   if (anyNA(vehicles$id) || anyDuplicated(vehicles$id)) "vehicles: id is not a unique key",
   if (anyNA(trims$ovs_id) || anyDuplicated(trims$ovs_id)) "trims: ovs_id is not a unique key",
