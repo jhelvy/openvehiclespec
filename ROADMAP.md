@@ -400,6 +400,10 @@ quality report after each batch.
 - [x] Publish the first data release, `data-2026.12.24`.
 - [x] Add the check and website [workflows](.github/workflows/).
 - [x] Publish the [website](https://jhelvy.github.io/ovs/) from the `gh-pages` branch.
+- [x] Make the website dictionary searchable and sortable.
+- [ ] Add a worked example with a chart to the Get started page.
+- [ ] Split Sources and methods into sources, coverage and match quality, and license.
+- [ ] Add a site description, a sitemap and dataset markup for search engines.
 - [x] Include both tables in the package with help pages, and license the data under
   CC BY 4.0. The handoff kept data out of the package, but they add only 2 MB.
 

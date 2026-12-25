@@ -12,3 +12,5 @@ data-raw/output/manifest.json
 # Website, built by altdoc
 docs/
 _quarto/
+altdoc/freeze.rds
+altdoc/pkgdown.yml
