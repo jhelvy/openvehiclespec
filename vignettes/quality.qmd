@@ -1,0 +1,99 @@
+---
+title: "Coverage and match quality"
+---
+
+How many vehicles have each value, how well the [sources](sources.qmd) match EPA
+records, and where they disagree.
+
+## Plug-in vehicle coverage
+
+| EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Battery electric | 1,107 | 709 | 334 | 1,043 | 64 |
+| Plug-in hybrid | 404 | 370 | 27 | 397 | 7 |
+| Combined | 1,511 | 1,079 | 361 | 1,440 | 71 |
+
+The initial build priced 666 plug-in configurations. The first source review
+added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
+electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
+The manufacturer reviews filled 50 gaps for [Rivian](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rivian-variants),
+21 for [Tesla](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants), nine for [Ford](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants), ten for
+[BMW](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants), 12 for [Ferrari](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ferrari-variants), eight for
+[Volvo](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants), nine for [Mercedes-Benz](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants),
+nine for [Porsche](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants), six for [Rolls-Royce](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rolls-royce-variants),
+one for [BYD](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#byd-variants) and seven for [Lucid](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants).
+[Individual sources](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#individual-price-sources) filled 33 more, and
+[saved DriveClean pages](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices) another 43.
+Preferring CarSheet's [longer model names](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#matching-decisions) filled two, and
+allowing for different AWD and 4WD labels filled three.
+We also withdrew four disputed BMW prices and
+one Volvo price announced before the US launch.
+Use `msrp_min_usd` and `msrp_max_usd` for observed
+price bounds. If those are missing, `listed_msrp_usd` may provide a starting
+price. Counting any price gives 95.3% coverage across plug-ins.
+
+All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
+we can also identify the upper end of electric-only driving distance.
+Use `all_electric_range_mi` for that comparison. The other 17 are unknown.
+Every PHEV has at least a price or an electric-only range.
+
+## Coverage across all powertrains
+
+| Field or match | EPA records |
+| --- | ---: |
+| CarSheet candidates under the model rule | 14,700 |
+| CarSheet candidates under the base model and rating rule | 7,583 |
+| CarSheet candidates under the drive label rule | 639 |
+| EV Compare candidates linked by EPA ID | 64 |
+| CarSheet candidates under the reviewed PHEV rule | 35 |
+| CarSheet candidates under the reviewed BEV rule | 9 |
+| At least one price or price interval excluding listed prices | 23,317 |
+| Any price including listed prices | 23,678 |
+| One price | 10,390 |
+| Different low and high prices | 12,927 |
+| EPA battery electric range | 1,107 |
+| EPA plug-in hybrid charge-depleting range | 404 |
+
+The five CarSheet categories are mutually exclusive. EV Compare can overlap any of them.
+Coverage measures how often a rule found candidates. It does not measure
+match accuracy. Counts give each configuration equal weight, regardless of sales.
+
+## Match quality and conflicts
+
+Seven fields describe the selected price and the evidence around it. They
+are missing when a row has no price, except for the two conflict fields.
+Those are missing whenever there was nothing to compare. Missing evidence
+never counts as agreement. The rules live in [quality.R](https://github.com/jhelvy/ovs/blob/main/data-raw/code/quality.R).
+
+| Field | Values |
+| --- | --- |
+| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model`, `base_rating` and `drive_label` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
+| `match_quality` | `exact` if the source names the EPA ID, or every candidate agrees on EPA's electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. `reviewed` for other curated rows. `partial` if only some candidates or only the combined rating agree, or for a `trim` link. `unconfirmed` if no rating agrees, usually because CarSheet omits it. |
+| `msrp_type` | `trim` for one identified trim. `common` for one price shared by several trims or published without naming a trim. `interval` for different low and high prices. `starting` if only `listed_msrp_usd` is available. |
+| `msrp_n_sources` | Number of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations. |
+| `msrp_conflict` | `TRUE` for an unexplained disagreement among the prices for one configuration. Bounds disagree if they do not overlap and starting prices disagree if they differ at all. `FALSE` if prices agree or a [review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv) explains the difference. |
+| `range_conflict` | `TRUE` if an EPA listing reports more electric-only miles than charge-depleting miles. `FALSE` if another source's distance is consistent with EPA's. |
+| `manually_reviewed` | `TRUE` if a saved record covers this EPA ID, from a curated extract, DriveClean, the crosswalk, the price review or the EPA listing log. Reviews of a matching rule alone do not count. |
+
+| Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
+| --- | ---: | ---: | ---: |
+| `msrp_conflict` | 41 | 529 | 941 |
+| `range_conflict` | 16 | 879 | 616 |
+| `manually_reviewed` | 655 | 785 | 71 |
+
+Across all powertrains, 19,955 of 23,678 prices have an `exact` match, 172
+are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
+No other powertrain has a second price source, so `msrp_conflict` is
+missing there.
+
+## Price differences
+
+Prices disagree on 106 plug-ins. The [price review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv)
+explains 65 of them, 19 as `destination` fees, 18 as `price_date`, 16 as
+`options` and 12 as `trim` coverage. Each entry records the lowest and
+highest observed price. The build stops if those prices change, so an old
+explanation cannot hide a new difference. The other 41 stay flagged. They
+range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X
+(47915). A flag does not identify which source is wrong.
+The CarSheet common starting price is excluded because it ignores wheels
+and options by design.

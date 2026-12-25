@@ -46,14 +46,14 @@ vehicles = pd.read_parquet(
 - **Recent years are thin.** The EPA records are from August 13, 2025.
 
 [Get started](https://jhelvy.github.io/ovs/vignettes/get-started.html) shows how to use both tables, and
-[Sources and methods](https://jhelvy.github.io/ovs/vignettes/sources.html) explains where each value comes from.
+[Sources](https://jhelvy.github.io/ovs/vignettes/sources.html) explains where each value comes from.
 To rebuild the data, see the [build instructions](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md).
 
 ## License
 
 The code is under the [MIT License](https://github.com/jhelvy/ovs/blob/main/LICENSE.md). The data are under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so credit Open Vehicle Specs
-when you use them. The [license note](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse) says what
+when you use them. The [license note](https://jhelvy.github.io/ovs/vignettes/license.html) says what
 that covers and lists the terms of each source.
 
 Found a wrong value or have a source to suggest?

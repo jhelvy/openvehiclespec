@@ -72,7 +72,7 @@ To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 [carsheet-columns.csv](carsheet-columns.csv) here.
 
 Update DriveClean, AFDC, InsideEVs, Cars.com, CarGurus and manufacturer prices
-manually, using the pages linked in the [source list](../vignettes/sources.qmd#sources-and-scope).
+manually, using the pages linked in the [source list](../vignettes/sources.qmd).
 Use the [saved-page reader](#add-driveclean-prices) for DriveClean.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
@@ -92,7 +92,8 @@ observed prices. Delete it if the prices now agree. Leave unexplained
 differences out so they stay flagged.
 
 For each update, review the [quality report](quality-report.md), record source
-dates and counts in the [sources page](../vignettes/sources.qmd), and update
+dates in the [sources page](../vignettes/sources.qmd) and counts in the
+[coverage page](../vignettes/quality.qmd), and update
 [dictionary.csv](dictionary.csv) if a column changes. Keep the inputs and
 output together. When changing a match rule, add a test for the affected case and
 document the reason in [matching.md](matching.md).

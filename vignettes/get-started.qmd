@@ -82,7 +82,7 @@ trim name matches.
 - **Range is in the vehicle file.** EPA rates range by ID, so a trim with a
   different rating normally has its own ID.
 - **Prices keep the vehicle file's source order.** The lowest and highest trim
-  prices equal `msrp_min_usd` and `msrp_max_usd`. Known [price differences](sources.qmd#match-quality-and-conflicts),
+  prices equal `msrp_min_usd` and `msrp_max_usd`. Known [price differences](quality.qmd#price-differences),
   such as delivery fees in some EV Compare prices, apply here too.
 
 Each `ovs_id` is permanent and is never reused.

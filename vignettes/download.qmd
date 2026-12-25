@@ -13,7 +13,7 @@ These links always give the latest release.
 
 Older versions are on the [releases page](https://github.com/jhelvy/ovs/releases), under tags that start
 with `data-`. The data are under
-[CC BY 4.0](sources.qmd#license-and-data-reuse).
+[CC BY 4.0](license.qmd).
 
 ## Read it without the R package
 

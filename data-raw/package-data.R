@@ -42,7 +42,7 @@ shared <- c(
   "#' The data are licensed under",
   "#' [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). EPA records are in",
   "#' the public domain. See the",
-  "#' [source terms](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse).",
+  "#' [source terms](https://jhelvy.github.io/ovs/vignettes/license.html).",
   "#'",
   "#' @source [FuelEconomy.gov](https://www.fueleconomy.gov/feg/download.shtml) and the",
   "#' [sources](https://jhelvy.github.io/ovs/vignettes/sources.html)",

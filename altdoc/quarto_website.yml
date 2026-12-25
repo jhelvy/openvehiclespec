@@ -20,6 +20,8 @@ website:
           - vignettes/download.qmd
           - vignettes/dictionary.qmd
           - vignettes/sources.qmd
+          - vignettes/quality.qmd
+          - vignettes/license.qmd
       - section: "R package"
         contents:
           # altdoc drops a page listed on its own unless it has text and file
