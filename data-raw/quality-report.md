@@ -17,19 +17,7 @@ The file has 48,671 EPA records and 150 columns. 1,511 records are plug-ins and 
 
 Values added to EPA records that did not change. New fields: none. Dropped fields: none.
 
-| Field | Gained | Lost | Changed |
-| --- | ---: | ---: | ---: |
-| msrp_usd | 2,068 | 0 | 0 |
-| msrp_min_usd | 4,493 | 0 | 0 |
-| msrp_max_usd | 4,493 | 0 | 0 |
-| msrp_source | 4,493 | 0 | 0 |
-| epa_listing_min_usd | 4,499 | 0 | 0 |
-| epa_listing_max_usd | 4,499 | 0 | 0 |
-| match_method | 4,493 | 0 | 0 |
-| match_quality | 4,493 | 0 | 0 |
-| msrp_type | 4,493 | 0 | 0 |
-| msrp_n_sources | 4,493 | 0 | 0 |
-| manually_reviewed | 4,493 | 0 | 0 |
+None.
 
 ### Values on revised EPA records
 
