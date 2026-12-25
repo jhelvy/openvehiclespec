@@ -17,7 +17,10 @@ The file has 48,671 EPA records and 150 columns. 1,511 records are plug-ins and 
 
 Values added to EPA records that did not change. New fields: none. Dropped fields: none.
 
-None.
+| Field | Gained | Lost | Changed |
+| --- | ---: | ---: | ---: |
+| msrp_conflict | 0 | 0 | 11 |
+| manually_reviewed | 0 | 0 | 6 |
 
 ### Values on revised EPA records
 
@@ -417,40 +420,29 @@ None.
 | 46921 | 2024 BMW i4 eDrive40 Gran Coupe (18 inch Wheels) | carsheet $57,300, driveclean $58,750, insideevs $57,300 |
 | 46922 | 2024 BMW i4 eDrive40 Gran Coupe (19 inch Wheels) | driveclean $60,400, insideevs $57,900 |
 | 46930 | 2024 BMW i7 eDrive50 Sedan (20 inch Wheels) | driveclean $110,900, insideevs $107,000 |
-| 49068 | 2025 Chevrolet Blazer EV AWD SS | epa_listing $60,600, driveclean $61,095 |
 | 46249 | 2023 Chrysler Pacifica Hybrid | carsheet $50,795–$60,345, epa_listing $50,795–$60,345, afdc $50,495 |
 | 48656 | 2025 Chrysler Pacifica Hybrid | epa_listing $51,055–$59,785, driveclean $51,055, afdc $51,250 |
-| 47275 | 2024 Dodge Hornet PHEV AWD | carsheet $41,400–$46,745, epa_listing $41,400–$46,745, afdc $40,935 |
 | 45179 | 2022 Ferrari SF90 Spider | driveclean $573,956, cars_com $568,956 |
 | 45398 | 2022 Ferrari 296 GTB | driveclean $322,286, cars_com $321,400 |
 | 48660 | 2025 Ferrari SF90 Spider | cars_com $590,000, cargurus $572,439 |
 | 47495 | 2024 Hyundai Tucson Plug-in Hybrid | carsheet $38,725–$45,450, epa_listing $38,725–$45,450, afdc $38,475 |
-| 47278 | 2024 Jeep Wrangler 4dr 4xe | epa_listing $50,695–$70,345, driveclean $50,695, afdc $49,995 |
 | 48666 | 2025 Kia Niro Plug-in Hybrid | manufacturer $34,490–$40,790, epa_listing $34,490–$40,790, driveclean $34,490, afdc $34,390 |
-| 48667 | 2025 Kia Sportage Plug-in Hybrid | manufacturer $39,890–$44,390, epa_listing $39,890–$44,390, driveclean $39,890, afdc $39,690 |
-| 48671 | 2025 Lincoln Corsair AWD PHEV | carsheet $54,265, epa_listing $54,365, driveclean $54,365 |
-| 48374 | 2025 Lucid Air Pure RWD with 19 inch wheels | evcompare $70,900, driveclean $69,900, insideevs $69,900 |
 | 42209 | 2019 Mercedes-Benz S560e | manufacturer $109,750, cars_com $106,400 |
 | 47279 | 2023 Mercedes-Benz S580e 4matic | carsheet $120,500, epa_listing $120,500, driveclean $122,550, afdc $124,000 |
-| 47851 | 2024 Mercedes-Benz EQS 580 4matic (SUV) | carsheet $127,350, epa_listing $127,350, driveclean $125,950, insideevs $127,350 |
 | 48393 | 2025 Mercedes-Benz AMG EQE 4matic Plus (SUV) | manufacturer $109,300, epa_listing $109,600 |
 | 49117 | 2025 Mercedes-Benz EQB 300 4matic | manufacturer $57,000, epa_listing $57,200, driveclean $57,200 |
 | 49118 | 2025 Mercedes-Benz EQB 350 4matic | manufacturer $60,650, evcompare $60,850, driveclean $60,850 |
 | 43913 | 2021 Porsche Panamera 4 e-Hybrid | carsheet $103,800, epa_listing $105,000 |
-| 46025 | 2023 Porsche Taycan Performance Battery | epa_listing $86,700, insideevs $90,900 |
-| 48727 | 2025 Porsche Macan 4 Electric | manufacturer $78,800, evcompare $84,000 |
 | 49023 | 2025 Porsche Cayenne e-Hybrid | epa_listing $97,200, driveclean $98,900 |
 | 49024 | 2025 Porsche Cayenne e-Hybrid Coupe | epa_listing $101,200, driveclean $102,900 |
 | 49025 | 2025 Porsche Cayenne S E-Hybrid | epa_listing $105,100, driveclean $106,900 |
 | 49026 | 2025 Porsche Cayenne S E-Hybrid Coupe | epa_listing $110,400, driveclean $112,200 |
 | 49028 | 2025 Porsche Cayenne Turbo E-Hybrid Coupe | epa_listing $161,500, driveclean $163,300 |
-| 49119 | 2025 Porsche Macan Electric | manufacturer $75,300, epa_listing $75,300, driveclean $78,000 |
 | 49122 | 2025 Porsche Taycan GTS Sport Turismo | manufacturer $149,800, driveclean $156,100 |
 | 47000 | 2023 Rivian R1T 21 inch Dual Large | driveclean $83,500, insideevs $79,000 |
 | 47001 | 2023 Rivian R1T 21 inch Performance Dual Large | driveclean $92,000, insideevs $84,000 |
 | 47861 | 2024 Rivian R1T All-Terrain Dual Large (20in) | driveclean $82,850, insideevs $82,500 |
 | 47915 | 2024 Tesla Model X | epa_listing $79,990, driveclean $63,990 |
-| 47502 | 2024 Toyota RAV4 Prime 4WD | carsheet $43,690–$47,560, epa_listing $43,690–$47,560, afdc $43,440 |
 | 48773 | 2025 Volkswagen ID.4 AWD Pro | epa_listing $48,995, driveclean $48,495 |
 | 46262 | 2023 Volvo V60 T8 AWD Recharge ext. Range | carsheet $70,550, epa_listing $70,550, afdc $70,500 |
 | 46628 | 2023 Volvo S60 T8 AWD Recharge | carsheet $51,250–$68,050, epa_listing $50,300–$57,950, afdc $50,300 |
