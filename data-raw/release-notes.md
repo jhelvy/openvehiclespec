@@ -7,5 +7,5 @@ First data release.
 - `dictionary.csv` describes every column in both tables.
 
 The EPA records are from August 13, 2025. The other sources were saved in
-September and December 2026. No blanket data license is asserted. See the
-[source terms](https://github.com/jhelvy/openvehiclespec#license-and-data-reuse).
+September and December 2026. The data are under
+[CC BY 4.0](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse).

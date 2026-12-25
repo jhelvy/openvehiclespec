@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Provides access to Open Vehicle Spec, a harmonized data set of United States vehicle specifications that starts from the 'fueleconomy.gov' vehicle data and merges in other sources to add fields such as price and driving range. The data are published as versioned releases, downloaded on request and cached locally, so analyses can be pinned to a specific data version.
+Provides access to Open Vehicle Spec, a harmonized data set of United States vehicle specifications that starts from the 'fueleconomy.gov' vehicle data and merges in other sources to add fields such as price and driving range. Includes one table of vehicles and one of trims. Other versions of the data can be downloaded, so analyses can be pinned to a specific data version. The code is under the MIT License and the data are under CC BY 4.0.
 }
 \seealso{
 Useful links:
