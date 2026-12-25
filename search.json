@@ -1,0 +1,306 @@
+[
+  {
+    "objectID": "man/ovs_cache_clear.html",
+    "href": "man/ovs_cache_clear.html",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "Delete cached data files\n\n\n\novs_cache_clear(version = NULL)\n\n\n\n\n\n\n\nversion\n\n\nA data version to delete, or NULL for everything.\n\n\n\n\n\n\nThe cache folder, invisibly.\n\n\n\n\nlibrary(\"ovs\")\n\novs_cache_clear()",
+    "crumbs": [
+      "Reference",
+      "ovs_cache_clear"
+    ]
+  },
+  {
+    "objectID": "man/ovs_cache_clear.html#delete-cached-data-files",
+    "href": "man/ovs_cache_clear.html#delete-cached-data-files",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "Delete cached data files\n\n\n\novs_cache_clear(version = NULL)\n\n\n\n\n\n\n\nversion\n\n\nA data version to delete, or NULL for everything.\n\n\n\n\n\n\nThe cache folder, invisibly.\n\n\n\n\nlibrary(\"ovs\")\n\novs_cache_clear()",
+    "crumbs": [
+      "Reference",
+      "ovs_cache_clear"
+    ]
+  },
+  {
+    "objectID": "man/ovs_dictionary.html",
+    "href": "man/ovs_dictionary.html",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "Data dictionary for the Open Vehicle Spec data\n\n\n\novs_dictionary(version = \"latest\", refresh = FALSE, quiet = FALSE)\n\n\n\n\n\n\n\nversion\n\n\n“latest”, or a data version from ovs_versions().\n\n\n\n\nrefresh\n\n\nIf TRUE, check for a new release and download again.\n\n\n\n\nquiet\n\n\nIf TRUE, do not show download messages.\n\n\n\n\n\n\nA data frame with one row per variable in each table: table, variable, type, unit, description and source.\n\n\n\n\nlibrary(\"ovs\")\n\novs_dictionary()",
+    "crumbs": [
+      "Reference",
+      "ovs_dictionary"
+    ]
+  },
+  {
+    "objectID": "man/ovs_dictionary.html#data-dictionary-for-the-open-vehicle-spec-data",
+    "href": "man/ovs_dictionary.html#data-dictionary-for-the-open-vehicle-spec-data",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "Data dictionary for the Open Vehicle Spec data\n\n\n\novs_dictionary(version = \"latest\", refresh = FALSE, quiet = FALSE)\n\n\n\n\n\n\n\nversion\n\n\n“latest”, or a data version from ovs_versions().\n\n\n\n\nrefresh\n\n\nIf TRUE, check for a new release and download again.\n\n\n\n\nquiet\n\n\nIf TRUE, do not show download messages.\n\n\n\n\n\n\nA data frame with one row per variable in each table: table, variable, type, unit, description and source.\n\n\n\n\nlibrary(\"ovs\")\n\novs_dictionary()",
+    "crumbs": [
+      "Reference",
+      "ovs_dictionary"
+    ]
+  },
+  {
+    "objectID": "index.html#use-it-in-r",
+    "href": "index.html#use-it-in-r",
+    "title": "Open Vehicle Spec",
+    "section": "Use it in R",
+    "text": "Use it in R\n# install.packages(\"pak\")\npak::pak(\"jhelvy/openvehiclespec\")\n\nlibrary(ovs)\nvehicles &lt;- ovs_data()\ntrims &lt;- ovs_data(\"trims\")\nThe first call downloads the data and later calls use a cached copy. Look up any variable with ovs_dictionary().",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#use-it-in-python",
+    "href": "index.html#use-it-in-python",
+    "title": "Open Vehicle Spec",
+    "section": "Use it in Python",
+    "text": "Use it in Python\nimport pandas as pd\n\nvehicles = pd.read_parquet(\n    \"https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet\"\n)",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#what-to-know-first",
+    "href": "index.html#what-to-know-first",
+    "title": "Open Vehicle Spec",
+    "section": "What to know first",
+    "text": "What to know first\n\nPrices are incomplete. 23,678 vehicles have one, including 95% of electric vehicles and plug-in hybrids. Prices are MSRPs in nominal dollars.\nTrims are incomplete. 26,569 trims cover 13,894 vehicles.\nRecent years are thin. The EPA records are from August 13, 2025.\n\nGet started shows how to use both tables, and Sources and methods explains where each value comes from. To rebuild the data, see the build instructions.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#license",
+    "href": "index.html#license",
+    "title": "Open Vehicle Spec",
+    "section": "License",
+    "text": "License\nThe MIT License covers the code only. The data come from sources with different terms, so check the source terms before republishing them.\nFound a wrong value or have a source to suggest? Open an issue.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "vignettes/sources.html",
+    "href": "vignettes/sources.html",
+    "title": "Sources and methods",
+    "section": "",
+    "text": "Open Vehicle Spec starts from the EPA vehicle table and adds values from other sources. Matching decisions documents every rule and review.",
+    "crumbs": [
+      "Data",
+      "Sources and methods"
+    ]
+  },
+  {
+    "objectID": "vignettes/sources.html#sources-and-scope",
+    "href": "vignettes/sources.html#sources-and-scope",
+    "title": "Sources and methods",
+    "section": "Sources and scope",
+    "text": "Sources and scope\n\n\n\nInput\nSnapshot\nContribution\n\n\n\n\nEPA and DOE Find a Car · CSV\nArchived August 2025\nAll 84 source fields, including vehicle ID, model year, fuel, drive, efficiency, range and emissions. Determines the set and order of rows.\n\n\nCarSheet · Parquet · column dictionary\nDecember 22, 2026 scrape, 65,310 rows from 1990 through a partial 2025\nHistorical trims, MSRP, horsepower, curb weight and range. The input is the parsed output of the separate CarSheet scraper.\n\n\nEV Compare · selected fields\nSeptember 2, 2026, 154 BEV trims for 2024–2027\nRecent BEV prices, usable battery capacity and DC charging power. The extract retains the identifiers, URLs and values used by the build.\n\n\n\n\nAdditional plug-in sources\nThe following extracts are targeted selections reviewed on December 22–24, 2026 using publicly indexed pages and guides. They can be older than the current pages. The offline build uses saved extracts. Each row records the EPA configuration that was checked. Coverage depends on which models were reviewed and which pages were available.\n\n\n\nInput\nCoverage and use\n\n\n\n\nCalifornia DriveClean · extract\n396 listed prices for 2022–2025. Match the site’s EPA ID, year, make and model. For saved Specs & Trims pages, which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years.\n\n\nInsideEVs 2023 R1S, 2023 R1T and 2024 custom orders · extract\n40 Rivian, five Tesla, nine Ford, 37 BMW, eight Mercedes-Benz, eight Porsche and 33 Lucid base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL.\n\n\nCars.com trim tables and specifications · extract\nStarting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, three MINI, one Kia, one Porsche and six Rolls-Royce IDs. Match model, year, drive, body and trim. Keep the published style label and URL.\n\n\nCarGurus US SF90 trims for 2021 and 2025 · extract\nFour base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages.\n\n\nDOE Alternative Fuels Data Center guides for 2023, 2024 and 2025 · extract\n68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances.\n\n\nIndividual observations\nBYD e6 fleet MSRP for 2012 and battery label for 2018, and 12 starting prices. Match epa_id, year, make, model and field. Each observation records its publisher, URL, dates and rationale.\n\n\nManufacturer pricing\n117 trim prices for 77 IDs from Ford, Honda, Hyundai, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and Volvo. Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia’s EV6 and EV9, check range by drive and trim.\n\n\nFuelEconomy.gov individual listings · extract\n616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace 32484 in the link with the row’s EPA ID. See the review log for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and collection instructions.\n\n\n\nAn EV Compare trim for a year missing from EPA stays in the input file until its EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline and hybrid prices are particularly sparse.\nSource research lists other possibilities. Washington’s registration data describe vehicles on the road, which would change the unit of observation. The alternative-fuel catalog has limited trim pricing. Road-test ranges use other test procedures. These sources and paid feeds contribute no values to the data.",
+    "crumbs": [
+      "Data",
+      "Sources and methods"
+    ]
+  },
+  {
+    "objectID": "vignettes/sources.html#coverage",
+    "href": "vignettes/sources.html#coverage",
+    "title": "Sources and methods",
+    "section": "Coverage",
+    "text": "Coverage\n\nPlug-in vehicle coverage\n\n\n\n\n\n\n\n\n\n\n\nEPA configurations\nTotal\nMSRP or interval\nListed price only\nAny price\nPrice missing\n\n\n\n\nBattery electric\n1,107\n709\n334\n1,043\n64\n\n\nPlug-in hybrid\n404\n370\n27\n397\n7\n\n\nCombined\n1,511\n1,079\n361\n1,440\n71\n\n\n\nThe initial build priced 666 plug-in configurations. The first source review added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on electric-only miles added the 2021 BMW 745e xDrive (ID 42647). The manufacturer reviews filled 50 gaps for Rivian, 21 for Tesla, nine for Ford, ten for BMW, 12 for Ferrari, eight for Volvo, nine for Mercedes-Benz, nine for Porsche, six for Rolls-Royce, one for BYD and seven for Lucid. Individual sources filled 33 more, and saved DriveClean pages another 43. Preferring CarSheet’s longer model names filled two, and allowing for different AWD and 4WD labels filled three. We also withdrew four disputed BMW prices and one Volvo price announced before the US launch. Use msrp_min_usd and msrp_max_usd for observed price bounds. If those are missing, listed_msrp_usd may provide a starting price. Counting any price gives 95.3% coverage across plug-ins.\nAll 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs we can also identify the upper end of electric-only driving distance. Use all_electric_range_mi for that comparison. The other 17 are unknown. Every PHEV has at least a price or an electric-only range.\n\n\nCoverage across all powertrains\n\n\n\n\n\n\n\nField or match\nEPA records\n\n\n\n\nCarSheet candidates under the model rule\n14,700\n\n\nCarSheet candidates under the base model and rating rule\n7,583\n\n\nCarSheet candidates under the drive label rule\n639\n\n\nEV Compare candidates linked by EPA ID\n64\n\n\nCarSheet candidates under the reviewed PHEV rule\n35\n\n\nCarSheet candidates under the reviewed BEV rule\n9\n\n\nAt least one price or price interval excluding listed prices\n23,317\n\n\nAny price including listed prices\n23,678\n\n\nOne price\n10,390\n\n\nDifferent low and high prices\n12,927\n\n\nEPA battery electric range\n1,107\n\n\nEPA plug-in hybrid charge-depleting range\n404\n\n\n\nThe five CarSheet categories are mutually exclusive. EV Compare can overlap any of them. Coverage measures how often a rule found candidates. It does not measure match accuracy. Counts give each configuration equal weight, regardless of sales.",
+    "crumbs": [
+      "Data",
+      "Sources and methods"
+    ]
+  },
+  {
+    "objectID": "vignettes/sources.html#match-quality-and-conflicts",
+    "href": "vignettes/sources.html#match-quality-and-conflicts",
+    "title": "Sources and methods",
+    "section": "Match quality and conflicts",
+    "text": "Match quality and conflicts\nSeven fields describe the selected price and the evidence around it. They are missing when a row has no price, except for the two conflict fields. Those are missing whenever there was nothing to compare. Missing evidence never counts as agreement. The rules live in quality.R.\n\n\n\nField\nValues\n\n\n\n\nmatch_method\nHow the source of the selected price was linked. epa_id when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. curated for rows assigned by hand in a saved extract. crosswalk, model, base_rating and drive_label for CarSheet links. trim for a CarSheet starting price that ignores wheels or options.\n\n\nmatch_quality\nexact if the source names the EPA ID, or every candidate agrees on EPA’s electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. reviewed for other curated rows. partial if only some candidates or only the combined rating agree, or for a trim link. unconfirmed if no rating agrees, usually because CarSheet omits it.\n\n\nmsrp_type\ntrim for one identified trim. common for one price shared by several trims or published without naming a trim. interval for different low and high prices. starting if only listed_msrp_usd is available.\n\n\nmsrp_n_sources\nNumber of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations.\n\n\nmsrp_conflict\nTRUE for an unexplained disagreement among the prices for one configuration. Bounds disagree if they do not overlap and starting prices disagree if they differ at all. FALSE if prices agree or a review explains the difference.\n\n\nrange_conflict\nTRUE if an EPA listing reports more electric-only miles than charge-depleting miles. FALSE if another source’s distance is consistent with EPA’s.\n\n\nmanually_reviewed\nTRUE if a saved record covers this EPA ID, from a curated extract, DriveClean, the crosswalk, the price review or the EPA listing log. Reviews of a matching rule alone do not count.\n\n\n\n\n\n\nAmong 1,511 plug-ins\nTRUE\nFALSE\nMissing\n\n\n\n\nmsrp_conflict\n41\n529\n941\n\n\nrange_conflict\n16\n879\n616\n\n\nmanually_reviewed\n655\n785\n71\n\n\n\nAcross all powertrains, 19,955 of 23,678 prices have an exact match, 172 are reviewed, 2,336 are partial and 1,215 are unconfirmed. No other powertrain has a second price source, so msrp_conflict is missing there.\nPrice differences. Prices disagree on 106 plug-ins. The price review explains 65 of them, 19 as destination fees, 18 as price_date, 16 as options and 12 as trim coverage. Each entry records the lowest and highest observed price. The build stops if those prices change, so an old explanation cannot hide a new difference. The other 41 stay flagged. They range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X (47915). A flag does not identify which source is wrong. The CarSheet common starting price is excluded because it ignores wheels and options by design.",
+    "crumbs": [
+      "Data",
+      "Sources and methods"
+    ]
+  },
+  {
+    "objectID": "vignettes/sources.html#license-and-data-reuse",
+    "href": "vignettes/sources.html#license-and-data-reuse",
+    "title": "Sources and methods",
+    "section": "License and data reuse",
+    "text": "License and data reuse\nThe MIT License applies only to the source code. It excludes the source datasets in data-raw/ and the combined vehicles.parquet and trims.parquet files. No blanket data license is asserted here.\nThis table records the terms as checked on December 24, 2026. It is not legal advice. The last column counts priced plug-ins that have no other price source.\n\n\n\nSource\nWhat its terms say\nReading\nOnly price\n\n\n\n\nEPA vehicle table\nThe EPA license puts EPA data in the public domain.\nAllowed\n–\n\n\nAFDC\nThe DOE policy lets public domain information be copied and asks for credit. AFDC’s own page is silent.\nAllowed\n1\n\n\nEV Compare\nCC0 1.0, for any purpose.\nAllowed\n34\n\n\nCarSheet\nNo terms, license or data source on its home page. It supplies 26,412 of the 26,569 trims.\nUnclear\n376\n\n\nEPA listing prices\nShown on a government site but credited to Edmunds, whose copyright page grants permission case by case.\nUnclear\n138\n\n\nCarmakers\nPorsche offers its newsroom to journalists and bars commercial use. The others are unread.\nUnclear\n21\n\n\nCarscoops, Green Car Reports, Motor Authority, Electrek\nTerms not read. They sit on other sites or were not found.\nUnclear\n13\n\n\nNew York City taxi rules\nTerms not read.\nUnclear\n1\n\n\nDriveClean\nThe CARB page says “we ask you not to lift information from this site for placement on another website.”\nAsks not to\n153\n\n\nInsideEVs, Motor1\nBoth say no one may “copy or republish, in any form, any information found on this Site.”\nRestricted\n16\n\n\nCars.com\nAn undated copy of its terms allows one personal copy and bars republishing.\nRestricted\n24\n\n\nCarGurus\nIts terms bar systematic extraction by automated tools.\nRestricted\n3\n\n\nKelley Blue Book\nIts terms allow personal use only and bar automated extraction.\nRestricted\n2\n\n\n\nThe four restricted rows, plus one Ferrari listed on two of these sites, are the only price for 46 plug-ins. A search on December 24, 2026 confirmed 23 of those prices elsewhere, all at the same amount. They are in price-alternatives.csv, which the build does not use. All current data is kept, including the 23 prices without a second source.\nUS copyright does not cover facts such as a single price, though it can cover how a collection selects and arranges them. Website terms are a separate, contractual question.",
+    "crumbs": [
+      "Data",
+      "Sources and methods"
+    ]
+  },
+  {
+    "objectID": "vignettes/get-started.html",
+    "href": "vignettes/get-started.html",
+    "title": "Get started in R",
+    "section": "",
+    "text": "Install the package and load the latest data.\nThe first call downloads each table and later calls use a cached copy."
+  },
+  {
+    "objectID": "vignettes/get-started.html#vehicles",
+    "href": "vignettes/get-started.html#vehicles",
+    "title": "Get started in R",
+    "section": "Vehicles",
+    "text": "Vehicles\nEach row is one EPA vehicle ID. A model can have several IDs for different engines, transmissions, wheel sizes or other configurations.\nvehicles |&gt;\n  subset(id %in% c(47809, 48370),\n         c(id, year, make, model, electric_range_mi, msrp_usd, msrp_min_usd, msrp_max_usd))\n\n\n\nEPA ID\nModel\nElectric miles\nMSRP in US dollars\n\n\n\n\n47809\n2024 Acura ZDX RWD\n313\n64,500\n\n\n48370\n2025 Kia Niro Electric\n253\n39,600–44,600\n\n\n\nTwo EV Compare trims reference the Kia’s EPA ID. The file keeps both prices as bounds and leaves msrp_usd empty. The bounds describe the observed candidates. They may miss other trims. Even a single price can come from just one observed candidate, so check the source IDs before using it as a trim price.\nIf the bounds are missing, listed_msrp_usd may have a starting price."
+  },
+  {
+    "objectID": "vignettes/get-started.html#trims",
+    "href": "vignettes/get-started.html#trims",
+    "title": "Get started in R",
+    "section": "Trims",
+    "text": "Trims\nEach row is one retail trim. Join the trims to the vehicles by id.\ntrims |&gt;\n  subset(id == 48666) |&gt;\n  merge(vehicles[c(\"id\", \"year\", \"make\", \"model\")], by = \"id\")\n\n\n\n\n\n\n\n\n\n\novs_id\nid\ntrim\nmsrp_usd\nVehicle\n\n\n\n\nOVS-024672\n48666\nEX\n34,490\n2025 Kia Niro Plug-in Hybrid\n\n\nOVS-024673\n48666\nSX Touring\n40,790\n2025 Kia Niro Plug-in Hybrid\n\n\n\nA vehicle is listed when one source names every trim it links to that EPA ID without repeating a label. Manufacturer prices come first, then EV Compare, then CarSheet. CarSheet must also match EPA’s ratings exactly, and no other EPA ID can claim any of its trims. A second source adds values only when its trim name matches.\n\nThe list may be incomplete. A vehicle with one listed trim can have others.\nA vehicle with no trims is unresolved, not trimless. The 2021 AMG GT Coupe (43518) and Roadster (43521) both match the Base coupe, so neither can claim it. Use the price bounds in the vehicle file.\nRange is in the vehicle file. EPA rates range by ID, so a trim with a different rating normally has its own ID.\nPrices keep the vehicle file’s source order. The lowest and highest trim prices equal msrp_min_usd and msrp_max_usd. Known price differences, such as delivery fees in some EV Compare prices, apply here too.\n\nEach ovs_id is permanent and is never reused."
+  },
+  {
+    "objectID": "vignettes/get-started.html#look-up-a-variable",
+    "href": "vignettes/get-started.html#look-up-a-variable",
+    "title": "Get started in R",
+    "section": "Look up a variable",
+    "text": "Look up a variable\novs_dictionary()\nThe dictionary is released with the data, so it always matches the version you loaded."
+  },
+  {
+    "objectID": "vignettes/get-started.html#pin-a-data-version",
+    "href": "vignettes/get-started.html#pin-a-data-version",
+    "title": "Get started in R",
+    "section": "Pin a data version",
+    "text": "Pin a data version\nThe data change over time. For a paper or report, name the version so the results stay the same.\novs_versions()\nvehicles &lt;- ovs_data(version = \"2026.12.24\")\nTo see which version you have, use attr(vehicles, \"ovs_version\")."
+  },
+  {
+    "objectID": "vignettes/get-started.html#manage-the-cache",
+    "href": "vignettes/get-started.html#manage-the-cache",
+    "title": "Get started in R",
+    "section": "Manage the cache",
+    "text": "Manage the cache\nDownloaded files are kept in your user cache folder. Get a fresh copy with ovs_data(refresh = TRUE), or delete everything with ovs_cache_clear()."
+  },
+  {
+    "objectID": "NEWS.html",
+    "href": "NEWS.html",
+    "title": "ovs 0.0.0.9000",
+    "section": "",
+    "text": "ovs 0.0.0.9000\n\nFirst version: ovs_data(), ovs_dictionary(), ovs_versions() and ovs_cache_clear().",
+    "crumbs": [
+      "Package news"
+    ]
+  },
+  {
+    "objectID": "LICENSE.html",
+    "href": "LICENSE.html",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "MIT License\nCopyright (c) 2026 John Helveston\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  },
+  {
+    "objectID": "CITATION.html",
+    "href": "CITATION.html",
+    "title": "Citation",
+    "section": "",
+    "text": "Citation\nTo cite package ‘ovs’ in publications use:\n\nHelveston J (2026). ovs: Open Vehicle Spec: Harmonized Vehicle Specifications Data. R package version 0.0.0.9000, https://jhelvy.github.io/openvehiclespec/."
+  },
+  {
+    "objectID": "vignettes/download.html",
+    "href": "vignettes/download.html",
+    "title": "Download the data",
+    "section": "",
+    "text": "These links always give the latest release.\nOlder versions are on the releases page, under tags that start with data-. Check the source terms before republishing the data.",
+    "crumbs": [
+      "Data",
+      "Download the data"
+    ]
+  },
+  {
+    "objectID": "vignettes/download.html#read-it-without-the-r-package",
+    "href": "vignettes/download.html#read-it-without-the-r-package",
+    "title": "Download the data",
+    "section": "Read it without the R package",
+    "text": "Read it without the R package\n\nPythonDuckDBR\n\n\nimport pandas as pd\n\nurl = \"https://github.com/jhelvy/openvehiclespec/releases/latest/download/\"\nvehicles = pd.read_parquet(url + \"vehicles.parquet\")\ntrims = pd.read_parquet(url + \"trims.parquet\")\n\n\nSELECT *\nFROM read_parquet(\n  'https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet'\n);\n\n\nurl &lt;- \"https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet\"\ndownload.file(url, \"vehicles.parquet\", mode = \"wb\")\nvehicles &lt;- nanoparquet::read_parquet(\"vehicles.parquet\")\n\n\n\nFor a fixed version, replace latest/download with download/data-2026.12.24.",
+    "crumbs": [
+      "Data",
+      "Download the data"
+    ]
+  },
+  {
+    "objectID": "vignettes/dictionary.html",
+    "href": "vignettes/dictionary.html",
+    "title": "Data dictionary",
+    "section": "",
+    "text": "Every variable in the latest data release, with its unit and source. The names and definitions of EPA fields follow the Find a Car web services.\nEPA’s own fields keep the codes EPA uses for missing values, usually 0 or -1. Added fields are missing instead.",
+    "crumbs": [
+      "Data",
+      "Data dictionary"
+    ]
+  },
+  {
+    "objectID": "vignettes/dictionary.html#vehicles",
+    "href": "vignettes/dictionary.html#vehicles",
+    "title": "Data dictionary",
+    "section": "Vehicles",
+    "text": "Vehicles\n\n\n\n\n\n\n\n\n\n\n\n\nvariable\ntype\nunit\ndescription\nsource\n\n\n\n\nid\ninteger\n\nEPA vehicle ID. Unique in this table.\nEPA\n\n\nyear\ninteger\n\nModel year.\nEPA\n\n\nmake\ncharacter\n\nManufacturer or division.\nEPA\n\n\nmodel\ncharacter\n\nModel name, as EPA lists it.\nEPA\n\n\npowertrain\ncharacter\n\ngasoline, diesel, flex (flex fuel), cng (compressed natural gas), hev (hybrid), phev (plug-in hybrid), bev (battery electric), fcev (fuel cell) or other.\nEPA, derived\n\n\nmsrp_usd\nnumeric\nUSD\nMSRP if the lowest and highest matched prices are equal. Nominal, as reported, with no adjustment for inflation, fees, taxes, options or incentives.\nSelected\n\n\nmsrp_min_usd\nnumeric\nUSD\nLowest matched MSRP.\nSelected\n\n\nmsrp_max_usd\nnumeric\nUSD\nHighest matched MSRP.\nSelected\n\n\nmsrp_source\ncharacter\n\nSource of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds.\nOpen Vehicle Spec\n\n\nelectric_range_mi\nnumeric\nmiles\nSelected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi.\nEPA or CarSheet\n\n\nelectric_range_source\ncharacter\n\nOrigin of electric_range_mi: epa.range, epa.rangeA or carsheet.\nOpen Vehicle Spec\n\n\ncarsheet_n\ninteger\n\nNumber of matching CarSheet trims. 0 if none.\nOpen Vehicle Spec\n\n\nevcompare_n\ninteger\n\nNumber of matching EV Compare trims. 0 if none.\nOpen Vehicle Spec\n\n\nbarrels08\nnumeric\nbarrels/year\nAnnual petroleum consumption for the primary fuel. A barrel is 42 gallons. Includes production and distribution.\nEPA\n\n\nbarrelsA08\nnumeric\nbarrels/year\nAnnual petroleum consumption for the second fuel. 0 if not available or not applicable.\nEPA\n\n\ncharge120\nnumeric\nhours\nTime to charge at 120 V. 0 if not available or not applicable.\nEPA\n\n\ncharge240\nnumeric\nhours\nTime to charge at 240 V. 0 if not available or not applicable.\nEPA\n\n\ncity08\nnumeric\nMPG or MPGe\nCity fuel economy for the primary fuel. MPGe for electric and natural gas vehicles.\nEPA\n\n\ncity08U\nnumeric\nMPG or MPGe\nUnrounded city08. Not available for some vehicles. 0 if not available or not applicable.\nEPA\n\n\ncityA08\nnumeric\nMPG or MPGe\nCity fuel economy for the second fuel. 0 if not available or not applicable.\nEPA\n\n\ncityA08U\nnumeric\nMPG or MPGe\nUnrounded cityA08. 0 if not available or not applicable.\nEPA\n\n\ncityCD\nnumeric\ngallons/100 miles\nCity gasoline consumption in charge-depleting mode. Used only for blended plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\ncityE\nnumeric\nkWh/100 miles\nCity electricity consumption. 0 if not available or not applicable.\nEPA\n\n\ncityUF\nnumeric\nshare\nEPA city utility factor, the share of electric driving for plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\nco2\nnumeric\ng/mile\nTailpipe CO2 for the primary fuel. -1 if not available.\nEPA\n\n\nco2A\nnumeric\ng/mile\nTailpipe CO2 for the second fuel. -1 if not available.\nEPA\n\n\nco2TailpipeAGpm\nnumeric\ng/mile\nTailpipe CO2 for the second fuel. Estimated with an EPA emission factor before model year 2013. 0 if not available or not applicable.\nEPA\n\n\nco2TailpipeGpm\nnumeric\ng/mile\nTailpipe CO2 for the primary fuel. Estimated with an EPA emission factor before model year 2013.\nEPA\n\n\ncomb08\nnumeric\nMPG or MPGe\nCombined fuel economy for the primary fuel. MPGe for electric and natural gas vehicles.\nEPA\n\n\ncomb08U\nnumeric\nMPG or MPGe\nUnrounded comb08. Not available for some vehicles. 0 if not available or not applicable.\nEPA\n\n\ncombA08\nnumeric\nMPG or MPGe\nCombined fuel economy for the second fuel. 0 if not available or not applicable.\nEPA\n\n\ncombA08U\nnumeric\nMPG or MPGe\nUnrounded combA08. 0 if not available or not applicable.\nEPA\n\n\ncombE\nnumeric\nkWh/100 miles\nCombined electricity consumption. 0 if not available or not applicable.\nEPA\n\n\ncombinedCD\nnumeric\ngallons/100 miles\nCombined gasoline consumption in charge-depleting mode. Used only for blended plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\ncombinedUF\nnumeric\nshare\nEPA combined utility factor, the share of electric driving for plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\ncylinders\ninteger\n\nEngine cylinders.\nEPA\n\n\ndispl\nnumeric\nliters\nEngine displacement.\nEPA\n\n\ndrive\ncharacter\n\nDrive axle type, as EPA lists it. EPA did not separate all-wheel from four-wheel drive before model year 2010.\nEPA\n\n\nengId\nnumeric\n\nEPA model type index.\nEPA\n\n\neng_dscr\ncharacter\n\nEngine descriptor.\nEPA\n\n\nfeScore\nnumeric\n1-10\nEPA Fuel Economy Score. -1 if not available.\nEPA\n\n\nfuelCost08\nnumeric\nUSD/year\nAnnual cost of the primary fuel for 15,000 miles, 55% of them in the city.\nEPA\n\n\nfuelCostA08\nnumeric\nUSD/year\nAnnual cost of the second fuel for 15,000 miles, 55% of them in the city. 0 if not available or not applicable.\nEPA\n\n\nfuelType\ncharacter\n\nFuel type, combining fuelType1 and fuelType2.\nEPA\n\n\nfuelType1\ncharacter\n\nPrimary fuel. The conventional fuel in a dual-fuel vehicle.\nEPA\n\n\nghgScore\nnumeric\n1-10\nEPA greenhouse gas score. -1 if not available.\nEPA\n\n\nghgScoreA\nnumeric\n1-10\nEPA greenhouse gas score on the second fuel. -1 if not available.\nEPA\n\n\nhighway08\nnumeric\nMPG or MPGe\nHighway fuel economy for the primary fuel. MPGe for electric and natural gas vehicles.\nEPA\n\n\nhighway08U\nnumeric\nMPG or MPGe\nUnrounded highway08. Not available for some vehicles. 0 if not available or not applicable.\nEPA\n\n\nhighwayA08\nnumeric\nMPG or MPGe\nHighway fuel economy for the second fuel. 0 if not available or not applicable.\nEPA\n\n\nhighwayA08U\nnumeric\nMPG or MPGe\nUnrounded highwayA08. 0 if not available or not applicable.\nEPA\n\n\nhighwayCD\nnumeric\ngallons/100 miles\nHighway gasoline consumption in charge-depleting mode. Used only for blended plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\nhighwayE\nnumeric\nkWh/100 miles\nHighway electricity consumption. 0 if not available or not applicable.\nEPA\n\n\nhighwayUF\nnumeric\nshare\nEPA highway utility factor, the share of electric driving for plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\nhlv\nnumeric\ncubic feet\nHatchback luggage volume. 0 if not available or not applicable.\nEPA\n\n\nhpv\nnumeric\ncubic feet\nHatchback passenger volume. 0 if not available or not applicable.\nEPA\n\n\nlv2\nnumeric\ncubic feet\nTwo-door luggage volume. 0 if not available or not applicable.\nEPA\n\n\nlv4\nnumeric\ncubic feet\nFour-door luggage volume. 0 if not available or not applicable.\nEPA\n\n\nmpgData\ncharacter\n\nY if drivers have shared My MPG data for the vehicle, otherwise N.\nEPA\n\n\nphevBlended\nlogical\n\nTRUE if a plug-in hybrid uses both gasoline and electricity in charge-depleting mode.\nEPA\n\n\npv2\nnumeric\ncubic feet\nTwo-door passenger volume. 0 if not available or not applicable.\nEPA\n\n\npv4\nnumeric\ncubic feet\nFour-door passenger volume. 0 if not available or not applicable.\nEPA\n\n\nrange\nnumeric\nmiles\nEPA range on the primary fuel. Filled for electric and fuel cell vehicles and plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\nrangeCity\nnumeric\nmiles\nEPA city range on the primary fuel. 0 if not available or not applicable.\nEPA\n\n\nrangeCityA\nnumeric\nmiles\nEPA city range on the second fuel. 0 if not available or not applicable.\nEPA\n\n\nrangeHwy\nnumeric\nmiles\nEPA highway range on the primary fuel. 0 if not available or not applicable.\nEPA\n\n\nrangeHwyA\nnumeric\nmiles\nEPA highway range on the second fuel. 0 if not available or not applicable.\nEPA\n\n\ntrany\ncharacter\n\nTransmission.\nEPA\n\n\nUCity\nnumeric\nMPG or MPGe\nUnadjusted city fuel economy for the primary fuel, from the EPA test.\nEPA\n\n\nUCityA\nnumeric\nMPG or MPGe\nUnadjusted city fuel economy for the second fuel. 0 if not available or not applicable.\nEPA\n\n\nUHighway\nnumeric\nMPG or MPGe\nUnadjusted highway fuel economy for the primary fuel, from the EPA test.\nEPA\n\n\nUHighwayA\nnumeric\nMPG or MPGe\nUnadjusted highway fuel economy for the second fuel. 0 if not available or not applicable.\nEPA\n\n\nVClass\ncharacter\n\nEPA vehicle size class.\nEPA\n\n\nyouSaveSpend\nnumeric\nUSD\nFuel cost saved over five years compared to an average car. Negative means more spent.\nEPA\n\n\nbaseModel\ncharacter\n\nBase model name.\nEPA\n\n\nguzzler\ncharacter\n\nG or T if the vehicle is subject to the gas guzzler tax. EPA does not define the value S.\nEPA\n\n\ntrans_dscr\ncharacter\n\nTransmission descriptor.\nEPA\n\n\ntCharger\ncharacter\n\nT if the vehicle is turbocharged.\nEPA\n\n\nsCharger\ncharacter\n\nS if the vehicle is supercharged.\nEPA\n\n\natvType\ncharacter\n\nType of alternative fuel or advanced technology vehicle, such as EV, Plug-in Hybrid, Hybrid, FFV or Diesel.\nEPA\n\n\nfuelType2\ncharacter\n\nSecond fuel in a dual-fuel vehicle, such as E85 or electricity.\nEPA\n\n\nrangeA\ncharacter\nmiles\nEPA range on the second fuel, kept as text. For plug-in hybrids this is the charge-depleting range.\nEPA\n\n\nevMotor\ncharacter\n\nElectric motor, kept as text. EPA describes it in kW, but older hybrids list the battery.\nEPA\n\n\nmfrCode\ncharacter\n\nThree-character manufacturer code.\nEPA\n\n\nc240Dscr\ncharacter\n\nCharger description for charge240.\nEPA\n\n\ncharge240b\nnumeric\nhours\nTime to charge at 240 V with the alternate charger. 0 if not available or not applicable.\nEPA\n\n\nc240bDscr\ncharacter\n\nAlternate charger description.\nEPA\n\n\ncreatedOn\ncharacter\n\nDate EPA created the record.\nEPA\n\n\nmodifiedOn\ncharacter\n\nDate EPA last modified the record.\nEPA\n\n\nstartStop\ncharacter\n\nY or N for stop-start technology. Missing for older vehicles.\nEPA\n\n\nphevCity\nnumeric\nMPGe\nEPA composite gasoline and electricity city rating for plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\nphevHwy\nnumeric\nMPGe\nEPA composite gasoline and electricity highway rating for plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\nphevComb\nnumeric\nMPGe\nEPA composite gasoline and electricity combined rating for plug-in hybrids. 0 if not available or not applicable.\nEPA\n\n\ndrivetrain\ncharacter\n\nFWD, RWD, AWD, 4WD (including part-time) or 4WD/AWD, from drive.\nEPA, derived\n\n\nepa_electric_mi\nnumeric\nmiles\nEPA electric range, from range for electric vehicles and rangeA for plug-in hybrids.\nEPA, derived\n\n\nbattery_pack\ncharacter\n\nBattery pack name. A Tesla number is a badge, not a capacity.\nModel name or individual sources\n\n\nmotor_count\ninteger\n\nNumber of electric motors. Filled for a few makes.\nModel name\n\n\nwheel_size_in\ninteger\ninches\nWheel diameter. Missing if EPA groups several sizes.\nModel name\n\n\nperformance_variant\nlogical\n\nTRUE if the vehicle is a performance version. Filled for a few makes.\nModel name\n\n\ncarsheet_match\ncharacter\n\nRule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched.\nOpen Vehicle Spec\n\n\ncarsheet_ids\ncharacter\n\nCarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file.\nCarSheet\n\n\ncarsheet_trim\ncharacter\n\nCarSheet trim, if the matches agree.\nCarSheet\n\n\ncarsheet_msrp_min_usd\nnumeric\nUSD\nLowest CarSheet MSRP.\nCarSheet\n\n\ncarsheet_msrp_max_usd\nnumeric\nUSD\nHighest CarSheet MSRP.\nCarSheet\n\n\ncarsheet_horsepower\nnumeric\nhp\nHorsepower, if the matches agree.\nCarSheet\n\n\ncarsheet_curb_weight_lbs\nnumeric\npounds\nCurb weight, if the matches agree.\nCarSheet\n\n\ncarsheet_electric_mi\nnumeric\nmiles\nCarSheet’s electric range. Electric-only or charge-depleting miles for a plug-in hybrid.\nCarSheet\n\n\ncarsheet_range_mi\nnumeric\nmiles\nCarSheet’s total range for vehicles without a plug.\nCarSheet\n\n\ncarsheet_variant_id\ncharacter\n\nCarSheet ID of a trim that matches except for wheels or options. Not counted in carsheet_n or used for price bounds, range or specifications.\nCarSheet\n\n\ncarsheet_variant_trim\ncharacter\n\nName of the carsheet_variant_id trim.\nCarSheet\n\n\ncarsheet_variant_msrp_usd\nnumeric\nUSD\nStarting MSRP of the carsheet_variant_id trim.\nCarSheet\n\n\nevcompare_ids\ncharacter\n\nEV Compare IDs, separated by a vertical bar.\nEV Compare\n\n\nevcompare_trim\ncharacter\n\nEV Compare trim, if the matches agree.\nEV Compare\n\n\nevcompare_msrp_min_usd\ninteger\nUSD\nLowest EV Compare MSRP.\nEV Compare\n\n\nevcompare_msrp_max_usd\ninteger\nUSD\nHighest EV Compare MSRP.\nEV Compare\n\n\nevcompare_battery_kwh\nnumeric\nkWh\nUsable battery energy, if the matches agree.\nEV Compare\n\n\nevcompare_max_dc_kw\ninteger\nkW\nPeak DC charging power, if the matches agree.\nEV Compare\n\n\ndriveclean_msrp_usd\nnumeric\nUSD\nListed MSRP.\nDriveClean\n\n\ndriveclean_url\ncharacter\n\nPage with the DriveClean price.\nDriveClean\n\n\nafdc_page\nnumeric\n\nPage of the PDF guide.\nAFDC\n\n\nafdc_electric_mi\nnumeric\nmiles\nElectric range in the guide. Can include blended use.\nAFDC\n\n\nafdc_total_mi\nnumeric\nmiles\nTotal range in the guide.\nAFDC\n\n\nafdc_battery_kwh\nnumeric\nkWh\nBattery capacity in the guide. Can differ from usable energy.\nAFDC\n\n\nafdc_base_msrp_usd\nnumeric\nUSD\nBase MSRP in the guide.\nAFDC\n\n\ninsideevs_label\ncharacter\n\nModel label in the article.\nInsideEVs\n\n\ninsideevs_base_msrp_usd\nnumeric\nUSD\nBase MSRP for the wheel configuration.\nInsideEVs\n\n\ninsideevs_url\ncharacter\n\nArticle with the InsideEVs price.\nInsideEVs\n\n\ncars_com_label\ncharacter\n\nCars.com style.\nCars.com\n\n\ncars_com_base_msrp_usd\nnumeric\nUSD\nStarting MSRP.\nCars.com\n\n\ncars_com_url\ncharacter\n\nPage with the Cars.com price.\nCars.com\n\n\ncargurus_label\ncharacter\n\nCarGurus trim and drive.\nCarGurus\n\n\ncargurus_base_msrp_usd\nnumeric\nUSD\nBase MSRP.\nCarGurus\n\n\ncargurus_url\ncharacter\n\nPage with the CarGurus price.\nCarGurus\n\n\nmanufacturer_min_usd\nnumeric\nUSD\nLowest MSRP published by the carmaker.\nCarmakers\n\n\nmanufacturer_max_usd\nnumeric\nUSD\nHighest MSRP published by the carmaker.\nCarmakers\n\n\nepa_listing_min_usd\nnumeric\nUSD\nLowest MSRP in the FuelEconomy.gov listing.\nFuelEconomy.gov, credited to Edmunds\n\n\nepa_listing_max_usd\nnumeric\nUSD\nHighest MSRP in the FuelEconomy.gov listing.\nFuelEconomy.gov, credited to Edmunds\n\n\nepa_listing_electric_mi\nnumeric\nmiles\nUpper end of the electric-only range in the FuelEconomy.gov listing.\nFuelEconomy.gov\n\n\nlisted_msrp_usd\nnumeric\nUSD\nOne listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing.\nSelected\n\n\nlisted_msrp_source\ncharacter\n\nSource of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources.\nOpen Vehicle Spec\n\n\ntotal_range_mi\nnumeric\nmiles\nTotal EPA range for electric vehicles and plug-in hybrids. Already includes miles on a charged battery.\nEPA, derived\n\n\ncharge_depleting_range_mi\nnumeric\nmiles\nEPA miles before a plug-in hybrid’s battery is depleted. Can include some gasoline use.\nEPA, derived\n\n\nall_electric_range_mi\nnumeric\nmiles\nElectric-only range. The best field for comparing electric vehicles and plug-in hybrids. Plug-in hybrids use the FuelEconomy.gov listing, then rangeA if phevBlended is FALSE.\nEPA or FuelEconomy.gov\n\n\nmatch_method\ncharacter\n\nHow the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim.\nOpen Vehicle Spec\n\n\nmatch_quality\ncharacter\n\nexact, reviewed, partial or unconfirmed, by how well the source agrees with EPA’s ratings.\nOpen Vehicle Spec\n\n\nmsrp_type\ncharacter\n\ntrim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only).\nOpen Vehicle Spec\n\n\nmsrp_n_sources\ninteger\n\nNumber of sources that give the selected price. They are not always independent.\nOpen Vehicle Spec\n\n\nmsrp_conflict\nlogical\n\nTRUE if prices disagree without an explanation. Missing if there was nothing to compare.\nOpen Vehicle Spec\n\n\nrange_conflict\nlogical\n\nTRUE if a listing reports more electric-only than charge-depleting miles. Missing if there was nothing to compare.\nOpen Vehicle Spec\n\n\nmanually_reviewed\nlogical\n\nTRUE if a saved record covers this vehicle. Missing if it has no price.\nOpen Vehicle Spec",
+    "crumbs": [
+      "Data",
+      "Data dictionary"
+    ]
+  },
+  {
+    "objectID": "vignettes/dictionary.html#trims",
+    "href": "vignettes/dictionary.html#trims",
+    "title": "Data dictionary",
+    "section": "Trims",
+    "text": "Trims\n\n\n\n\n\n\n\n\n\n\n\n\nvariable\ntype\nunit\ndescription\nsource\n\n\n\n\novs_id\ncharacter\n\nPermanent ID of the trim. Unique in this table.\nOpen Vehicle Spec\n\n\nid\ninteger\n\nEPA vehicle ID. Joins to the vehicles table.\nEPA\n\n\ntrim\ncharacter\n\nTrim name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label.\nFirst source listed\n\n\nmsrp_usd\nnumeric\nUSD\nMSRP of the trim. Nominal, as reported. Never missing.\nFirst source listed\n\n\nhorsepower\nnumeric\nhp\nHorsepower.\nCarSheet\n\n\ncurb_weight_lbs\nnumeric\npounds\nCurb weight.\nCarSheet\n\n\nbattery_kwh\nnumeric\nkWh\nUsable battery energy.\nEV Compare\n\n\nsources\ncharacter\n\nSources for the row, separated by a vertical bar. The first supplies the name and price.\nOpen Vehicle Spec",
+    "crumbs": [
+      "Data",
+      "Data dictionary"
+    ]
+  },
+  {
+    "objectID": "man/ovs_versions.html",
+    "href": "man/ovs_versions.html",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "List available data versions\n\n\n\novs_versions()\n\n\n\n\nA character vector of data versions, newest first.\n\n\n\n\nlibrary(\"ovs\")\n\novs_versions()",
+    "crumbs": [
+      "Reference",
+      "ovs_versions"
+    ]
+  },
+  {
+    "objectID": "man/ovs_versions.html#list-available-data-versions",
+    "href": "man/ovs_versions.html#list-available-data-versions",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "List available data versions\n\n\n\novs_versions()\n\n\n\n\nA character vector of data versions, newest first.\n\n\n\n\nlibrary(\"ovs\")\n\novs_versions()",
+    "crumbs": [
+      "Reference",
+      "ovs_versions"
+    ]
+  },
+  {
+    "objectID": "man/ovs_data.html",
+    "href": "man/ovs_data.html",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "Downloads a table from a release of the harmonized vehicle specifications data the first time it is needed, caches it, and returns it as a data frame.\n\n\n\novs_data(\n  table = c(\"vehicles\", \"trims\"),\n  version = \"latest\",\n  refresh = FALSE,\n  quiet = FALSE\n)\n\n\n\n\n\n\n\ntable\n\n\n“vehicles” or “trims”.\n\n\n\n\nversion\n\n\n“latest”, or a data version from ovs_versions().\n\n\n\n\nrefresh\n\n\nIf TRUE, check for a new release and download again.\n\n\n\n\nquiet\n\n\nIf TRUE, do not show download messages.\n\n\n\n\n\n\nThere are two tables:\n\n\n“vehicles” has one row per EPA vehicle ID, id. It holds every ‘fueleconomy.gov’ field, plus prices, driving range and match evidence.\n\n\n“trims” has one row per retail trim, ovs_id. It holds only what differs by trim, such as name, price and horsepower. Join it to the vehicles by id.\n\n\nversion = “latest” checks once per R session for a newer data release. With no connection, the most recent cached copy is used and a message says so. For work that must be reproducible, pin a version such as “2026.12.24”.\nVariables are described by ovs_dictionary(), which is released together with the data and so always matches the version you load.\nFiles are stored in tools::R_user_dir(“ovs”, “cache”). Set options(ovs.cache_dir = ) to use another folder, and ovs_cache_clear() to delete them. When a new latest release is downloaded, the previous latest copy is removed; pinned versions are kept.\n\n\n\nA data frame. The data version is in attr(x, “ovs_version”).\n\n\n\n\nlibrary(\"ovs\")\n\nvehicles &lt;- ovs_data()\nattr(vehicles, \"ovs_version\")\n\n# Add the vehicle to each trim\ntrims &lt;- ovs_data(\"trims\")\nmerge(trims, vehicles[c(\"id\", \"year\", \"make\", \"model\")], by = \"id\")\n\n# Pin a version so results do not change\nvehicles &lt;- ovs_data(version = \"2026.12.24\")",
+    "crumbs": [
+      "Reference",
+      "ovs_data"
+    ]
+  },
+  {
+    "objectID": "man/ovs_data.html#load-the-open-vehicle-spec-data",
+    "href": "man/ovs_data.html#load-the-open-vehicle-spec-data",
+    "title": "Open Vehicle Spec",
+    "section": "",
+    "text": "Downloads a table from a release of the harmonized vehicle specifications data the first time it is needed, caches it, and returns it as a data frame.\n\n\n\novs_data(\n  table = c(\"vehicles\", \"trims\"),\n  version = \"latest\",\n  refresh = FALSE,\n  quiet = FALSE\n)\n\n\n\n\n\n\n\ntable\n\n\n“vehicles” or “trims”.\n\n\n\n\nversion\n\n\n“latest”, or a data version from ovs_versions().\n\n\n\n\nrefresh\n\n\nIf TRUE, check for a new release and download again.\n\n\n\n\nquiet\n\n\nIf TRUE, do not show download messages.\n\n\n\n\n\n\nThere are two tables:\n\n\n“vehicles” has one row per EPA vehicle ID, id. It holds every ‘fueleconomy.gov’ field, plus prices, driving range and match evidence.\n\n\n“trims” has one row per retail trim, ovs_id. It holds only what differs by trim, such as name, price and horsepower. Join it to the vehicles by id.\n\n\nversion = “latest” checks once per R session for a newer data release. With no connection, the most recent cached copy is used and a message says so. For work that must be reproducible, pin a version such as “2026.12.24”.\nVariables are described by ovs_dictionary(), which is released together with the data and so always matches the version you load.\nFiles are stored in tools::R_user_dir(“ovs”, “cache”). Set options(ovs.cache_dir = ) to use another folder, and ovs_cache_clear() to delete them. When a new latest release is downloaded, the previous latest copy is removed; pinned versions are kept.\n\n\n\nA data frame. The data version is in attr(x, “ovs_version”).\n\n\n\n\nlibrary(\"ovs\")\n\nvehicles &lt;- ovs_data()\nattr(vehicles, \"ovs_version\")\n\n# Add the vehicle to each trim\ntrims &lt;- ovs_data(\"trims\")\nmerge(trims, vehicles[c(\"id\", \"year\", \"make\", \"model\")], by = \"id\")\n\n# Pin a version so results do not change\nvehicles &lt;- ovs_data(version = \"2026.12.24\")",
+    "crumbs": [
+      "Reference",
+      "ovs_data"
+    ]
+  }
+]
