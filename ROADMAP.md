@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one file per EPA vehicle and one
 per retail trim, and make each added value traceable to its source. The
 [sources page](vignettes/sources.qmd) describes the current data. This plan describes proposed changes.
 
-**Steps 2–8 are complete. Step 10 is under way.** Step 9 stays open for the remaining
+**Steps 2–8 and 10 are complete.** Step 9 stays open for the remaining
 gaps, and step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
