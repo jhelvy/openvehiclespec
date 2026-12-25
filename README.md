@@ -2,18 +2,17 @@
 
 # Open Vehicle Specs
 
-Open Vehicle Specs adds prices, driving range and other specifications to the US
+Open Vehicle Specs adds prices, driving ranges, and other vehicle specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).
-It covers 48,671 vehicles from model years 1984 to 2026 in two tables that join
-on the EPA `id`.
+It covers 48,671 vehicles (including trim-level details) from model years 1984 to 2026 in two tables that join
+on the EPA `id`:
 
 | Table | One row per | Holds |
 | --- | --- | --- |
 | [vehicles.parquet](https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet) | EPA vehicle ID | Every EPA field, plus prices, range and match evidence |
 | [trims.parquet](https://github.com/jhelvy/ovs/releases/latest/download/trims.parquet) | Retail trim | Only what differs by trim, such as name, MSRP and horsepower |
 
-Use them from R with the `ovs` package, or download the files and open them in
-Python, DuckDB or anything else that reads Parquet.
+Use them from R with the `ovs` package, or download the files and open them in anything else that reads Parquet.
 
 ## Use it in R
 
