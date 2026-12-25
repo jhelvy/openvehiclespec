@@ -13,9 +13,9 @@ Provides access to Open Vehicle Specs, a harmonized data set of United States ve
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://jhelvy.github.io/openvehiclespec/}
-  \item \url{https://github.com/jhelvy/openvehiclespec}
-  \item Report bugs at \url{https://github.com/jhelvy/openvehiclespec/issues}
+  \item \url{https://jhelvy.github.io/ovs/}
+  \item \url{https://github.com/jhelvy/ovs}
+  \item Report bugs at \url{https://github.com/jhelvy/ovs/issues}
 }
 
 }

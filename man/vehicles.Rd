@@ -161,7 +161,7 @@ A data frame with 48,671 rows and 150 columns.\tabular{llll}{
 }
 \source{
 \href{https://www.fueleconomy.gov/feg/download.shtml}{FuelEconomy.gov} and the
-\href{https://jhelvy.github.io/openvehiclespec/vignettes/sources.html}{sources}
+\href{https://jhelvy.github.io/ovs/vignettes/sources.html}{sources}
 named in the last column.
 }
 \usage{
@@ -182,7 +182,7 @@ version. Use \code{\link[=ovs_data]{ovs_data()}} to load a different one.
 The data are licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. EPA records are in
 the public domain. See the
-\href{https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse}{source terms}.
+\href{https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse}{source terms}.
 }
 
 \examples{

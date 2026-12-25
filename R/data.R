@@ -170,10 +170,10 @@
 #' The data are licensed under
 #' [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). EPA records are in
 #' the public domain. See the
-#' [source terms](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse).
+#' [source terms](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse).
 #'
 #' @source [FuelEconomy.gov](https://www.fueleconomy.gov/feg/download.shtml) and the
-#' [sources](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html)
+#' [sources](https://jhelvy.github.io/ovs/vignettes/sources.html)
 #' named in the last column.
 #' @seealso [trims]
 #' @examples
@@ -205,10 +205,10 @@
 #' The data are licensed under
 #' [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). EPA records are in
 #' the public domain. See the
-#' [source terms](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse).
+#' [source terms](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse).
 #'
 #' @source [FuelEconomy.gov](https://www.fueleconomy.gov/feg/download.shtml) and the
-#' [sources](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html)
+#' [sources](https://jhelvy.github.io/ovs/vignettes/sources.html)
 #' named in the last column.
 #' @seealso [vehicles]
 #' @examples

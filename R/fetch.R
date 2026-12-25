@@ -3,8 +3,8 @@
 # A data release is a GitHub release tagged data-YYYY.MM.DD with three assets:
 # vehicles.parquet, trims.parquet, dictionary.csv and manifest.json.
 
-ovs_base_url <- "https://github.com/jhelvy/openvehiclespec/releases"
-ovs_api_url <- "https://api.github.com/repos/jhelvy/openvehiclespec/releases?per_page=100"
+ovs_base_url <- "https://github.com/jhelvy/ovs/releases"
+ovs_api_url <- "https://api.github.com/repos/jhelvy/ovs/releases?per_page=100"
 
 # Remembers the latest manifest for this session.
 ovs_state <- new.env(parent = emptyenv())

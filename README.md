@@ -9,8 +9,8 @@ on the EPA `id`.
 
 | Table | One row per | Holds |
 | --- | --- | --- |
-| [vehicles.parquet](https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet) | EPA vehicle ID | Every EPA field, plus prices, range and match evidence |
-| [trims.parquet](https://github.com/jhelvy/openvehiclespec/releases/latest/download/trims.parquet) | Retail trim | Only what differs by trim, such as name, MSRP and horsepower |
+| [vehicles.parquet](https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet) | EPA vehicle ID | Every EPA field, plus prices, range and match evidence |
+| [trims.parquet](https://github.com/jhelvy/ovs/releases/latest/download/trims.parquet) | Retail trim | Only what differs by trim, such as name, MSRP and horsepower |
 
 Use them from R with the `ovs` package, or download the files and open them in
 Python, DuckDB or anything else that reads Parquet.
@@ -19,7 +19,7 @@ Python, DuckDB or anything else that reads Parquet.
 
 ```r
 # install.packages("pak")
-pak::pak("jhelvy/openvehiclespec")
+pak::pak("jhelvy/ovs")
 
 library(ovs)
 head(vehicles)
@@ -35,7 +35,7 @@ variable. Use `ovs_data()` to download a different version.
 import pandas as pd
 
 vehicles = pd.read_parquet(
-    "https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet"
+    "https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet"
 )
 ```
 
@@ -46,16 +46,16 @@ vehicles = pd.read_parquet(
 - **Trims are incomplete.** 26,569 trims cover 13,894 vehicles.
 - **Recent years are thin.** The EPA records are from August 13, 2025.
 
-[Get started](https://jhelvy.github.io/openvehiclespec/vignettes/get-started.html) shows how to use both tables, and
-[Sources and methods](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html) explains where each value comes from.
-To rebuild the data, see the [build instructions](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/README.md).
+[Get started](https://jhelvy.github.io/ovs/vignettes/get-started.html) shows how to use both tables, and
+[Sources and methods](https://jhelvy.github.io/ovs/vignettes/sources.html) explains where each value comes from.
+To rebuild the data, see the [build instructions](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md).
 
 ## License
 
-The code is under the [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md). The data are under
+The code is under the [MIT License](https://github.com/jhelvy/ovs/blob/main/LICENSE.md). The data are under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so credit Open Vehicle Specs
-when you use them. The [license note](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse) says what
+when you use them. The [license note](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse) says what
 that covers and lists the terms of each source.
 
 Found a wrong value or have a source to suggest?
-[Open an issue](https://github.com/jhelvy/openvehiclespec/issues).
+[Open an issue](https://github.com/jhelvy/ovs/issues).
