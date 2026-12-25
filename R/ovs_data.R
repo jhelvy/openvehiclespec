@@ -33,12 +33,15 @@
 #' @export
 #' @examples
 #' \dontrun{
+#' library(dplyr)
+#'
 #' vehicles <- ovs_data()
 #' attr(vehicles, "ovs_version")
 #'
 #' # Add the vehicle to each trim
 #' trims <- ovs_data("trims")
-#' merge(trims, vehicles[c("id", "year", "make", "model")], by = "id")
+#' trims |>
+#'   left_join(vehicles |> select(id, year, make, model), by = "id")
 #'
 #' # Pin a version so results do not change
 #' vehicles <- ovs_data(version = "2026.12.24")

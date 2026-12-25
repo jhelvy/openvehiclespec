@@ -170,15 +170,18 @@
 #' The data are licensed under
 #' [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). EPA records are in
 #' the public domain. See the
-#' [source terms](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse).
+#' [source terms](https://jhelvy.github.io/ovs/vignettes/license.html).
 #'
 #' @source [FuelEconomy.gov](https://www.fueleconomy.gov/feg/download.shtml) and the
 #' [sources](https://jhelvy.github.io/ovs/vignettes/sources.html)
 #' named in the last column.
 #' @seealso [trims]
 #' @examples
-#' subset(vehicles, year == 2025 & make == "Kia" & powertrain == "bev",
-#'        c(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd))
+#' library(dplyr)
+#'
+#' vehicles |>
+#'   filter(year == 2025, make == "Kia", powertrain == "bev") |>
+#'   select(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd)
 "vehicles"
 
 #' Trims in the Open Vehicle Specs data
@@ -205,14 +208,17 @@
 #' The data are licensed under
 #' [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). EPA records are in
 #' the public domain. See the
-#' [source terms](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse).
+#' [source terms](https://jhelvy.github.io/ovs/vignettes/license.html).
 #'
 #' @source [FuelEconomy.gov](https://www.fueleconomy.gov/feg/download.shtml) and the
 #' [sources](https://jhelvy.github.io/ovs/vignettes/sources.html)
 #' named in the last column.
 #' @seealso [vehicles]
 #' @examples
+#' library(dplyr)
+#'
 #' # Add the vehicle to each trim
-#' niro <- subset(trims, id == 48666)
-#' merge(niro, vehicles[c("id", "year", "make", "model")], by = "id")
+#' trims |>
+#'   filter(id == 48666) |>
+#'   left_join(vehicles |> select(id, year, make, model), by = "id")
 "trims"

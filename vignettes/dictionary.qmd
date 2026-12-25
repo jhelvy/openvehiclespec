@@ -1,5 +1,6 @@
 ---
 title: "Data dictionary"
+description-meta: "Search every variable in the Open Vehicle Specs data, with its unit, definition and source."
 ---
 
 Every variable in the latest data release, with its unit and source. The names
@@ -9,25 +10,16 @@ and definitions of EPA fields follow the
 EPA's own fields keep the codes EPA uses for missing values, usually 0 or -1.
 Added fields are missing instead.
 
-```{r}
-#| echo: false
-dictionary <- ovs::ovs_dictionary(refresh = TRUE, quiet = TRUE)
-dictionary[is.na(dictionary)] <- ""
-show <- function(table) {
-  knitr::kable(dictionary[dictionary$table == table, -1], row.names = FALSE)
-}
-```
-
-## Vehicles
+Search all columns at once, or click a column name to sort. In R,
+`ovs_dictionary()` gives the same table.
 
 ```{r}
 #| echo: false
-show("vehicles")
-```
-
-## Trims
-
-```{r}
-#| echo: false
-show("trims")
+DT::datatable(
+  ovs::ovs_dictionary(refresh = TRUE, quiet = TRUE),
+  rownames = FALSE,
+  style = "bootstrap5",
+  class = "table table-sm table-striped small",
+  options = list(paging = FALSE)
+)
 ```

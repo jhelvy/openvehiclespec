@@ -26,7 +26,8 @@ Imports:
     tools,
     utils
 Suggests:
+    dplyr,
     testthat (>= 3.0.0)
-Config/Needs/website: altdoc, knitr, rmarkdown
+Config/Needs/website: altdoc, cowplot, DT, ggplot2, knitr, rmarkdown
 Config/testthat/edition: 3
 RoxygenNote: 7.3.3

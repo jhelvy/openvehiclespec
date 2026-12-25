@@ -182,12 +182,15 @@ version. Use \code{\link[=ovs_data]{ovs_data()}} to load a different one.
 The data are licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. EPA records are in
 the public domain. See the
-\href{https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse}{source terms}.
+\href{https://jhelvy.github.io/ovs/vignettes/license.html}{source terms}.
 }
 
 \examples{
-subset(vehicles, year == 2025 & make == "Kia" & powertrain == "bev",
-       c(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd))
+library(dplyr)
+
+vehicles |>
+  filter(year == 2025, make == "Kia", powertrain == "bev") |>
+  select(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd)
 }
 \seealso{
 \link{trims}

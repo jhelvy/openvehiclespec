@@ -72,7 +72,7 @@ To replace CarSheet, copy the scraper's `data-raw/data.parquet` and
 [carsheet-columns.csv](carsheet-columns.csv) here.
 
 Update DriveClean, AFDC, InsideEVs, Cars.com, CarGurus and manufacturer prices
-manually, using the pages linked in the [source list](../vignettes/sources.qmd#sources-and-scope).
+manually, using the pages linked in the [source list](../vignettes/sources.qmd).
 Use the [saved-page reader](#add-driveclean-prices) for DriveClean.
 Keep one row per EPA ID in each file except for manufacturer prices, which
 use one per ID and trim. The build rejects duplicate or stale keys. Review
@@ -92,7 +92,8 @@ observed prices. Delete it if the prices now agree. Leave unexplained
 differences out so they stay flagged.
 
 For each update, review the [quality report](quality-report.md), record source
-dates and counts in the [sources page](../vignettes/sources.qmd), and update
+dates in the [sources page](../vignettes/sources.qmd) and counts in the
+[coverage page](../vignettes/quality.qmd), and update
 [dictionary.csv](dictionary.csv) if a column changes. Keep the inputs and
 output together. When changing a match rule, add a test for the affected case and
 document the reason in [matching.md](matching.md).
@@ -190,6 +191,23 @@ case the evidence returns. If a new name appears while another goes missing on
 the same vehicle, the build stops. Correct `trim` in the registry to keep the
 ID after a rename. For a split or merge, fill in `retired` with the date and,
 after the next build, `successors` with the new IDs separated by a vertical bar.
+
+## Preview the website
+
+altdoc assembles the site from the README, `vignettes/`, the help pages and
+[quarto_website.yml](../altdoc/quarto_website.yml). In R, from the project root:
+
+```r
+install.packages(c("altdoc", "cowplot", "dplyr", "DT", "ggplot2"))  # once
+devtools::install()  # after changing functions or data
+altdoc::render_docs()
+altdoc::preview_docs()
+```
+
+Run `render_docs()` again after an edit. There is no Quarto project in the
+root, so `quarto preview` does not work there. Git ignores the two folders
+altdoc writes, `_quarto/` and `docs/`. Never edit them, because each render
+replaces them.
 
 ## Publish a release
 

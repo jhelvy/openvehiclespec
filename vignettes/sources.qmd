@@ -1,11 +1,14 @@
 ---
-title: "Sources and methods"
+title: "Sources"
+description-meta: "Where each value in Open Vehicle Specs comes from, including FuelEconomy.gov, CarSheet, EV Compare and carmakers."
 ---
 
 Open Vehicle Specs starts from the EPA vehicle table and adds values from other
 sources. [Matching decisions](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md) documents every rule and review.
+See [Coverage and match quality](quality.qmd) for how complete and certain the
+values are.
 
-## Sources and scope
+## Main sources
 
 | Input | Snapshot | Contribution |
 | --- | --- | --- |
@@ -13,7 +16,7 @@ sources. [Matching decisions](https://github.com/jhelvy/ovs/blob/main/data-raw/m
 | [CarSheet](https://carsheet.io/) · [Parquet](https://github.com/jhelvy/ovs/blob/main/data-raw/carsheet.parquet) · [column dictionary](https://github.com/jhelvy/ovs/blob/main/data-raw/carsheet-columns.csv) | December 22, 2026 scrape, 65,310 rows from 1990 through a partial 2025 | Historical trims, MSRP, horsepower, curb weight and range. The input is the parsed output of the separate CarSheet scraper. |
 | [EV Compare](https://evcompare.org/data/evs.json) · [selected fields](https://github.com/jhelvy/ovs/blob/main/data-raw/evcompare.json) | September 2, 2026, 154 BEV trims for 2024–2027 | Recent BEV prices, usable battery capacity and DC charging power. The extract retains the identifiers, URLs and values used by the build. |
 
-### Additional plug-in sources
+## Additional plug-in sources
 
 The following extracts are targeted selections reviewed on December 22–24,
 2026 using publicly indexed pages and guides. They can be older than the
@@ -32,6 +35,8 @@ reviewed and which pages were available.
 | [Manufacturer pricing](https://github.com/jhelvy/ovs/blob/main/data-raw/manufacturer.csv) | 117 trim prices for 77 IDs from Ford, Honda, Hyundai, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
 | [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings.csv) | 616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings). |
 
+## Gaps and unused sources
+
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
 and hybrid prices are particularly sparse.
@@ -42,137 +47,7 @@ change the unit of observation. The alternative-fuel catalog has limited
 trim pricing. Road-test ranges use other test procedures. These sources and
 paid feeds contribute no values to the data.
 
-## Coverage
-
-### Plug-in vehicle coverage
-
-| EPA configurations | Total | MSRP or interval | Listed price only | Any price | Price missing |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Battery electric | 1,107 | 709 | 334 | 1,043 | 64 |
-| Plug-in hybrid | 404 | 370 | 27 | 397 | 7 |
-| Combined | 1,511 | 1,079 | 361 | 1,440 | 71 |
-
-The initial build priced 666 plug-in configurations. The first source review
-added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
-electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
-The manufacturer reviews filled 50 gaps for [Rivian](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rivian-variants),
-21 for [Tesla](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants), nine for [Ford](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants), ten for
-[BMW](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants), 12 for [Ferrari](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ferrari-variants), eight for
-[Volvo](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants), nine for [Mercedes-Benz](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants),
-nine for [Porsche](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants), six for [Rolls-Royce](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rolls-royce-variants),
-one for [BYD](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#byd-variants) and seven for [Lucid](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants).
-[Individual sources](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#individual-price-sources) filled 33 more, and
-[saved DriveClean pages](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices) another 43.
-Preferring CarSheet's [longer model names](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#matching-decisions) filled two, and
-allowing for different AWD and 4WD labels filled three.
-We also withdrew four disputed BMW prices and
-one Volvo price announced before the US launch.
-Use `msrp_min_usd` and `msrp_max_usd` for observed
-price bounds. If those are missing, `listed_msrp_usd` may provide a starting
-price. Counting any price gives 95.3% coverage across plug-ins.
-
-All 1,511 plug-ins have a positive EPA range figure. For 387 of 404 PHEVs
-we can also identify the upper end of electric-only driving distance.
-Use `all_electric_range_mi` for that comparison. The other 17 are unknown.
-Every PHEV has at least a price or an electric-only range.
-
-### Coverage across all powertrains
-
-| Field or match | EPA records |
-| --- | ---: |
-| CarSheet candidates under the model rule | 14,700 |
-| CarSheet candidates under the base model and rating rule | 7,583 |
-| CarSheet candidates under the drive label rule | 639 |
-| EV Compare candidates linked by EPA ID | 64 |
-| CarSheet candidates under the reviewed PHEV rule | 35 |
-| CarSheet candidates under the reviewed BEV rule | 9 |
-| At least one price or price interval excluding listed prices | 23,317 |
-| Any price including listed prices | 23,678 |
-| One price | 10,390 |
-| Different low and high prices | 12,927 |
-| EPA battery electric range | 1,107 |
-| EPA plug-in hybrid charge-depleting range | 404 |
-
-The five CarSheet categories are mutually exclusive. EV Compare can overlap any of them.
-Coverage measures how often a rule found candidates. It does not measure
-match accuracy. Counts give each configuration equal weight, regardless of sales.
-
-## Match quality and conflicts
-
-Seven fields describe the selected price and the evidence around it. They
-are missing when a row has no price, except for the two conflict fields.
-Those are missing whenever there was nothing to compare. Missing evidence
-never counts as agreement. The rules live in [quality.R](https://github.com/jhelvy/ovs/blob/main/data-raw/code/quality.R).
-
-| Field | Values |
-| --- | --- |
-| `match_method` | How the source of the selected price was linked. `epa_id` when the source names the EPA ID (DriveClean, EPA listings and EV Compare) or, on saved DriveClean pages, repeats its exact name, range and ratings. `curated` for rows assigned by hand in a saved extract. `crosswalk`, `model`, `base_rating` and `drive_label` for CarSheet links. `trim` for a CarSheet starting price that ignores wheels or options. |
-| `match_quality` | `exact` if the source names the EPA ID, or every candidate agrees on EPA's electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. `reviewed` for other curated rows. `partial` if only some candidates or only the combined rating agree, or for a `trim` link. `unconfirmed` if no rating agrees, usually because CarSheet omits it. |
-| `msrp_type` | `trim` for one identified trim. `common` for one price shared by several trims or published without naming a trim. `interval` for different low and high prices. `starting` if only `listed_msrp_usd` is available. |
-| `msrp_n_sources` | Number of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations. |
-| `msrp_conflict` | `TRUE` for an unexplained disagreement among the prices for one configuration. Bounds disagree if they do not overlap and starting prices disagree if they differ at all. `FALSE` if prices agree or a [review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv) explains the difference. |
-| `range_conflict` | `TRUE` if an EPA listing reports more electric-only miles than charge-depleting miles. `FALSE` if another source's distance is consistent with EPA's. |
-| `manually_reviewed` | `TRUE` if a saved record covers this EPA ID, from a curated extract, DriveClean, the crosswalk, the price review or the EPA listing log. Reviews of a matching rule alone do not count. |
-
-| Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
-| --- | ---: | ---: | ---: |
-| `msrp_conflict` | 41 | 529 | 941 |
-| `range_conflict` | 16 | 879 | 616 |
-| `manually_reviewed` | 655 | 785 | 71 |
-
-Across all powertrains, 19,955 of 23,678 prices have an `exact` match, 172
-are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
-No other powertrain has a second price source, so `msrp_conflict` is
-missing there.
-
-**Price differences.** Prices disagree on 106 plug-ins. The [price review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv)
-explains 65 of them, 19 as `destination` fees, 18 as `price_date`, 16 as
-`options` and 12 as `trim` coverage. Each entry records the lowest and
-highest observed price. The build stops if those prices change, so an old
-explanation cannot hide a new difference. The other 41 stay flagged. They
-range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X
-(47915). A flag does not identify which source is wrong.
-The CarSheet common starting price is excluded because it ignores wheels
-and options by design.
-
 ## License and data reuse
 
-The code is under the [MIT License](https://github.com/jhelvy/ovs/blob/main/LICENSE.md). The vehicles table, trims
-table and dictionary are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-in the package and in every data release, including `data-2026.12.24`. You can use,
-change and share them, including commercially, if you credit Open Vehicle Specs and
-link to <https://github.com/jhelvy/ovs>.
-
-The license applies to the work done here, such as selecting, matching and
-arranging the data. It does not change the status of what came from others. EPA
-vehicle records are in the public domain, and the source files in
-[data-raw/](https://github.com/jhelvy/ovs/tree/main/data-raw/) keep their own terms.
-
-This table records those terms as checked on December 24, 2026. It is not legal advice.
-The last column counts priced plug-ins that have no other price source.
-
-| Source | What its terms say | Reading | Only price |
-| --- | --- | --- | ---: |
-| EPA vehicle table | The [EPA license](https://edg.epa.gov/EPA_Data_License.htm) puts EPA data in the public domain. | Allowed | – |
-| AFDC | The [DOE policy](https://www.energy.gov/about-us/web-policies) lets public domain information be copied and asks for credit. AFDC's own page is silent. | Allowed | 1 |
-| EV Compare | [CC0 1.0](https://evcompare.org/terms/), for any purpose. | Allowed | 34 |
-| CarSheet | No terms, license or data source on its [home page](https://carsheet.io/). It supplies 26,412 of the 26,569 trims. | Unclear | 376 |
-| EPA listing prices | Shown on a government site but [credited to Edmunds](https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=35994), whose [copyright page](https://www.edmunds.com/about/copyright.html) grants permission case by case. | Unclear | 138 |
-| Carmakers | [Porsche](https://newsroom.porsche.com/en/images-videos/porsche-newsroom-terms-and-conditions.html) offers its newsroom to journalists and bars commercial use. The others are unread. | Unclear | 21 |
-| Carscoops, Green Car Reports, Motor Authority, Electrek | Terms not read. They sit on other sites or were not found. | Unclear | 13 |
-| New York City taxi rules | Terms not read. | Unclear | 1 |
-| DriveClean | The [CARB page](https://ww2.arb.ca.gov/privacy-conditions-use) says "we ask you not to lift information from this site for placement on another website." | Asks not to | 153 |
-| InsideEVs, Motor1 | [Both](https://insideevs.com/info/terms-of-use/) [say](https://www.motor1.com/info/terms-of-use) no one may "copy or republish, in any form, any information found on this Site." | Restricted | 16 |
-| Cars.com | An undated copy of its [terms](https://live.cars.com/legal/terms/) allows one personal copy and bars republishing. | Restricted | 24 |
-| CarGurus | Its [terms](https://www.cargurus.com/about/terms-of-use) bar systematic extraction by automated tools. | Restricted | 3 |
-| Kelley Blue Book | Its [terms](https://www.kbb.com/company/terms-of-service) allow personal use only and bar automated extraction. | Restricted | 2 |
-
-The four restricted rows, plus one Ferrari listed on two of these sites, are the
-only price for 46 plug-ins. A search on December 24, 2026 confirmed 23 of those
-prices elsewhere, all at the same amount. They are in
-[price-alternatives.csv](https://github.com/jhelvy/ovs/blob/main/data-raw/price-alternatives.csv), which the build does
-not use. All current data is kept, including the 23 prices without a second source.
-
-US copyright [does not cover facts](https://supreme.justia.com/cases/federal/us/499/340/)
-such as a single price, though it can cover how a collection selects and
-arranges them. Website terms are a separate, contractual question.
+[License](license.qmd) explains how you can use the data and lists the terms of
+each source.

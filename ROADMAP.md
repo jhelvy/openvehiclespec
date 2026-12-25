@@ -266,7 +266,7 @@ supported, keep it as a listed price and leave the wheel-specific MSRP unknown.
 
 ### 6. Expose match quality and conflicting evidence
 
-- [x] Define and document the [match quality and conflict fields](vignettes/sources.qmd#match-quality-and-conflicts).
+- [x] Define and document the [match quality and conflict fields](vignettes/quality.qmd#match-quality-and-conflicts).
 
 The file gained `match_method`, `match_quality`, `msrp_type`, `msrp_n_sources`,
 `msrp_conflict`, `range_conflict` and `manually_reviewed`. All existing
@@ -399,7 +399,11 @@ quality report after each batch.
   [build instructions](data-raw/README.md) and [matching decisions](data-raw/matching.md).
 - [x] Publish the first data release, `data-2026.12.24`.
 - [x] Add the check and website [workflows](.github/workflows/).
-- [ ] Publish the website from the `gh-pages` branch.
+- [x] Publish the [website](https://jhelvy.github.io/ovs/) from the `gh-pages` branch.
+- [x] Make the website dictionary searchable and sortable.
+- [x] Add a worked example with a chart to the Get started page.
+- [x] Split Sources and methods into sources, coverage and match quality, and license.
+- [x] Add a site description, a sitemap and dataset markup for search engines.
 - [x] Include both tables in the package with help pages, and license the data under
   CC BY 4.0. The handoff kept data out of the package, but they add only 2 MB.
 
@@ -433,7 +437,7 @@ format, so adapt it as follows.
 - Data files are already in git history. Decide separately whether to stop
   committing them.
 - Use the gauge (speedometer) logo in a new color palette.
-- The [source terms](vignettes/sources.qmd#license-and-data-reuse) are now recorded. The owner
+- The [source terms](vignettes/license.qmd#terms-of-each-source) are now recorded. The owner
   prefers to keep data where terms are unclear. The owner decided to keep all
   collected data, and to keep the [23 second sources](data-raw/price-alternatives.csv)
   found for restricted prices on file. Remove nothing without asking.
