@@ -1,0 +1,14 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^data-raw$
+^altdoc$
+^docs$
+^_quarto$
+^vignettes$
+^\.github$
+^HANDOFF\.md$
+^ROADMAP\.md$
+^\.cache$
+^LICENSE\.md$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

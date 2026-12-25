@@ -1,0 +1,33 @@
+---
+title: "Data dictionary"
+---
+
+Every variable in the latest data release, with its unit and source. The names
+and definitions of EPA fields follow the
+[Find a Car web services](https://www.fueleconomy.gov/feg/ws/).
+
+EPA's own fields keep the codes EPA uses for missing values, usually 0 or -1.
+Added fields are missing instead.
+
+```{r}
+#| echo: false
+dictionary <- ovs::ovs_dictionary(refresh = TRUE, quiet = TRUE)
+dictionary[is.na(dictionary)] <- ""
+show <- function(table) {
+  knitr::kable(dictionary[dictionary$table == table, -1], row.names = FALSE)
+}
+```
+
+## Vehicles
+
+```{r}
+#| echo: false
+show("vehicles")
+```
+
+## Trims
+
+```{r}
+#| echo: false
+show("trims")
+```

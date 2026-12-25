@@ -1,5 +1,5 @@
 library(testthat)
-source("code/listings.R")
+source("data-raw/code/listings.R")
 
 prius <- tibble(
   id = 32484L, year = 2012L, make = "Toyota", model = "Prius Plug-in Hybrid",
@@ -123,7 +123,7 @@ test_that("the reviewed sources and published values resolve to the intended con
   pilot <- filter(review, batch == "pilot")
   expect_equal(n_distinct(pilot$id), 84)
   expect_true(all(str_detect(review$source_url, paste0("&id=", review$id, "(&|$)"))))
-  out <- arrow::read_parquet("data/vehicles.parquet")
+  out <- arrow::read_parquet("data-raw/output/vehicles.parquet")
   expect_setequal(listing_targets(out, "pilot")$id, pilot$id)
   bev <- filter(review, batch == "bev-review")
   targets <- listing_targets(out, "bev-review")

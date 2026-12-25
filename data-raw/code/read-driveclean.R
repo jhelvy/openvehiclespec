@@ -1,7 +1,7 @@
 # Add prices from DriveClean "Specs & Trims" pages saved in data-raw/driveclean/.
-source("code/sources.R")
-source("code/listings.R")
-source("code/driveclean.R")
+source("data-raw/code/sources.R")
+source("data-raw/code/listings.R")
+source("data-raw/code/driveclean.R")
 files <- list.files("data-raw/driveclean", "\\.html?$", full.names = TRUE)
 if (!length(files)) stop("Save pages from a browser to data-raw/driveclean/ first")
 path <- "data-raw/driveclean.csv"

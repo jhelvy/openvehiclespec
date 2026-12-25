@@ -1,0 +1,51 @@
+---
+title: "Download the data"
+---
+
+These links always give the latest release.
+
+| File | What it is |
+| --- | --- |
+| [vehicles.parquet](https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet) | One row per EPA vehicle ID |
+| [trims.parquet](https://github.com/jhelvy/openvehiclespec/releases/latest/download/trims.parquet) | One row per retail trim |
+| [dictionary.csv](https://github.com/jhelvy/openvehiclespec/releases/latest/download/dictionary.csv) | A description of every variable |
+| [manifest.json](https://github.com/jhelvy/openvehiclespec/releases/latest/download/manifest.json) | Version, size and checksums |
+
+Older versions are on the [releases page](https://github.com/jhelvy/openvehiclespec/releases), under tags that start
+with `data-`. Check the [source terms](sources.qmd#license-and-data-reuse) before
+republishing the data.
+
+## Read it without the R package
+
+::: {.panel-tabset}
+
+## Python
+
+```python
+import pandas as pd
+
+url = "https://github.com/jhelvy/openvehiclespec/releases/latest/download/"
+vehicles = pd.read_parquet(url + "vehicles.parquet")
+trims = pd.read_parquet(url + "trims.parquet")
+```
+
+## DuckDB
+
+```sql
+SELECT *
+FROM read_parquet(
+  'https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet'
+);
+```
+
+## R
+
+```r
+url <- "https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet"
+download.file(url, "vehicles.parquet", mode = "wb")
+vehicles <- nanoparquet::read_parquet("vehicles.parquet")
+```
+
+:::
+
+For a fixed version, replace `latest/download` with `download/data-2026.12.24`.

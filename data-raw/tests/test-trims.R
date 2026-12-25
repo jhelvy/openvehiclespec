@@ -1,9 +1,9 @@
-source("code/enrich.R")
-source("code/quality.R")
-source("code/trims.R")
+source("data-raw/code/enrich.R")
+source("data-raw/code/quality.R")
+source("data-raw/code/trims.R")
 
-saved <- arrow::read_parquet("data/vehicles.parquet")
-public <- arrow::read_parquet("data/trims.parquet")
+saved <- arrow::read_parquet("data-raw/output/vehicles.parquet")
+public <- arrow::read_parquet("data-raw/output/trims.parquet")
 carsheet <- arrow::read_parquet("data-raw/carsheet.parquet")
 feed <- read_evcompare()$models
 prices <- read_records("data-raw/manufacturer.csv")
@@ -96,4 +96,16 @@ test_that("a reviewed split retires the old ID for good", {
   expect_error(update_registry(rows, linked), "2/SX Touring")
   expect_error(update_registry(split, mutate(linked, successors = "OVS-000009")))
   expect_error(update_registry(bind_rows(rows, rows[1, ]), registry))
+})
+
+test_that("the dictionary describes every column in both tables", {
+  dictionary <- readr::read_csv("data-raw/dictionary.csv", show_col_types = FALSE)
+  type <- function(data) unname(vapply(data, function(x) class(x)[1], character(1)))
+  tables <- list(vehicles = saved, trims = public)
+  for (table in names(tables)) {
+    rows <- dictionary[dictionary$table == table, ]
+    expect_equal(rows$variable, names(tables[[table]]), label = table)
+    expect_equal(rows$type, type(tables[[table]]), label = table)
+  }
+  expect_false(anyNA(dictionary[c("description", "source")]))
 })

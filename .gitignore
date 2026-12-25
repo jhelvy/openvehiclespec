@@ -7,3 +7,8 @@
 
 .cache/epa-listings/
 data-raw/driveclean/
+data-raw/output/manifest.json
+
+# Website, built by altdoc
+docs/
+_quarto/
