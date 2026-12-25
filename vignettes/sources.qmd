@@ -2,7 +2,7 @@
 title: "Sources and methods"
 ---
 
-Open Vehicle Spec starts from the EPA vehicle table and adds values from other
+Open Vehicle Specs starts from the EPA vehicle table and adds values from other
 sources. [Matching decisions](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md) documents every rule and review.
 
 ## Sources and scope
@@ -140,7 +140,7 @@ and options by design.
 The code is under the [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md). The vehicles table, trims
 table and dictionary are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 in the package and in every data release, including `data-2026.12.24`. You can use,
-change and share them, including commercially, if you credit Open Vehicle Spec and
+change and share them, including commercially, if you credit Open Vehicle Specs and
 link to <https://github.com/jhelvy/openvehiclespec>.
 
 The license applies to the work done here, such as selecting, matching and

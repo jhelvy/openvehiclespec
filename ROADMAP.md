@@ -1,4 +1,4 @@
-# Open Vehicle Spec harmonization roadmap
+# Open Vehicle Specs harmonization roadmap
 
 Keep FuelEconomy.gov as the backbone, publish one file per EPA vehicle and one
 per retail trim, and make each added value traceable to its source. The
@@ -306,7 +306,7 @@ changes to the EPA population from changes to matching rules.
 identical inputs produce no changes and the first run can establish a
 baseline without a previous release.
 
-### 8. Publish trims with stable Open Vehicle Spec IDs
+### 8. Publish trims with stable Open Vehicle Specs IDs
 
 - [x] Pilot separate trim rows and choose the format.
 - [x] Publish [trims.parquet](vignettes/get-started.qmd#trims) with permanent IDs.

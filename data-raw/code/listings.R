@@ -64,7 +64,7 @@ listing_fields <- function(section, vehicle) {
 
 fetch_listing <- function(url) {
   httr2::request(url) |>
-    httr2::req_user_agent("OpenVehicleSpec (https://github.com/jhelvy/openvehiclespec)") |>
+    httr2::req_user_agent("OpenVehicleSpecs (https://github.com/jhelvy/openvehiclespec)") |>
     httr2::req_throttle(capacity = 1, fill_time_s = 1) |>
     httr2::req_timeout(30) |>
     httr2::req_perform() |>

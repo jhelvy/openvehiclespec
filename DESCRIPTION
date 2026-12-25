@@ -1,11 +1,11 @@
 Package: ovs
-Title: Open Vehicle Spec: Harmonized Vehicle Specifications Data
+Title: Open Vehicle Specs: Harmonized Vehicle Specifications Data
 Version: 0.0.0.9000
 Authors@R:
     person("John", "Helveston", email = "john.helveston@gmail.com",
            role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-2657-9191"))
-Description: Provides access to Open Vehicle Spec, a harmonized data set of
+Description: Provides access to Open Vehicle Specs, a harmonized data set of
     United States vehicle specifications that starts from the 'fueleconomy.gov' vehicle data
     and merges in other sources to add fields such as price and driving range.
     Includes one table of vehicles and one of trims. Other versions of the data can

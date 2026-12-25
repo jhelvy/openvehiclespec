@@ -1,8 +1,8 @@
 <img src="man/figures/logo.png" align="right" height="139" alt="ovs hex logo" />
 
-# Open Vehicle Spec
+# Open Vehicle Specs
 
-Open Vehicle Spec adds prices, driving range and other specifications to the US
+Open Vehicle Specs adds prices, driving range and other specifications to the US
 [FuelEconomy.gov vehicle table](https://www.fueleconomy.gov/feg/download.shtml).
 It covers 48,671 vehicles from model years 1984 to 2026 in two tables that join
 on the EPA `id`.
@@ -53,7 +53,7 @@ To rebuild the data, see the [build instructions](https://github.com/jhelvy/open
 ## License
 
 The code is under the [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md). The data are under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so credit Open Vehicle Spec
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so credit Open Vehicle Specs
 when you use them. The [license note](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse) says what
 that covers and lists the terms of each source.
 

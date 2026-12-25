@@ -51,7 +51,7 @@ shared <- c(
 writeLines(c(
   "# Written by data-raw/package-data.R from data-raw/dictionary.csv. Do not edit.",
   "",
-  "#' Vehicles in the Open Vehicle Spec data",
+  "#' Vehicles in the Open Vehicle Specs data",
   "#'",
   "#' One row per EPA vehicle ID, with every 'fueleconomy.gov' field plus prices,",
   "#' driving range and match evidence. A model can have several IDs for different",
@@ -68,7 +68,7 @@ writeLines(c(
   "#'        c(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd))",
   "\"vehicles\"",
   "",
-  "#' Trims in the Open Vehicle Spec data",
+  "#' Trims in the Open Vehicle Specs data",
   "#'",
   "#' One row per retail trim, with only what differs by trim. Join it to [vehicles]",
   "#' by `id`. The trims listed for a vehicle may be incomplete, and a vehicle with no",

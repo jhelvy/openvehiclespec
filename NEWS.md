@@ -1,5 +1,6 @@
 # ovs 0.0.0.9000
 
+* The project is now called Open Vehicle Specs. The package is still `ovs`.
 * `vehicles` and `trims` load with the package and have help pages. They hold data
   version 2026.12.24.
 * `ovs_data()`, `ovs_versions()` and `ovs_cache_clear()` download and manage other

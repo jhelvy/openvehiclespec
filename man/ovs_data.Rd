@@ -2,7 +2,7 @@
 % Please edit documentation in R/ovs_data.R
 \name{ovs_data}
 \alias{ovs_data}
-\title{Download a version of the Open Vehicle Spec data}
+\title{Download a version of the Open Vehicle Specs data}
 \usage{
 ovs_data(
   table = c("vehicles", "trims"),

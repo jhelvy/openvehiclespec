@@ -3,18 +3,18 @@
 \docType{data}
 \name{trims}
 \alias{trims}
-\title{Trims in the Open Vehicle Spec data}
+\title{Trims in the Open Vehicle Specs data}
 \format{
 A data frame with 26,569 rows and 8 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
-   \code{ovs_id} \tab  \tab Permanent ID of the trim. Unique in this table. \tab Open Vehicle Spec \cr
+   \code{ovs_id} \tab  \tab Permanent ID of the trim. Unique in this table. \tab Open Vehicle Specs \cr
    \code{id} \tab  \tab EPA vehicle ID. Joins to the vehicles table. \tab EPA \cr
    \code{trim} \tab  \tab Trim name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label. \tab First source listed \cr
    \code{msrp_usd} \tab USD \tab MSRP of the trim. Nominal, as reported. Never missing. \tab First source listed \cr
    \code{horsepower} \tab hp \tab Horsepower. \tab CarSheet \cr
    \code{curb_weight_lbs} \tab pounds \tab Curb weight. \tab CarSheet \cr
    \code{battery_kwh} \tab kWh \tab Usable battery energy. \tab EV Compare \cr
-   \code{sources} \tab  \tab Sources for the row, separated by a vertical bar. The first supplies the name and price. \tab Open Vehicle Spec \cr
+   \code{sources} \tab  \tab Sources for the row, separated by a vertical bar. The first supplies the name and price. \tab Open Vehicle Specs \cr
 }
 }
 \source{

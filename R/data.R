@@ -1,6 +1,6 @@
 # Written by data-raw/package-data.R from data-raw/dictionary.csv. Do not edit.
 
-#' Vehicles in the Open Vehicle Spec data
+#' Vehicles in the Open Vehicle Specs data
 #'
 #' One row per EPA vehicle ID, with every 'fueleconomy.gov' field plus prices,
 #' driving range and match evidence. A model can have several IDs for different
@@ -23,11 +23,11 @@
 #' `msrp_usd` | USD | MSRP if the lowest and highest matched prices are equal. Nominal, as reported, with no adjustment for inflation, fees, taxes, options or incentives. | Selected
 #' `msrp_min_usd` | USD | Lowest matched MSRP. | Selected
 #' `msrp_max_usd` | USD | Highest matched MSRP. | Selected
-#' `msrp_source` |  | Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds. | Open Vehicle Spec
+#' `msrp_source` |  | Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds. | Open Vehicle Specs
 #' `electric_range_mi` | miles | Selected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi. | EPA or CarSheet
-#' `electric_range_source` |  | Origin of electric_range_mi: epa.range, epa.rangeA or carsheet. | Open Vehicle Spec
-#' `carsheet_n` |  | Number of matching CarSheet trims. 0 if none. | Open Vehicle Spec
-#' `evcompare_n` |  | Number of matching EV Compare trims. 0 if none. | Open Vehicle Spec
+#' `electric_range_source` |  | Origin of electric_range_mi: epa.range, epa.rangeA or carsheet. | Open Vehicle Specs
+#' `carsheet_n` |  | Number of matching CarSheet trims. 0 if none. | Open Vehicle Specs
+#' `evcompare_n` |  | Number of matching EV Compare trims. 0 if none. | Open Vehicle Specs
 #' `barrels08` | barrels/year | Annual petroleum consumption for the primary fuel. A barrel is 42 gallons. Includes production and distribution. | EPA
 #' `barrelsA08` | barrels/year | Annual petroleum consumption for the second fuel. 0 if not available or not applicable. | EPA
 #' `charge120` | hours | Time to charge at 120 V. 0 if not available or not applicable. | EPA
@@ -114,7 +114,7 @@
 #' `motor_count` |  | Number of electric motors. Filled for a few makes. | Model name
 #' `wheel_size_in` | inches | Wheel diameter. Missing if EPA groups several sizes. | Model name
 #' `performance_variant` |  | TRUE if the vehicle is a performance version. Filled for a few makes. | Model name
-#' `carsheet_match` |  | Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched. | Open Vehicle Spec
+#' `carsheet_match` |  | Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched. | Open Vehicle Specs
 #' `carsheet_ids` |  | CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file. | CarSheet
 #' `carsheet_trim` |  | CarSheet trim, if the matches agree. | CarSheet
 #' `carsheet_msrp_min_usd` | USD | Lowest CarSheet MSRP. | CarSheet
@@ -154,17 +154,17 @@
 #' `epa_listing_max_usd` | USD | Highest MSRP in the FuelEconomy.gov listing. | FuelEconomy.gov, credited to Edmunds
 #' `epa_listing_electric_mi` | miles | Upper end of the electric-only range in the FuelEconomy.gov listing. | FuelEconomy.gov
 #' `listed_msrp_usd` | USD | One listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing. | Selected
-#' `listed_msrp_source` |  | Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources. | Open Vehicle Spec
+#' `listed_msrp_source` |  | Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources. | Open Vehicle Specs
 #' `total_range_mi` | miles | Total EPA range for electric vehicles and plug-in hybrids. Already includes miles on a charged battery. | EPA, derived
 #' `charge_depleting_range_mi` | miles | EPA miles before a plug-in hybrid's battery is depleted. Can include some gasoline use. | EPA, derived
 #' `all_electric_range_mi` | miles | Electric-only range. The best field for comparing electric vehicles and plug-in hybrids. Plug-in hybrids use the FuelEconomy.gov listing, then rangeA if phevBlended is FALSE. | EPA or FuelEconomy.gov
-#' `match_method` |  | How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim. | Open Vehicle Spec
-#' `match_quality` |  | exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. | Open Vehicle Spec
-#' `msrp_type` |  | trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). | Open Vehicle Spec
-#' `msrp_n_sources` |  | Number of sources that give the selected price. They are not always independent. | Open Vehicle Spec
-#' `msrp_conflict` |  | TRUE if prices disagree without an explanation. Missing if there was nothing to compare. | Open Vehicle Spec
-#' `range_conflict` |  | TRUE if a listing reports more electric-only than charge-depleting miles. Missing if there was nothing to compare. | Open Vehicle Spec
-#' `manually_reviewed` |  | TRUE if a saved record covers this vehicle. Missing if it has no price. | Open Vehicle Spec
+#' `match_method` |  | How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim. | Open Vehicle Specs
+#' `match_quality` |  | exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. | Open Vehicle Specs
+#' `msrp_type` |  | trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). | Open Vehicle Specs
+#' `msrp_n_sources` |  | Number of sources that give the selected price. They are not always independent. | Open Vehicle Specs
+#' `msrp_conflict` |  | TRUE if prices disagree without an explanation. Missing if there was nothing to compare. | Open Vehicle Specs
+#' `range_conflict` |  | TRUE if a listing reports more electric-only than charge-depleting miles. Missing if there was nothing to compare. | Open Vehicle Specs
+#' `manually_reviewed` |  | TRUE if a saved record covers this vehicle. Missing if it has no price. | Open Vehicle Specs
 #'
 #' @section License:
 #' The data are licensed under
@@ -181,7 +181,7 @@
 #'        c(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd))
 "vehicles"
 
-#' Trims in the Open Vehicle Spec data
+#' Trims in the Open Vehicle Specs data
 #'
 #' One row per retail trim, with only what differs by trim. Join it to [vehicles]
 #' by `id`. The trims listed for a vehicle may be incomplete, and a vehicle with no
@@ -192,14 +192,14 @@
 #'
 #' Variable | Unit | Description | Source
 #' -------- | ---- | ----------- | ------
-#' `ovs_id` |  | Permanent ID of the trim. Unique in this table. | Open Vehicle Spec
+#' `ovs_id` |  | Permanent ID of the trim. Unique in this table. | Open Vehicle Specs
 #' `id` |  | EPA vehicle ID. Joins to the vehicles table. | EPA
 #' `trim` |  | Trim name from the first source listed. Manufacturer and EV Compare names drop a repeated model name or final drive label. | First source listed
 #' `msrp_usd` | USD | MSRP of the trim. Nominal, as reported. Never missing. | First source listed
 #' `horsepower` | hp | Horsepower. | CarSheet
 #' `curb_weight_lbs` | pounds | Curb weight. | CarSheet
 #' `battery_kwh` | kWh | Usable battery energy. | EV Compare
-#' `sources` |  | Sources for the row, separated by a vertical bar. The first supplies the name and price. | Open Vehicle Spec
+#' `sources` |  | Sources for the row, separated by a vertical bar. The first supplies the name and price. | Open Vehicle Specs
 #'
 #' @section License:
 #' The data are licensed under
