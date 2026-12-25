@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Download the data – Open Vehicle Spec</title>
+<title>Download the data – Open Vehicle Specs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -295,7 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Open Vehicle Spec</span>
+    <span class="navbar-title">Open Vehicle Specs</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -304,7 +304,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/jhelvy/openvehiclespec"> <i class="bi bi-github" role="img" aria-label="Open Vehicle Spec on GitHub">
+    <a class="nav-link" href="https://github.com/jhelvy/ovs"> <i class="bi bi-github" role="img" aria-label="Open Vehicle Specs on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -470,24 +470,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet">vehicles.parquet</a></td>
+<td><a href="https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet">vehicles.parquet</a></td>
 <td>One row per EPA vehicle ID</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/jhelvy/openvehiclespec/releases/latest/download/trims.parquet">trims.parquet</a></td>
+<td><a href="https://github.com/jhelvy/ovs/releases/latest/download/trims.parquet">trims.parquet</a></td>
 <td>One row per retail trim</td>
 </tr>
 <tr class="odd">
-<td><a href="https://github.com/jhelvy/openvehiclespec/releases/latest/download/dictionary.csv">dictionary.csv</a></td>
+<td><a href="https://github.com/jhelvy/ovs/releases/latest/download/dictionary.csv">dictionary.csv</a></td>
 <td>A description of every variable</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/jhelvy/openvehiclespec/releases/latest/download/manifest.json">manifest.json</a></td>
+<td><a href="https://github.com/jhelvy/ovs/releases/latest/download/manifest.json">manifest.json</a></td>
 <td>Version, size and checksums</td>
 </tr>
 </tbody>
 </table>
-<p>Older versions are on the <a href="https://github.com/jhelvy/openvehiclespec/releases">releases page</a>, under tags that start with <code>data-</code>. The data are under <a href="../vignettes/sources.html#license-and-data-reuse">CC BY 4.0</a>.</p>
+<p>Older versions are on the <a href="https://github.com/jhelvy/ovs/releases">releases page</a>, under tags that start with <code>data-</code>. The data are under <a href="../vignettes/sources.html#license-and-data-reuse">CC BY 4.0</a>.</p>
 <section id="read-it-without-the-r-package" class="level2">
 <h2 class="anchored" data-anchor-id="read-it-without-the-r-package">Read it without the R package</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
@@ -496,18 +496,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://github.com/jhelvy/openvehiclespec/releases/latest/download/"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://github.com/jhelvy/ovs/releases/latest/download/"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>vehicles <span class="op">=</span> pd.read_parquet(url <span class="op">+</span> <span class="st">"vehicles.parquet"</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>trims <span class="op">=</span> pd.read_parquet(url <span class="op">+</span> <span class="st">"trims.parquet"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> read_parquet(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">'https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet'</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">'https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet'</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"vehicles.parquet"</span>, <span class="at">mode =</span> <span class="st">"wb"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>vehicles <span class="ot">&lt;-</span> nanoparquet<span class="sc">::</span><span class="fu">read_parquet</span>(<span class="st">"vehicles.parquet"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>

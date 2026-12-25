@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Open Vehicle Spec</title>
+<title>Open Vehicle Specs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -295,7 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Open Vehicle Spec</span>
+    <span class="navbar-title">Open Vehicle Specs</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -304,7 +304,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/jhelvy/openvehiclespec"> <i class="bi bi-github" role="img" aria-label="Open Vehicle Spec on GitHub">
+    <a class="nav-link" href="https://github.com/jhelvy/ovs"> <i class="bi bi-github" role="img" aria-label="Open Vehicle Specs on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -433,7 +433,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#open-vehicle-spec" id="toc-open-vehicle-spec" class="nav-link active" data-scroll-target="#open-vehicle-spec">Open Vehicle Spec</a>
+  <li><a href="#open-vehicle-specs" id="toc-open-vehicle-specs" class="nav-link active" data-scroll-target="#open-vehicle-specs">Open Vehicle Specs</a>
   <ul class="collapse">
   <li><a href="#use-it-in-r" id="toc-use-it-in-r" class="nav-link" data-scroll-target="#use-it-in-r">Use it in R</a></li>
   <li><a href="#use-it-in-python" id="toc-use-it-in-python" class="nav-link" data-scroll-target="#use-it-in-python">Use it in Python</a></li>
@@ -451,9 +451,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><img src="man/figures/logo.png" align="right" height="139" alt="ovs hex logo"></p>
-<section id="open-vehicle-spec" class="level1">
-<h1>Open Vehicle Spec</h1>
-<p>Open Vehicle Spec adds prices, driving range and other specifications to the US <a href="https://www.fueleconomy.gov/feg/download.shtml">FuelEconomy.gov vehicle table</a>. It covers 48,671 vehicles from model years 1984 to 2026 in two tables that join on the EPA <code>id</code>.</p>
+<section id="open-vehicle-specs" class="level1">
+<h1>Open Vehicle Specs</h1>
+<p>Open Vehicle Specs adds prices, driving range and other specifications to the US <a href="https://www.fueleconomy.gov/feg/download.shtml">FuelEconomy.gov vehicle table</a>. It covers 48,671 vehicles from model years 1984 to 2026 in two tables that join on the EPA <code>id</code>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -464,12 +464,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet">vehicles.parquet</a></td>
+<td><a href="https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet">vehicles.parquet</a></td>
 <td>EPA vehicle ID</td>
 <td>Every EPA field, plus prices, range and match evidence</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/jhelvy/openvehiclespec/releases/latest/download/trims.parquet">trims.parquet</a></td>
+<td><a href="https://github.com/jhelvy/ovs/releases/latest/download/trims.parquet">trims.parquet</a></td>
 <td>Retail trim</td>
 <td>Only what differs by trim, such as name, MSRP and horsepower</td>
 </tr>
@@ -479,7 +479,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="use-it-in-r" class="level2">
 <h2 class="anchored" data-anchor-id="use-it-in-r">Use it in R</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"jhelvy/openvehiclespec"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"jhelvy/ovs"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ovs)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(vehicles)</span>
@@ -491,7 +491,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>vehicles <span class="op">=</span> pd.read_parquet(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://github.com/jhelvy/openvehiclespec/releases/latest/download/vehicles.parquet"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://github.com/jhelvy/ovs/releases/latest/download/vehicles.parquet"</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="what-to-know-first" class="level2">
@@ -501,12 +501,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Trims are incomplete.</strong> 26,569 trims cover 13,894 vehicles.</li>
 <li><strong>Recent years are thin.</strong> The EPA records are from August 13, 2025.</li>
 </ul>
-<p><a href="https://jhelvy.github.io/openvehiclespec/vignettes/get-started.html">Get started</a> shows how to use both tables, and <a href="https://jhelvy.github.io/openvehiclespec/vignettes/sources.html">Sources and methods</a> explains where each value comes from. To rebuild the data, see the <a href="https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/README.md">build instructions</a>.</p>
+<p><a href="https://jhelvy.github.io/ovs/vignettes/get-started.html">Get started</a> shows how to use both tables, and <a href="https://jhelvy.github.io/ovs/vignettes/sources.html">Sources and methods</a> explains where each value comes from. To rebuild the data, see the <a href="https://github.com/jhelvy/ovs/blob/main/data-raw/README.md">build instructions</a>.</p>
 </section>
 <section id="license" class="level2">
 <h2 class="anchored" data-anchor-id="license">License</h2>
-<p>The code is under the <a href="https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md">MIT License</a>. The data are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, so credit Open Vehicle Spec when you use them. The <a href="https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse">license note</a> says what that covers and lists the terms of each source.</p>
-<p>Found a wrong value or have a source to suggest? <a href="https://github.com/jhelvy/openvehiclespec/issues">Open an issue</a>.</p>
+<p>The code is under the <a href="https://github.com/jhelvy/ovs/blob/main/LICENSE.md">MIT License</a>. The data are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, so credit Open Vehicle Specs when you use them. The <a href="https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse">license note</a> says what that covers and lists the terms of each source.</p>
+<p>Found a wrong value or have a source to suggest? <a href="https://github.com/jhelvy/ovs/issues">Open an issue</a>.</p>
 
 
 </section>
