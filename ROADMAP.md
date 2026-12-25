@@ -4,7 +4,7 @@ Keep FuelEconomy.gov as the backbone, publish one file per EPA vehicle and one
 per retail trim, and make each added value traceable to its source. The
 [sources page](vignettes/sources.qmd) describes the current data. This plan describes proposed changes.
 
-**Steps 2–8 are complete. Step 10 is under way.** Step 9 stays open for the remaining
+**Steps 2–8 and 10 are complete.** Step 9 stays open for the remaining
 gaps, and step 1 still needs live EPA access.
 Work through one step at a time. Check it off after
 testing the change, reviewing the affected EPA IDs and documenting the
@@ -43,7 +43,8 @@ inflate coverage.
 - [x] Add a [repeatable collector](data-raw/README.md#collect-individual-epa-listings) and test the original 84 PHEVs missing both fields.
 - [x] Review the remaining PHEV gaps and record the [source pages and exceptions](data-raw/epa-listings-review.csv).
 - [x] Review the 553 BEVs from model year 2010 onward without MSRP bounds.
-- [ ] Verify live HTML against the pilot and BEV review, then expand to the other powertrains.
+- [x] Expand to the other powertrains with archived listings.
+- [ ] Verify live HTML against the pilot, the BEV review and the archived listings.
 
 **December 22, 2026 progress.** The [PHEV review](data-raw/matching.md#phev-listing-review-on-december-22-2026)
 expanded the extract from 156 to 462 IDs. The archived EPA rows and all
@@ -80,6 +81,11 @@ include 254 BEVs and 36 PHEVs. Direct downloads still fail at DNS resolution.
 On December 24, 2026 FuelEconomy.gov resolved again but returned a 503
 maintenance page for listings, the CSV download and web services. Retry
 `Rscript data-raw/code/collect-listings.R pilot 5` once the site is back.
+
+On December 25, 2026 we read [archived copies](data-raw/matching.md#archived-epa-listings-on-december-25-2026)
+of the listings instead. They filled 4,493 prices for other powertrains, so 92% of
+vehicles from 2010 onward now have one. What remains is the live check and the
+listings that had no archived page or price.
 
 First check for a bulk source or documented endpoint with MSRP bounds and
 electric-only range. If needed, fetch [individual pages by EPA ID](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484).

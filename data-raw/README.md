@@ -139,6 +139,21 @@ The first live run also checks IDs collected from indexed pages.
 Check the extract before running the offline build and tests. The collector
 does not modify the public Parquet file.
 
+### Archived listings
+
+When the site is down, copies of its pages are in the
+[End of Term Web Archive](https://eotarchive.org/data/). This fills prices that are
+missing after a build, for vehicles from model year 2010 onward other than plug-ins:
+
+```sh
+Rscript data-raw/code/collect-archived-listings.R
+```
+
+It takes about two minutes and adds rows to [epa-listings.csv](epa-listings.csv) and
+[epa-listings-archive.csv](epa-listings-archive.csv), which records the page behind each
+price. It never changes an existing row. Look for implausible prices, then build and test.
+See the [review](matching.md#archived-epa-listings-on-december-25-2026).
+
 ## Add DriveClean prices
 
 DriveClean's Specs & Trims pages list every version of a model for one year.
