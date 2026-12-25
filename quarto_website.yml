@@ -2,8 +2,17 @@ project:
   type: website
   output-dir: ../docs/
 
+# Search engines show this. Pages in vignettes/ set their own.
+description-meta: &description >-
+  Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.
+
 website:
   title: "Open Vehicle Specs"
+  description: *description
+  site-url: $ALTDOC_PACKAGE_URL
+  open-graph: true
+  image: man/figures/logo.png
+  favicon: man/figures/logo.png
   navbar:
     search: true
     right:
@@ -11,7 +20,6 @@ website:
         href: $ALTDOC_PACKAGE_URL_GITHUB
         aria-label: Open Vehicle Specs on GitHub
   sidebar:
-    collapse-level: 1
     contents:
       - text: Home
         file: index.md
@@ -20,12 +28,16 @@ website:
           - vignettes/download.qmd
           - vignettes/dictionary.qmd
           - vignettes/sources.qmd
+          - vignettes/quality.qmd
+          - vignettes/license.qmd
       - section: "R package"
         contents:
-          - vignettes/get-started.qmd
+          # altdoc drops a page listed on its own unless it has text and file
+          - text: Get started in R
+            file: vignettes/get-started.qmd
+          - text: Package news
+            file: $ALTDOC_NEWS
       - section: $ALTDOC_MAN_BLOCK
-      - text: Package news
-        file: $ALTDOC_NEWS
 
 format:
   html:

@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="How to filter, join and chart US vehicle prices, trims and electric range in R with the ovs package.">
 
 <title>Get started in R – Open Vehicle Specs</title>
 <style>
@@ -71,6 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../man/figures/logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -115,6 +117,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
+<meta property="og:title" content="Get started in R – Open Vehicle Specs">
+<meta property="og:description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.">
+<meta property="og:image" content="https://jhelvy.github.io/ovs/vignettes/get-started_files/figure-html/unnamed-chunk-6-1.png">
+<meta property="og:site_name" content="Open Vehicle Specs">
+<meta property="og:image:alt" content="Median electric range by model year, 2012 to 2025. Other makes rise from 76 to about 290 miles. Tesla rises from 265 to 325 miles.">
+<meta property="og:image:height" content="960">
+<meta property="og:image:width" content="1536">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -321,7 +330,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Get started in R</li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../vignettes/get-started.html">R package</a></li><li class="breadcrumb-item"><a href="../vignettes/get-started.html">Get started in R</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -341,10 +350,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/download.html" class="sidebar-item-text sidebar-link">
@@ -360,25 +369,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/sources.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sources and methods</span></a>
+ <span class="menu-text">Sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coverage and match quality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-2-label">R package</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/get-started.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Get started in R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../NEWS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Package news</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../man/ovs_cache_clear.html" class="sidebar-item-text sidebar-link">
@@ -417,12 +450,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../NEWS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Package news</span></a>
-  </div>
-</li>
     </ul>
     </div>
 </nav>
@@ -435,6 +462,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#vehicles" id="toc-vehicles" class="nav-link active" data-scroll-target="#vehicles">Vehicles</a></li>
   <li><a href="#trims" id="toc-trims" class="nav-link" data-scroll-target="#trims">Trims</a></li>
+  <li><a href="#example-electric-range-by-model-year" id="toc-example-electric-range-by-model-year" class="nav-link" data-scroll-target="#example-electric-range-by-model-year">Example: electric range by model year</a></li>
   <li><a href="#look-up-a-variable" id="toc-look-up-a-variable" class="nav-link" data-scroll-target="#look-up-a-variable">Look up a variable</a></li>
   <li><a href="#use-another-data-version" id="toc-use-another-data-version" class="nav-link" data-scroll-target="#use-another-data-version">Use another data version</a></li>
   <li><a href="#manage-the-cache" id="toc-manage-the-cache" class="nav-link" data-scroll-target="#manage-the-cache">Manage the cache</a></li>
@@ -445,7 +473,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../vignettes/get-started.html">R package</a></li><li class="breadcrumb-item"><a href="../vignettes/get-started.html">Get started in R</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Get started in R</h1>
 </div>
@@ -466,105 +494,379 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>Install the package. Both tables load with it.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"jhelvy/ovs"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ovs)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(vehicles)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(trims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"jhelvy/ovs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The examples on this page also use dplyr.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ovs)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <section id="vehicles" class="level2">
 <h2 class="anchored" data-anchor-id="vehicles">Vehicles</h2>
 <p>Each row is one EPA vehicle ID. A model can have several IDs for different engines, transmissions, wheel sizes or other configurations.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>vehicles <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">subset</span>(id <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">47809</span>, <span class="dv">48370</span>),</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>         <span class="fu">c</span>(id, year, make, model, electric_range_mi, msrp_usd, msrp_min_usd, msrp_max_usd))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<table class="caption-top table">
+<p>Use <code>filter()</code> to pick rows and <code>select()</code> to pick columns. These are the 2025 electric vehicles with at least 300 miles of range and a price under $50,000:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>vehicles <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    year <span class="sc">==</span> <span class="dv">2025</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    powertrain <span class="sc">==</span> <span class="st">"bev"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    all_electric_range_mi <span class="sc">&gt;=</span> <span class="dv">300</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    msrp_min_usd <span class="sc">&lt;</span> <span class="dv">50000</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, make, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd) <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(msrp_min_usd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 11%">
+<col style="width: 26%">
+<col style="width: 25%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>EPA ID</th>
-<th>Model</th>
-<th style="text-align: right;">Electric miles</th>
-<th style="text-align: right;">MSRP in US dollars</th>
+<th style="text-align: right;">id</th>
+<th style="text-align: left;">make</th>
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">all_electric_range_mi</th>
+<th style="text-align: right;">msrp_min_usd</th>
+<th style="text-align: right;">msrp_max_usd</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>47809</td>
-<td>2024 Acura ZDX RWD</td>
-<td style="text-align: right;">313</td>
-<td style="text-align: right;">64,500</td>
+<td style="text-align: right;">48697</td>
+<td style="text-align: left;">Chevrolet</td>
+<td style="text-align: left;">Equinox EV FWD</td>
+<td style="text-align: right;">319</td>
+<td style="text-align: right;">33600</td>
+<td style="text-align: right;">43400</td>
 </tr>
 <tr class="even">
-<td>48370</td>
-<td>2025 Kia Niro Electric</td>
-<td style="text-align: right;">253</td>
-<td style="text-align: right;">39,600–44,600</td>
+<td style="text-align: right;">48765</td>
+<td style="text-align: left;">Tesla</td>
+<td style="text-align: left;">Model 3 Long Range RWD</td>
+<td style="text-align: right;">363</td>
+<td style="text-align: right;">42490</td>
+<td style="text-align: right;">42490</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">48771</td>
+<td style="text-align: left;">Tesla</td>
+<td style="text-align: left;">Model Y Long Range RWD</td>
+<td style="text-align: right;">337</td>
+<td style="text-align: right;">44990</td>
+<td style="text-align: right;">44990</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">49097</td>
+<td style="text-align: left;">Kia</td>
+<td style="text-align: left;">EV6 Long Range RWD</td>
+<td style="text-align: right;">319</td>
+<td style="text-align: right;">46200</td>
+<td style="text-align: right;">54200</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">49091</td>
+<td style="text-align: left;">Honda</td>
+<td style="text-align: left;">Prologue FWD</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">47400</td>
+<td style="text-align: right;">47400</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">48764</td>
+<td style="text-align: left;">Tesla</td>
+<td style="text-align: left;">Model 3 Long Range AWD</td>
+<td style="text-align: right;">346</td>
+<td style="text-align: right;">47490</td>
+<td style="text-align: right;">47490</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">49069</td>
+<td style="text-align: left;">Chevrolet</td>
+<td style="text-align: left;">Blazer EV FWD</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">49900</td>
+<td style="text-align: right;">49900</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</div>
+<p><code>msrp_min_usd</code> and <code>msrp_max_usd</code> are the lowest and highest prices found for a vehicle. <code>msrp_usd</code> has a value only when the two are equal:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>vehicles <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(id <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">47809</span>, <span class="dv">48370</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, year, make, model, msrp_usd, msrp_min_usd, msrp_max_usd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 21%">
+<col style="width: 13%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">id</th>
+<th style="text-align: right;">year</th>
+<th style="text-align: left;">make</th>
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">msrp_usd</th>
+<th style="text-align: right;">msrp_min_usd</th>
+<th style="text-align: right;">msrp_max_usd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">47809</td>
+<td style="text-align: right;">2024</td>
+<td style="text-align: left;">Acura</td>
+<td style="text-align: left;">ZDX RWD</td>
+<td style="text-align: right;">64500</td>
+<td style="text-align: right;">64500</td>
+<td style="text-align: right;">64500</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">48370</td>
+<td style="text-align: right;">2025</td>
+<td style="text-align: left;">Kia</td>
+<td style="text-align: left;">Niro Electric</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">39600</td>
+<td style="text-align: right;">44600</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
 <p>Two EV Compare trims reference the Kia’s EPA ID. The file keeps both prices as bounds and leaves <code>msrp_usd</code> empty. The bounds describe the observed candidates. They may miss other trims. Even a single price can come from just one observed candidate, so check the source IDs before using it as a trim price.</p>
 <p>If the bounds are missing, <code>listed_msrp_usd</code> may have a starting price.</p>
 </section>
 <section id="trims" class="level2">
 <h2 class="anchored" data-anchor-id="trims">Trims</h2>
-<p>Each row is one retail trim. Join the trims to the vehicles by <code>id</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>trims <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">subset</span>(id <span class="sc">==</span> <span class="dv">48666</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">merge</span>(vehicles[<span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"year"</span>, <span class="st">"make"</span>, <span class="st">"model"</span>)], <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<table class="caption-top table">
+<p>Each row is one retail trim. Join the trims to the vehicles by <code>id</code>. Both tables have an <code>msrp_usd</code> column, so select the vehicle columns you need first.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>trims <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(id <span class="sc">==</span> <span class="dv">48666</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    vehicles <span class="sc">|&gt;</span> <span class="fu">select</span>(id, year, make, model),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"id"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(ovs_id, id, year, make, model, trim, msrp_usd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 17%">
-<col style="width: 23%">
-<col style="width: 17%">
-<col style="width: 23%">
-<col style="width: 17%">
+<col style="width: 16%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 29%">
+<col style="width: 16%">
+<col style="width: 13%">
 </colgroup>
 <thead>
 <tr class="header">
-<th><code>ovs_id</code></th>
-<th style="text-align: right;"><code>id</code></th>
-<th><code>trim</code></th>
-<th style="text-align: right;"><code>msrp_usd</code></th>
-<th>Vehicle</th>
+<th style="text-align: left;">ovs_id</th>
+<th style="text-align: right;">id</th>
+<th style="text-align: right;">year</th>
+<th style="text-align: left;">make</th>
+<th style="text-align: left;">model</th>
+<th style="text-align: left;">trim</th>
+<th style="text-align: right;">msrp_usd</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>OVS-024672</td>
+<td style="text-align: left;">OVS-024672</td>
 <td style="text-align: right;">48666</td>
-<td>EX</td>
-<td style="text-align: right;">34,490</td>
-<td>2025 Kia Niro Plug-in Hybrid</td>
+<td style="text-align: right;">2025</td>
+<td style="text-align: left;">Kia</td>
+<td style="text-align: left;">Niro Plug-in Hybrid</td>
+<td style="text-align: left;">EX</td>
+<td style="text-align: right;">34490</td>
 </tr>
 <tr class="even">
-<td>OVS-024673</td>
+<td style="text-align: left;">OVS-024673</td>
 <td style="text-align: right;">48666</td>
-<td>SX Touring</td>
-<td style="text-align: right;">40,790</td>
-<td>2025 Kia Niro Plug-in Hybrid</td>
+<td style="text-align: right;">2025</td>
+<td style="text-align: left;">Kia</td>
+<td style="text-align: left;">Niro Plug-in Hybrid</td>
+<td style="text-align: left;">SX Touring</td>
+<td style="text-align: right;">40790</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</div>
 <p>A vehicle is listed when one source names every trim it links to that EPA ID without repeating a label. Manufacturer prices come first, then EV Compare, then CarSheet. CarSheet must also match EPA’s ratings exactly, and no other EPA ID can claim any of its trims. A second source adds values only when its trim name matches.</p>
 <ul>
 <li><strong>The list may be incomplete.</strong> A vehicle with one listed trim can have others.</li>
 <li><strong>A vehicle with no trims is unresolved</strong>, not trimless. The 2021 AMG GT Coupe (43518) and Roadster (43521) both match the Base coupe, so neither can claim it. Use the price bounds in the vehicle file.</li>
 <li><strong>Range is in the vehicle file.</strong> EPA rates range by ID, so a trim with a different rating normally has its own ID.</li>
-<li><strong>Prices keep the vehicle file’s source order.</strong> The lowest and highest trim prices equal <code>msrp_min_usd</code> and <code>msrp_max_usd</code>. Known <a href="../vignettes/sources.html#match-quality-and-conflicts">price differences</a>, such as delivery fees in some EV Compare prices, apply here too.</li>
+<li><strong>Prices keep the vehicle file’s source order.</strong> The lowest and highest trim prices equal <code>msrp_min_usd</code> and <code>msrp_max_usd</code>. Known <a href="../vignettes/quality.html#price-differences">price differences</a>, such as delivery fees in some EV Compare prices, apply here too.</li>
 </ul>
 <p>Each <code>ovs_id</code> is permanent and is never reused.</p>
 </section>
+<section id="example-electric-range-by-model-year" class="level2">
+<h2 class="anchored" data-anchor-id="example-electric-range-by-model-year">Example: electric range by model year</h2>
+<p>How has the range of electric vehicles changed, and have other makes caught up with Tesla? Label each vehicle, then find the median range in each model year.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>bevs <span class="ot">&lt;-</span> vehicles <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(powertrain <span class="sc">==</span> <span class="st">"bev"</span>, year <span class="sc">&gt;=</span> <span class="dv">2012</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">if_else</span>(make <span class="sc">==</span> <span class="st">"Tesla"</span>, <span class="st">"Tesla"</span>, <span class="st">"Other makes"</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>median_range <span class="ot">&lt;-</span> bevs <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(group, year) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">range_mi =</span> <span class="fu">median</span>(all_electric_range_mi),</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>median_range <span class="sc">|&gt;</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2012</span>, <span class="dv">2016</span>, <span class="dv">2020</span>, <span class="dv">2025</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">group</th>
+<th style="text-align: right;">year</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">range_mi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Other makes</td>
+<td style="text-align: right;">2012</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">76.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other makes</td>
+<td style="text-align: right;">2016</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">83.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other makes</td>
+<td style="text-align: right;">2020</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">203.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other makes</td>
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">304</td>
+<td style="text-align: right;">288.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tesla</td>
+<td style="text-align: right;">2012</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">265.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tesla</td>
+<td style="text-align: right;">2016</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">255.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tesla</td>
+<td style="text-align: right;">2020</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">315.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tesla</td>
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">325.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Plot every vehicle as a dot and the medians as lines. The chart uses ggplot2 and cowplot.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cowplot)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(median_range, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> range_mi, <span class="at">color =</span> group)) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> bevs,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">y =</span> all_electric_range_mi),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">1</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> median_range <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="fu">max</span>(year)),</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> group),</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">nudge_x =</span> <span class="fl">0.4</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2012</span>, <span class="dv">2024</span>, <span class="dv">2</span>),</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="fl">0.2</span>))</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Other makes"</span> <span class="ot">=</span> <span class="st">"#2171B5"</span>, <span class="st">"Tesla"</span> <span class="ot">=</span> <span class="st">"#CB181D"</span>)) <span class="sc">+</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Model year"</span>,</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Electric range (miles)"</span>,</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Other makes are closing the range gap with Tesla"</span>,</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Median range of battery electric vehicles. Each dot is one EPA vehicle ID."</span>,</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Data source: Open Vehicle Specs"</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal_grid</span>() <span class="sc">+</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="cn">NA</span>)</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="get-started_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" alt="Median electric range by model year, 2012 to 2025. Other makes rise from 76 to about 290 miles. Tesla rises from 265 to 325 miles." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The median for other makes rose from 76 miles in 2012 to about 290 in 2025, and the gap with Tesla shrank from 189 miles to about 37.</p>
+<ul>
+<li><strong>Check who is in each group.</strong> Tesla has 18 of the 31 electric vehicles in
+<ol start="2016" type="1">
+<li>One median for all makes would jump from 90 to 218 miles that year, even though the median for other makes barely changed.</li>
+</ol></li>
+<li><strong>These are not sales figures.</strong> Each EPA ID counts once, so a model with many versions counts more than a popular model with few.</li>
+</ul>
+</section>
 <section id="look-up-a-variable" class="level2">
 <h2 class="anchored" data-anchor-id="look-up-a-variable">Look up a variable</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>?vehicles</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>?trims</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>?vehicles</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>?trims</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>ovs_dictionary()</code> gives the same definitions as a data frame.</p>
 </section>
 <section id="use-another-data-version" class="level2">
 <h2 class="anchored" data-anchor-id="use-another-data-version">Use another data version</h2>
 <p>The packaged tables change when you update the package. To see which version you have, use <code>attr(vehicles, "ovs_version")</code>. <code>ovs_data()</code> downloads the latest release, or the version you name. For a paper or report, name the version so the results stay the same.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ovs_versions</span>()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>vehicles <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="at">version =</span> <span class="st">"2026.12.24"</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>trims <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="st">"trims"</span>, <span class="at">version =</span> <span class="st">"2026.12.24"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ovs_versions</span>()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>vehicles <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="at">version =</span> <span class="st">"2026.12.24"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>trims <span class="ot">&lt;-</span> <span class="fu">ovs_data</span>(<span class="st">"trims"</span>, <span class="at">version =</span> <span class="st">"2026.12.24"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="manage-the-cache" class="level2">
 <h2 class="anchored" data-anchor-id="manage-the-cache">Manage the cache</h2>
@@ -695,7 +997,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/jhelvy\.github\.io\/ovs\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

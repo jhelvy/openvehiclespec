@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Open data on US vehicle prices, electric range, fuel economy and other specifications for model years 1984 to 2026, as an R package and Parquet files.">
 
 <title>vehicles – Open Vehicle Specs</title>
 <style>
@@ -71,6 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../man/figures/logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -115,6 +117,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
+<meta property="og:title" content="Open Vehicle Specs">
+<meta property="og:image" content="https://jhelvy.github.io/ovs/man/figures/logo.png">
+<meta property="og:site_name" content="Open Vehicle Specs">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="1039">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -341,10 +348,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/download.html" class="sidebar-item-text sidebar-link">
@@ -360,25 +367,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/sources.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sources and methods</span></a>
+ <span class="menu-text">Sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coverage and match quality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-2-label">R package</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/get-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Get started in R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../NEWS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Package news</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../man/ovs_cache_clear.html" class="sidebar-item-text sidebar-link">
@@ -417,12 +448,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../NEWS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Package news</span></a>
-  </div>
-</li>
     </ul>
     </div>
 </nav>
@@ -2531,7 +2556,7 @@ Open Vehicle Specs
 </section>
 <section id="license" class="level3">
 <h3 class="anchored" data-anchor-id="license">License</h3>
-<p>The data are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. EPA records are in the public domain. See the <a href="https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse">source terms</a>.</p>
+<p>The data are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. EPA records are in the public domain. See the <a href="https://jhelvy.github.io/ovs/vignettes/license.html">source terms</a>.</p>
 </section>
 <section id="source" class="level3">
 <h3 class="anchored" data-anchor-id="source">Source</h3>
@@ -2546,31 +2571,34 @@ Open Vehicle Specs
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"ovs"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(vehicles, year <span class="sc">==</span> <span class="dv">2025</span> <span class="sc">&amp;</span> make <span class="sc">==</span> <span class="st">"Kia"</span> <span class="sc">&amp;</span> powertrain <span class="sc">==</span> <span class="st">"bev"</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">c</span>(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>vehicles <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2025</span>, make <span class="sc">==</span> <span class="st">"Kia"</span>, powertrain <span class="sc">==</span> <span class="st">"bev"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, model, all_electric_range_mi, msrp_min_usd, msrp_max_usd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>         id                               model all_electric_range_mi
-42184 48366                  EV9 Long Range RWD                   304
-42185 48367              EV9 Standard Range RWD                   230
-42186 48368                  EV9 Long Range AWD                   280
-42187 48369          EV9 Long Range AWD GT-Line                   270
-42189 48370                       Niro Electric                   253
-42989 49094                          EV6 AWD GT                   231
-42990 49095 EV6 Long Range AWD (19 inch Wheels)                   295
-42991 49096 EV6 Long Range AWD (20 inch Wheels)                   270
-42992 49097                  EV6 Long Range RWD                   319
-42993 49098              EV6 Standard Range RWD                   237
-      msrp_min_usd msrp_max_usd
-42184        59900        59900
-42185        54900        54900
-42186        63900        69900
-42187        73900        73900
-42189        39600        44600
-42989        63800        63800
-42990        50300        54300
-42991        58900        58900
-42992        46200        54200
-42993        42900        42900</code></pre>
+<pre><code>      id                               model all_electric_range_mi msrp_min_usd
+1  48366                  EV9 Long Range RWD                   304        59900
+2  48367              EV9 Standard Range RWD                   230        54900
+3  48368                  EV9 Long Range AWD                   280        63900
+4  48369          EV9 Long Range AWD GT-Line                   270        73900
+5  48370                       Niro Electric                   253        39600
+6  49094                          EV6 AWD GT                   231        63800
+7  49095 EV6 Long Range AWD (19 inch Wheels)                   295        50300
+8  49096 EV6 Long Range AWD (20 inch Wheels)                   270        58900
+9  49097                  EV6 Long Range RWD                   319        46200
+10 49098              EV6 Standard Range RWD                   237        42900
+   msrp_max_usd
+1         59900
+2         54900
+3         69900
+4         73900
+5         44600
+6         63800
+7         54300
+8         58900
+9         54200
+10        42900</code></pre>
 </div>
 </div>
 
@@ -2700,7 +2728,7 @@ Open Vehicle Specs
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/jhelvy\.github\.io\/ovs\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
