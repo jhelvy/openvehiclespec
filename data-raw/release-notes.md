@@ -8,4 +8,4 @@ First data release.
 
 The EPA records are from August 13, 2025. The other sources were saved in
 September and December 2026. The data are under
-[CC BY 4.0](https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse).
+[CC BY 4.0](https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse).

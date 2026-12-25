@@ -3,7 +3,7 @@
 \docType{data}
 \name{vehicles}
 \alias{vehicles}
-\title{Vehicles in the Open Vehicle Spec data}
+\title{Vehicles in the Open Vehicle Specs data}
 \format{
 A data frame with 48,671 rows and 150 columns.\tabular{llll}{
    Variable \tab Unit \tab Description \tab Source \cr
@@ -15,11 +15,11 @@ A data frame with 48,671 rows and 150 columns.\tabular{llll}{
    \code{msrp_usd} \tab USD \tab MSRP if the lowest and highest matched prices are equal. Nominal, as reported, with no adjustment for inflation, fees, taxes, options or incentives. \tab Selected \cr
    \code{msrp_min_usd} \tab USD \tab Lowest matched MSRP. \tab Selected \cr
    \code{msrp_max_usd} \tab USD \tab Highest matched MSRP. \tab Selected \cr
-   \code{msrp_source} \tab  \tab Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds. \tab Open Vehicle Spec \cr
+   \code{msrp_source} \tab  \tab Source of the price bounds: manufacturer, evcompare, carsheet or epa_listing, in that order of preference. Missing if there are no bounds. \tab Open Vehicle Specs \cr
    \code{electric_range_mi} \tab miles \tab Selected electric range. Can be charge-depleting miles for a plug-in hybrid. To compare vehicles use all_electric_range_mi. \tab EPA or CarSheet \cr
-   \code{electric_range_source} \tab  \tab Origin of electric_range_mi: epa.range, epa.rangeA or carsheet. \tab Open Vehicle Spec \cr
-   \code{carsheet_n} \tab  \tab Number of matching CarSheet trims. 0 if none. \tab Open Vehicle Spec \cr
-   \code{evcompare_n} \tab  \tab Number of matching EV Compare trims. 0 if none. \tab Open Vehicle Spec \cr
+   \code{electric_range_source} \tab  \tab Origin of electric_range_mi: epa.range, epa.rangeA or carsheet. \tab Open Vehicle Specs \cr
+   \code{carsheet_n} \tab  \tab Number of matching CarSheet trims. 0 if none. \tab Open Vehicle Specs \cr
+   \code{evcompare_n} \tab  \tab Number of matching EV Compare trims. 0 if none. \tab Open Vehicle Specs \cr
    \code{barrels08} \tab barrels/year \tab Annual petroleum consumption for the primary fuel. A barrel is 42 gallons. Includes production and distribution. \tab EPA \cr
    \code{barrelsA08} \tab barrels/year \tab Annual petroleum consumption for the second fuel. 0 if not available or not applicable. \tab EPA \cr
    \code{charge120} \tab hours \tab Time to charge at 120 V. 0 if not available or not applicable. \tab EPA \cr
@@ -106,7 +106,7 @@ A data frame with 48,671 rows and 150 columns.\tabular{llll}{
    \code{motor_count} \tab  \tab Number of electric motors. Filled for a few makes. \tab Model name \cr
    \code{wheel_size_in} \tab inches \tab Wheel diameter. Missing if EPA groups several sizes. \tab Model name \cr
    \code{performance_variant} \tab  \tab TRUE if the vehicle is a performance version. Filled for a few makes. \tab Model name \cr
-   \code{carsheet_match} \tab  \tab Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched. \tab Open Vehicle Spec \cr
+   \code{carsheet_match} \tab  \tab Rule that linked the CarSheet trims: model, base_rating, drive_label, reviewed or reviewed_phev. Missing if none matched. \tab Open Vehicle Specs \cr
    \code{carsheet_ids} \tab  \tab CarSheet IDs, separated by a vertical bar. Look them up in carsheet_id in the source file. \tab CarSheet \cr
    \code{carsheet_trim} \tab  \tab CarSheet trim, if the matches agree. \tab CarSheet \cr
    \code{carsheet_msrp_min_usd} \tab USD \tab Lowest CarSheet MSRP. \tab CarSheet \cr
@@ -146,22 +146,22 @@ A data frame with 48,671 rows and 150 columns.\tabular{llll}{
    \code{epa_listing_max_usd} \tab USD \tab Highest MSRP in the FuelEconomy.gov listing. \tab FuelEconomy.gov, credited to Edmunds \cr
    \code{epa_listing_electric_mi} \tab miles \tab Upper end of the electric-only range in the FuelEconomy.gov listing. \tab FuelEconomy.gov \cr
    \code{listed_msrp_usd} \tab USD \tab One listed or starting price. Can leave out wheels and other options. Use it when msrp_min_usd is missing. \tab Selected \cr
-   \code{listed_msrp_source} \tab  \tab Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources. \tab Open Vehicle Spec \cr
+   \code{listed_msrp_source} \tab  \tab Source of listed_msrp_usd: driveclean, afdc, insideevs, cars_com, cargurus or carsheet_variant, in that order of preference, then individual sources. \tab Open Vehicle Specs \cr
    \code{total_range_mi} \tab miles \tab Total EPA range for electric vehicles and plug-in hybrids. Already includes miles on a charged battery. \tab EPA, derived \cr
    \code{charge_depleting_range_mi} \tab miles \tab EPA miles before a plug-in hybrid's battery is depleted. Can include some gasoline use. \tab EPA, derived \cr
    \code{all_electric_range_mi} \tab miles \tab Electric-only range. The best field for comparing electric vehicles and plug-in hybrids. Plug-in hybrids use the FuelEconomy.gov listing, then rangeA if phevBlended is FALSE. \tab EPA or FuelEconomy.gov \cr
-   \code{match_method} \tab  \tab How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim. \tab Open Vehicle Spec \cr
-   \code{match_quality} \tab  \tab exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. \tab Open Vehicle Spec \cr
-   \code{msrp_type} \tab  \tab trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). \tab Open Vehicle Spec \cr
-   \code{msrp_n_sources} \tab  \tab Number of sources that give the selected price. They are not always independent. \tab Open Vehicle Spec \cr
-   \code{msrp_conflict} \tab  \tab TRUE if prices disagree without an explanation. Missing if there was nothing to compare. \tab Open Vehicle Spec \cr
-   \code{range_conflict} \tab  \tab TRUE if a listing reports more electric-only than charge-depleting miles. Missing if there was nothing to compare. \tab Open Vehicle Spec \cr
-   \code{manually_reviewed} \tab  \tab TRUE if a saved record covers this vehicle. Missing if it has no price. \tab Open Vehicle Spec \cr
+   \code{match_method} \tab  \tab How the source of the selected price was linked: epa_id, curated, crosswalk, model, base_rating, drive_label or trim. \tab Open Vehicle Specs \cr
+   \code{match_quality} \tab  \tab exact, reviewed, partial or unconfirmed, by how well the source agrees with EPA's ratings. \tab Open Vehicle Specs \cr
+   \code{msrp_type} \tab  \tab trim (one trim), common (shared by several trims or without a trim name), interval (low and high differ) or starting (listed price only). \tab Open Vehicle Specs \cr
+   \code{msrp_n_sources} \tab  \tab Number of sources that give the selected price. They are not always independent. \tab Open Vehicle Specs \cr
+   \code{msrp_conflict} \tab  \tab TRUE if prices disagree without an explanation. Missing if there was nothing to compare. \tab Open Vehicle Specs \cr
+   \code{range_conflict} \tab  \tab TRUE if a listing reports more electric-only than charge-depleting miles. Missing if there was nothing to compare. \tab Open Vehicle Specs \cr
+   \code{manually_reviewed} \tab  \tab TRUE if a saved record covers this vehicle. Missing if it has no price. \tab Open Vehicle Specs \cr
 }
 }
 \source{
 \href{https://www.fueleconomy.gov/feg/download.shtml}{FuelEconomy.gov} and the
-\href{https://jhelvy.github.io/openvehiclespec/vignettes/sources.html}{sources}
+\href{https://jhelvy.github.io/ovs/vignettes/sources.html}{sources}
 named in the last column.
 }
 \usage{
@@ -182,7 +182,7 @@ version. Use \code{\link[=ovs_data]{ovs_data()}} to load a different one.
 The data are licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. EPA records are in
 the public domain. See the
-\href{https://jhelvy.github.io/openvehiclespec/vignettes/sources.html#license-and-data-reuse}{source terms}.
+\href{https://jhelvy.github.io/ovs/vignettes/sources.html#license-and-data-reuse}{source terms}.
 }
 
 \examples{

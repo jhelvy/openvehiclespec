@@ -1,4 +1,4 @@
-#' Download a version of the Open Vehicle Spec data
+#' Download a version of the Open Vehicle Specs data
 #'
 #' The package already includes one version as [vehicles] and [trims]. This
 #' downloads a table from another release the first time it is needed, caches it,
@@ -52,7 +52,7 @@ ovs_data <- function(table = c("vehicles", "trims"), version = "latest",
   out
 }
 
-#' Data dictionary for the Open Vehicle Spec data
+#' Data dictionary for the Open Vehicle Specs data
 #'
 #' @inheritParams ovs_data
 #' @return A data frame with one row per variable in each table: `table`,

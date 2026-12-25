@@ -2,16 +2,16 @@
 title: "Sources and methods"
 ---
 
-Open Vehicle Spec starts from the EPA vehicle table and adds values from other
-sources. [Matching decisions](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md) documents every rule and review.
+Open Vehicle Specs starts from the EPA vehicle table and adds values from other
+sources. [Matching decisions](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md) documents every rule and review.
 
 ## Sources and scope
 
 | Input | Snapshot | Contribution |
 | --- | --- | --- |
-| [EPA and DOE Find a Car](https://www.fueleconomy.gov/feg/ws/) · [CSV](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/vehicles.csv) | Archived August 2025 | All 84 source fields, including vehicle ID, model year, fuel, drive, efficiency, range and emissions. Determines the set and order of rows. |
-| [CarSheet](https://carsheet.io/) · [Parquet](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/carsheet.parquet) · [column dictionary](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/carsheet-columns.csv) | December 22, 2026 scrape, 65,310 rows from 1990 through a partial 2025 | Historical trims, MSRP, horsepower, curb weight and range. The input is the parsed output of the separate CarSheet scraper. |
-| [EV Compare](https://evcompare.org/data/evs.json) · [selected fields](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/evcompare.json) | September 2, 2026, 154 BEV trims for 2024–2027 | Recent BEV prices, usable battery capacity and DC charging power. The extract retains the identifiers, URLs and values used by the build. |
+| [EPA and DOE Find a Car](https://www.fueleconomy.gov/feg/ws/) · [CSV](https://github.com/jhelvy/ovs/blob/main/data-raw/vehicles.csv) | Archived August 2025 | All 84 source fields, including vehicle ID, model year, fuel, drive, efficiency, range and emissions. Determines the set and order of rows. |
+| [CarSheet](https://carsheet.io/) · [Parquet](https://github.com/jhelvy/ovs/blob/main/data-raw/carsheet.parquet) · [column dictionary](https://github.com/jhelvy/ovs/blob/main/data-raw/carsheet-columns.csv) | December 22, 2026 scrape, 65,310 rows from 1990 through a partial 2025 | Historical trims, MSRP, horsepower, curb weight and range. The input is the parsed output of the separate CarSheet scraper. |
+| [EV Compare](https://evcompare.org/data/evs.json) · [selected fields](https://github.com/jhelvy/ovs/blob/main/data-raw/evcompare.json) | September 2, 2026, 154 BEV trims for 2024–2027 | Recent BEV prices, usable battery capacity and DC charging power. The extract retains the identifiers, URLs and values used by the build. |
 
 ### Additional plug-in sources
 
@@ -23,20 +23,20 @@ reviewed and which pages were available.
 
 | Input | Coverage and use |
 | --- | --- |
-| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/driveclean.csv) | 396 listed prices for 2022–2025. Match the site's EPA ID, year, make and model. For [saved Specs & Trims pages](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/README.md#add-driveclean-prices), which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years. |
-| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/insideevs.csv) | 40 Rivian, five [Tesla](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#tesla-variants), nine [Ford](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#ford-variants), 37 [BMW](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#bmw-variants), eight [Mercedes-Benz](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#mercedes-benz-variants), eight [Porsche](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#porsche-variants) and 33 [Lucid](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#lucid-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
-| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, three MINI, one Kia, one Porsche and six [Rolls-Royce](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
-| CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
-| DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
-| [Individual observations](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/manual-values.csv) | [BYD e6](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#byd-variants) fleet MSRP for 2012 and battery label for 2018, and 12 [starting prices](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#individual-price-sources). Match `epa_id`, year, make, model and field. Each observation records its publisher, URL, dates and rationale. |
-| [Manufacturer pricing](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/manufacturer.csv) | 117 trim prices for 77 IDs from Ford, Honda, Hyundai, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
-| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/epa-listings.csv) | 616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/README.md#collect-individual-epa-listings). |
+| [California DriveClean](https://driveclean.ca.gov/search-vehicles) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/driveclean.csv) | 396 listed prices for 2022–2025. Match the site's EPA ID, year, make and model. For [saved Specs & Trims pages](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices), which omit the ID, match the exact name, range and MPGe ratings. The URL points to the source page, which can contain multiple years. |
+| InsideEVs [2023 R1S](https://insideevs.com/news/681908/rivian-r1s-dualmotor-large-epa-range/), [2023 R1T](https://insideevs.com/news/681777/rivian-r1t-dual-motor-large-epa-range/) and [2024 custom orders](https://insideevs.com/news/720975/rivian-cut-r1s-r1t-prices-existing-inventory/) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/insideevs.csv) | 40 Rivian, five [Tesla](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants), nine [Ford](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants), 37 [BMW](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants), eight [Mercedes-Benz](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants), eight [Porsche](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants) and 33 [Lucid](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants) base prices. Check model year, body, powertrain, variant and wheels. Exclude destination, tax credits and inventory discounts. Retain the published label and URL. |
+| [Cars.com trim tables](https://www.cars.com/research/tesla-model_s-2015/trims/) and [specifications](https://www.cars.com/research/ferrari-296_gts-2023/specs/) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/cars-com.csv) | Starting prices for 12 Tesla, 11 Ferrari, three Mercedes-Benz, three MINI, one Kia, one Porsche and six [Rolls-Royce](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rolls-royce-variants) IDs. Match model, year, drive, body and trim. Keep the published style label and URL. |
+| CarGurus US SF90 trims for [2021](https://www.cargurus.com/research/2021-Ferrari-SF90-c31168) and [2025](https://www.cargurus.com/research/2025-Ferrari-SF90-c33302) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/cargurus.csv) | Four base MSRPs. Match year, model, variant and drive in the trim specifications. Exclude used listings and market averages. |
+| DOE Alternative Fuels Data Center guides for [2023](https://afdc.energy.gov/files/u/publication/model-year-2023-vehicles), [2024](https://afdc.energy.gov/files/u/publication/model-year-2024-vehicles) and [2025](https://afdc.energy.gov/files/u/publication/model-year-2025-vehicles) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/afdc.csv) | 68 configurations. Match the model and variant within the year, then require both published distances to agree with EPA. Skip ambiguous groups. Retain the PDF page, base MSRP, battery capacity and reported distances. |
+| [Individual observations](https://github.com/jhelvy/ovs/blob/main/data-raw/manual-values.csv) | [BYD e6](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#byd-variants) fleet MSRP for 2012 and battery label for 2018, and 12 [starting prices](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#individual-price-sources). Match `epa_id`, year, make, model and field. Each observation records its publisher, URL, dates and rationale. |
+| [Manufacturer pricing](https://github.com/jhelvy/ovs/blob/main/data-raw/manufacturer.csv) | 117 trim prices for 77 IDs from Ford, Honda, Hyundai, Kia, Mazda, Mercedes-Benz, Porsche, Toyota and [Volvo](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants). Each row identifies a trim, US price and source URL. Match drive and trim within model year. For Kia's [EV6](https://www.kiamedia.com/us/en/models/ev6/2025/specifications) and [EV9](https://www.kiamedia.com/us/en/models/ev9/2025/specifications), check range by drive and trim. |
+| [FuelEconomy.gov individual listings](https://www.fueleconomy.gov/m/m.do?action=vehicles&id=32484) · [extract](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings.csv) | 616 EPA IDs with 558 prices or intervals and 387 electric-only range values. Replace `32484` in the link with the row's EPA ID. See the [review log](https://github.com/jhelvy/ovs/blob/main/data-raw/epa-listings-review.csv) for the PHEV, BEV, Tesla, Ford, BMW, Volvo, Mercedes-Benz and Porsche reviews and [collection instructions](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#collect-individual-epa-listings). |
 
 An EV Compare trim for a year missing from EPA stays in the input file until its
 EPA record arrives. CarSheet has only 565 rows for 2025. Recent gasoline
 and hybrid prices are particularly sparse.
 
-[Source research](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/alternative-data-sources.md) lists other possibilities.
+[Source research](https://github.com/jhelvy/ovs/blob/main/data-raw/alternative-data-sources.md) lists other possibilities.
 Washington's registration data describe vehicles on the road, which would
 change the unit of observation. The alternative-fuel catalog has limited
 trim pricing. Road-test ranges use other test procedures. These sources and
@@ -55,15 +55,15 @@ paid feeds contribute no values to the data.
 The initial build priced 666 plug-in configurations. The first source review
 added 406. EPA listing reviews added 65 PHEVs and 84 BEVs. Matching on
 electric-only miles added the 2021 BMW 745e xDrive (ID 42647).
-The manufacturer reviews filled 50 gaps for [Rivian](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#rivian-variants),
-21 for [Tesla](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#tesla-variants), nine for [Ford](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#ford-variants), ten for
-[BMW](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#bmw-variants), 12 for [Ferrari](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#ferrari-variants), eight for
-[Volvo](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#volvo-variants), nine for [Mercedes-Benz](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#mercedes-benz-variants),
-nine for [Porsche](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#porsche-variants), six for [Rolls-Royce](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#rolls-royce-variants),
-one for [BYD](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#byd-variants) and seven for [Lucid](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#lucid-variants).
-[Individual sources](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#individual-price-sources) filled 33 more, and
-[saved DriveClean pages](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/README.md#add-driveclean-prices) another 43.
-Preferring CarSheet's [longer model names](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/matching.md#matching-decisions) filled two, and
+The manufacturer reviews filled 50 gaps for [Rivian](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rivian-variants),
+21 for [Tesla](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#tesla-variants), nine for [Ford](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ford-variants), ten for
+[BMW](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#bmw-variants), 12 for [Ferrari](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#ferrari-variants), eight for
+[Volvo](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#volvo-variants), nine for [Mercedes-Benz](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#mercedes-benz-variants),
+nine for [Porsche](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#porsche-variants), six for [Rolls-Royce](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#rolls-royce-variants),
+one for [BYD](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#byd-variants) and seven for [Lucid](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#lucid-variants).
+[Individual sources](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#individual-price-sources) filled 33 more, and
+[saved DriveClean pages](https://github.com/jhelvy/ovs/blob/main/data-raw/README.md#add-driveclean-prices) another 43.
+Preferring CarSheet's [longer model names](https://github.com/jhelvy/ovs/blob/main/data-raw/matching.md#matching-decisions) filled two, and
 allowing for different AWD and 4WD labels filled three.
 We also withdrew four disputed BMW prices and
 one Volvo price announced before the US launch.
@@ -102,7 +102,7 @@ match accuracy. Counts give each configuration equal weight, regardless of sales
 Seven fields describe the selected price and the evidence around it. They
 are missing when a row has no price, except for the two conflict fields.
 Those are missing whenever there was nothing to compare. Missing evidence
-never counts as agreement. The rules live in [quality.R](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/code/quality.R).
+never counts as agreement. The rules live in [quality.R](https://github.com/jhelvy/ovs/blob/main/data-raw/code/quality.R).
 
 | Field | Values |
 | --- | --- |
@@ -110,7 +110,7 @@ never counts as agreement. The rules live in [quality.R](https://github.com/jhel
 | `match_quality` | `exact` if the source names the EPA ID, or every candidate agrees on EPA's electric distance (plug-ins) or on city, highway and combined ratings. AFDC links also need both EPA distances. `reviewed` for other curated rows. `partial` if only some candidates or only the combined rating agree, or for a `trim` link. `unconfirmed` if no rating agrees, usually because CarSheet omits it. |
 | `msrp_type` | `trim` for one identified trim. `common` for one price shared by several trims or published without naming a trim. `interval` for different low and high prices. `starting` if only `listed_msrp_usd` is available. |
 | `msrp_n_sources` | Number of sources with the same bounds or a starting price equal to the lower bound, including the selected source. Several publishers draw on the same data, so this does not count independent confirmations. |
-| `msrp_conflict` | `TRUE` for an unexplained disagreement among the prices for one configuration. Bounds disagree if they do not overlap and starting prices disagree if they differ at all. `FALSE` if prices agree or a [review](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/price-review.csv) explains the difference. |
+| `msrp_conflict` | `TRUE` for an unexplained disagreement among the prices for one configuration. Bounds disagree if they do not overlap and starting prices disagree if they differ at all. `FALSE` if prices agree or a [review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv) explains the difference. |
 | `range_conflict` | `TRUE` if an EPA listing reports more electric-only miles than charge-depleting miles. `FALSE` if another source's distance is consistent with EPA's. |
 | `manually_reviewed` | `TRUE` if a saved record covers this EPA ID, from a curated extract, DriveClean, the crosswalk, the price review or the EPA listing log. Reviews of a matching rule alone do not count. |
 
@@ -125,7 +125,7 @@ are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there.
 
-**Price differences.** Prices disagree on 106 plug-ins. The [price review](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/price-review.csv)
+**Price differences.** Prices disagree on 106 plug-ins. The [price review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv)
 explains 65 of them, 19 as `destination` fees, 18 as `price_date`, 16 as
 `options` and 12 as `trim` coverage. Each entry records the lowest and
 highest observed price. The build stops if those prices change, so an old
@@ -137,16 +137,16 @@ and options by design.
 
 ## License and data reuse
 
-The code is under the [MIT License](https://github.com/jhelvy/openvehiclespec/blob/main/LICENSE.md). The vehicles table, trims
+The code is under the [MIT License](https://github.com/jhelvy/ovs/blob/main/LICENSE.md). The vehicles table, trims
 table and dictionary are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 in the package and in every data release, including `data-2026.12.24`. You can use,
-change and share them, including commercially, if you credit Open Vehicle Spec and
-link to <https://github.com/jhelvy/openvehiclespec>.
+change and share them, including commercially, if you credit Open Vehicle Specs and
+link to <https://github.com/jhelvy/ovs>.
 
 The license applies to the work done here, such as selecting, matching and
 arranging the data. It does not change the status of what came from others. EPA
 vehicle records are in the public domain, and the source files in
-[data-raw/](https://github.com/jhelvy/openvehiclespec/tree/main/data-raw/) keep their own terms.
+[data-raw/](https://github.com/jhelvy/ovs/tree/main/data-raw/) keep their own terms.
 
 This table records those terms as checked on December 24, 2026. It is not legal advice.
 The last column counts priced plug-ins that have no other price source.
@@ -170,7 +170,7 @@ The last column counts priced plug-ins that have no other price source.
 The four restricted rows, plus one Ferrari listed on two of these sites, are the
 only price for 46 plug-ins. A search on December 24, 2026 confirmed 23 of those
 prices elsewhere, all at the same amount. They are in
-[price-alternatives.csv](https://github.com/jhelvy/openvehiclespec/blob/main/data-raw/price-alternatives.csv), which the build does
+[price-alternatives.csv](https://github.com/jhelvy/ovs/blob/main/data-raw/price-alternatives.csv), which the build does
 not use. All current data is kept, including the 23 prices without a second source.
 
 US copyright [does not cover facts](https://supreme.justia.com/cases/federal/us/499/340/)

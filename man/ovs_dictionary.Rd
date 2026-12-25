@@ -2,7 +2,7 @@
 % Please edit documentation in R/ovs_data.R
 \name{ovs_dictionary}
 \alias{ovs_dictionary}
-\title{Data dictionary for the Open Vehicle Spec data}
+\title{Data dictionary for the Open Vehicle Specs data}
 \usage{
 ovs_dictionary(version = "latest", refresh = FALSE, quiet = FALSE)
 }
@@ -18,7 +18,7 @@ A data frame with one row per variable in each table: \code{table},
 \code{variable}, \code{type}, \code{unit}, \code{description} and \code{source}.
 }
 \description{
-Data dictionary for the Open Vehicle Spec data
+Data dictionary for the Open Vehicle Specs data
 }
 \examples{
 \dontrun{

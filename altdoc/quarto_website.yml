@@ -3,13 +3,13 @@ project:
   output-dir: ../docs/
 
 website:
-  title: "Open Vehicle Spec"
+  title: "Open Vehicle Specs"
   navbar:
     search: true
     right:
       - icon: github
         href: $ALTDOC_PACKAGE_URL_GITHUB
-        aria-label: Open Vehicle Spec on GitHub
+        aria-label: Open Vehicle Specs on GitHub
   sidebar:
     collapse-level: 1
     contents:

@@ -6,7 +6,7 @@ Install the package. Both tables load with it.
 
 ```r
 # install.packages("pak")
-pak::pak("jhelvy/openvehiclespec")
+pak::pak("jhelvy/ovs")
 
 library(ovs)
 head(vehicles)
