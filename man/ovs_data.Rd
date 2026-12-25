@@ -38,7 +38,7 @@ by trim, such as name, price and horsepower. Join it to the vehicles by \code{id
 
 \code{version = "latest"} checks once per R session for a newer data release. With
 no connection, the most recent cached copy is used and a message says so.
-For work that must be reproducible, pin a version such as \code{"2026.12.23"}.
+For work that must be reproducible, pin a version such as \code{"2026.12.24"}.
 
 Variables are described by \code{\link[=ovs_dictionary]{ovs_dictionary()}}, which is released together
 with the data and so always matches the version you load.
@@ -49,7 +49,7 @@ to delete them. When a new latest release is downloaded, the previous latest
 copy is removed; pinned versions are kept.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+\dontrun{
 vehicles <- ovs_data()
 attr(vehicles, "ovs_version")
 
@@ -58,6 +58,6 @@ trims <- ovs_data("trims")
 merge(trims, vehicles[c("id", "year", "make", "model")], by = "id")
 
 # Pin a version so results do not change
-vehicles <- ovs_data(version = "2026.12.23")
-\dontshow{\}) # examplesIf}
+vehicles <- ovs_data(version = "2026.12.24")
+}
 }

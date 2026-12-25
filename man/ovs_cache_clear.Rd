@@ -16,7 +16,7 @@ The cache folder, invisibly.
 Delete cached data files
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+\dontrun{
 ovs_cache_clear()
-\dontshow{\}) # examplesIf}
+}
 }

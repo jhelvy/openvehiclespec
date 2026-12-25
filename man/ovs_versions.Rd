@@ -13,7 +13,7 @@ A character vector of data versions, newest first.
 List available data versions
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+\dontrun{
 ovs_versions()
-\dontshow{\}) # examplesIf}
+}
 }

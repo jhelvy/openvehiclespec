@@ -21,7 +21,7 @@ A data frame with one row per variable in each table: \code{table},
 Data dictionary for the Open Vehicle Spec data
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+\dontrun{
 ovs_dictionary()
-\dontshow{\}) # examplesIf}
+}
 }

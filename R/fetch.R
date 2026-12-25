@@ -31,7 +31,7 @@ ovs_check_version <- function(version) {
     ovs_is_version(version)
   if (!ok) {
     stop(
-      "`version` must be \"latest\" or a data version like \"2026.12.23\". ",
+      "`version` must be \"latest\" or a data version like \"2026.12.24\". ",
       "See ovs_versions().",
       call. = FALSE
     )
