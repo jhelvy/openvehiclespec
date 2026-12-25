@@ -82,11 +82,11 @@ never counts as agreement. The rules live in [quality.R](https://github.com/jhel
 
 | Among 1,511 plug-ins | `TRUE` | `FALSE` | Missing |
 | --- | ---: | ---: | ---: |
-| `msrp_conflict` | 41 | 529 | 941 |
+| `msrp_conflict` | 30 | 540 | 941 |
 | `range_conflict` | 16 | 879 | 616 |
-| `manually_reviewed` | 655 | 785 | 71 |
+| `manually_reviewed` | 661 | 779 | 71 |
 
-Across all powertrains, 24,448 of 28,171 prices have an `exact` match, 172
+Across all powertrains, 24,447 of 28,171 prices have an `exact` match, 173
 are `reviewed`, 2,336 are `partial` and 1,215 are `unconfirmed`.
 No other powertrain has a second price source, so `msrp_conflict` is
 missing there. As a check, we compared 206 archived EPA prices with prices we
@@ -96,10 +96,10 @@ model, so it may not describe a particular engine or trim.
 ## Price differences
 
 Prices disagree on 106 plug-ins. The [price review](https://github.com/jhelvy/ovs/blob/main/data-raw/price-review.csv)
-explains 65 of them, 19 as `destination` fees, 18 as `price_date`, 16 as
+explains 76 of them, 19 as `destination` fees, 29 as `price_date`, 16 as
 `options` and 12 as `trim` coverage. Each entry records the lowest and
 highest observed price. The build stops if those prices change, so an old
-explanation cannot hide a new difference. The other 41 stay flagged. They
+explanation cannot hide a new difference. The other 30 stay flagged. They
 range from $50 on the 2023 V60 T8 (46262) to $16,000 on the 2024 Model X
 (47915). A flag does not identify which source is wrong.
 The CarSheet common starting price is excluded because it ignores wheels

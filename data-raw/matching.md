@@ -584,8 +584,8 @@ tables. The Turbo GT costs $230,000 with or without Weissach. The Macan
 For the 2025 Cayenne hybrids (49023–49026 and 49028),
 [Motor Authority](https://www.motorauthority.com/news/1143195_2025-porsche-cayenne-price)
 confirms EPA's prices. DriveClean is $1,700 or $1,800 higher for an unknown reason.
-EV Compare exceeds Porsche by $1,995 on 48415, 48729 and 48739 and by
-$5,200 on 48727. Keep those original prices for comparison.
+EV Compare exceeds Porsche by $1,995 on 48415, 48729 and 48739. On 48727 it
+lists the 2026 price. Keep those original prices for comparison.
 
 ## Rolls-Royce variants
 
@@ -680,8 +680,10 @@ omit the 21-inch wheels.
 
 For 2025, EV Compare's $112,400 on 48371 is $1,500 above both DriveClean
 and InsideEVs, matching Lucid's destination fee. Its $70,900 on 48374 is
-$1,000 above both for an unknown reason. EV Compare still supplies the
-selected MSRP under the usual source order.
+the [2026 price](https://www.carscoops.com/2025/07/lucid-air-gains-new-feature-youd-have-to-be-an-idiot-to-use/),
+$1,000 above both. Use the $69,900 in
+[Lucid's 2025 announcement](https://www.prnewswire.com/news-releases/lucid-raises-the-bar-with-worlds-most-efficient-car-achieving-landmark-5-0-mileskwh-and-record-146-mpge-302197690.html)
+and keep EV Compare's price in the source fields.
 
 ## Conflicting prices
 
@@ -836,6 +838,29 @@ price has no explanation, so the flag stays.
 | 2021 Tesla Model X Long Range Plus | 43403 | Resolved. [Kelley Blue Book](https://www.kbb.com/tesla/model-x/2021/long-range-plus/) lists $81,190, which is CarSheet's $79,990 plus a $1,200 delivery fee. EPA's $99,990 is the Performance price. |
 | 2024 Kia Sorento PHEV | 47496 | Resolved. [Green Car Reports](https://www.greencarreports.com/news/1143832_kia-sorento-phev-price) says the SX Prestige was the only trim, at $51,655, probably with delivery. That fits CarSheet and EPA's $49,990. AFDC's $45,190 is the 2022 price. |
 | 2023 Rivian R1T Dual Large | 47000, 47001 | Open. A [second InsideEVs table](https://insideevs.com/news/668956/2023-rivian-r1t-prices-range/) repeats $79,000 and $84,000. Nothing found supports DriveClean's $83,500 and $92,000. |
-| 2025 Porsche Macan 4 | 48727 | Open. Porsche's $78,800 stands. Nothing found supports EV Compare's $84,000. |
+| 2025 Porsche Macan 4 | 48727 | Resolved. EV Compare's $84,000 is the [2026 price](https://newsroom.porsche.com/dam/jcr:82fd2b33-f0be-47f8-a4cf-d88d64b3e30e/260105%20Macan%20Electric%20Specs.pdf). Porsche's $78,800 stands. |
 | 2024 Tesla Model X | 47915 | InsideEVs reports $79,990 in [September 2023](https://insideevs.com/news/684663/tesla-model-s-model-x-price-cuts-standard-range-removal/) and [July 2024](https://insideevs.com/news/727287/tesla-models-modelx-2000usd-price-hike/). DriveClean lists $63,990. |
 | 2022 BMW i4 eDrive40 | 45133 | [BMWBlog](https://www.bmwblog.com/2021/12/23/bmw-i4-epa-miles/) reports $55,400 before destination. DriveClean lists $64,820. |
+
+## Price dates on December 25, 2026
+
+We compared the 41 remaining conflicts with dated news reports, with prices in
+neighboring model years and with archived copies of the EPA listings. Eleven now
+have a `price_date` entry in the [price review](price-review.csv). In each, one
+source lists a launch price, a later price or another model year's price.
+The only selected price to change is the [2025 Lucid Air Pure](#lucid-variants).
+The other 30 stay flagged.
+
+| Vehicle | EPA ID | What we found |
+| --- | --- | --- |
+| 2025 Cayenne E-Hybrids | 49023–49026, 49028 | EPA first showed a price in July 2025 and matches the launch price. DriveClean may list early 2026 prices, but no page we could read confirms them. Porsche's [January 2026 sheet](https://newsroom.porsche.com/dam/jcr:6394d492-ae2d-42b8-be4e-2b53efef8ce8/260106_Cayenne_TechSpecs.pdf) is higher still. |
+| 2025 Taycan GTS Sport Turismo | 49122 | DriveClean's $156,100 is between the $149,800 launch price and the $158,900 on Porsche's [January 2026 sheet](https://newsroom.porsche.com/dam/jcr:d4c6c8d5-14cc-46be-9707-3dae22d89e60/20260106_TaycanTechSpecs.pdf). |
+| 2021 Panamera 4 e-Hybrid | 43913 | CarSheet's $103,800 is also the 2020 price and EPA's $105,000 is also the 2022 price. We could not tell which applies to 2021. |
+| 2023 S 580e | 47279 | DriveClean's $122,550 is the [launch price](https://www.motor1.com/news/652145/2023-mercedes-s-class-phev-pricing/) before delivery. The $120,500 and $124,000 are unexplained. |
+| 2025 AMG EQE SUV | 48393 | The Mercedes guide's $109,300 is also the 2024 price. EPA has shown $109,600 since May 2025. |
+| 2024 Model X | 47915 | EPA showed $79,990 in May and August 2025. DriveClean's $63,990 is unexplained. |
+
+Dated copies show no price change that explains 48656 or 48666. None of the 71
+plug-ins without a price has one on an archived EPA listing. New
+searches for the VinFast VF 6 and VF 7 and the 2025 EC40, i4 eDrive35 and iX
+xDrive40 found no official US price for that model year.

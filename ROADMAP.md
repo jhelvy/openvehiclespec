@@ -360,7 +360,9 @@ and 1,422 plug-ins (94.1%) have a price.
   filled 18 gaps. Letting AWD match 4WD when every rating agrees added trims to
   639 more vehicles. There are now 26,569 trims on 13,894 vehicles, and 1,440
   plug-ins (95.3%) have a price.
-- [ ] Review the remaining 41 flagged conflicts and 71 gaps as evidence appears.
+- [x] Compare the 41 remaining conflicts with [dated prices](data-raw/matching.md#price-dates-on-december-25-2026).
+  Eleven came from different dates or model years.
+- [ ] Review the remaining 30 flagged conflicts and 71 gaps as evidence appears.
   Of the gaps, 49 predate 2022 and many were leased or sold only to fleets.
 
 The BYD review started [manual-values.csv](data-raw/manual-values.csv)
